@@ -22,7 +22,7 @@ TR.push(dayT());const ORD=[0,1,4,2,5,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
 try{const n=localStorage.getItem('bergab3d'),o=n||localStorage.getItem('bergab1');if(o){const p=JSON.parse(o);if(!n)p.best={};S=Object.assign(S,p)}}catch(e){}
-S.set=Object.assign({god:0,nc:0,moon:0,fast:0,steer:1,cam:1,flip:0,ghost:1},S.set);const god=k=>S.set.god&&(!k||S.set[k]);
+S.set=Object.assign({god:0,nc:0,moon:0,fast:0,steer:1,rot:1,cam:1,flip:0,ghost:1},S.set);const god=k=>S.set.god&&(!k||S.set[k]);
 /* God Mode nur mit Code, hier steht nur seine Prüfsumme */
 const sum1=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of'bergab:'+t.trim().toUpperCase()){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}for(let i=0;i<5000;i++){a=Math.imul(a^b>>>15,2246822507);b=Math.imul(b^a>>>13,3266489909)}return(a>>>0).toString(36)+(b>>>0).toString(36)},GC='14g8sq61bh0d4l';if(!S.gc)S.set.god=0;
 if(!S.v8){S.v8=1;for(const l of[S.look,S.glook])if(l&&l.xt===0)l.xt=1}
@@ -95,7 +95,7 @@ function fillT(){const all=Object.keys(TK);while(S.tk.length<3){const k=all[Math
 function task(k,v){for(const t of S.tk)if(t.k===k&&t.v<t.g){t.v=Math.min(t.g,t.v+v);if(t.v>=t.g){S.coins+=t.r;S.tl++;save();toast('Aufgabe geschafft: +'+t.r+' Ritzel')}}}
 function sweepT(){const d=S.tk.filter(t=>t.v>=t.g);if(d.length){S.lk=d[0].k;S.tk=S.tk.filter(t=>t.v<t.g);fillT();save()}}
 const taskH=()=>S.tk.map(t=>`<p class="${t.v>=t.g?'ok':''}"><span>${t.v>=t.g?'✓ ':''}${t.g} ${TK[t.k][0]}</span><b>${t.v>=t.g?'+'+t.r:Math.floor(t.v)+' / '+t.g}</b></p>`).join('');
-function spawn(s,v=6){const a=W.lerp(W.A,s);W.scan(s);B={s,u:0,y:W.H(s,0),v,vy:0,ph:a,yaw:a,pit:0,rol:0,wy:0,wp:0,g:1,air:0,sp:0,fl:0,sq:0,sv:0,dv:0,dw:0,tw:Array(9).fill(0),tv:Array(9).fill(0),wa:0,wv:0,ba:0,bv:0,tr:-1,tp:0,tt:0,tn:[],hold:0,dead:0,safe:1.2,wh:0,ped:0,st:0,rev:0,fk:0,fd:0,tk:0,fn:0,ws:1,dr:0,done:0,lx:0,ly:0,lk:0,P:new V3};place()}
+function spawn(s,v=6){const a=W.lerp(W.A,s);W.scan(s);B={s,u:0,y:W.H(s,0),v,vy:0,ph:a,yaw:a,pit:0,rol:0,wy:0,wp:0,g:1,air:0,sp:0,fl:0,sq:0,sv:0,dv:0,dw:0,tw:Array(9).fill(0),tv:Array(9).fill(0),la:0,lv:0,lm:0,ls:1,wa:0,wv:0,ba:0,bv:0,tr:-1,tp:0,tt:0,tn:[],hold:0,dead:0,safe:1.2,wh:0,ped:0,st:0,rev:0,fk:0,fd:0,tk:0,fn:0,ws:1,dr:0,done:0,lx:0,ly:0,lk:0,P:new V3};place()}
 const place=()=>{W.pos(B.s,B.u,B.P);B.P.y=B.y};
 function begin(t,s){REC=[];skN=0;if(W)clearWorld();W=new World(t);cur=t;crashes=time=score=got=flow=endT=0;spawn(s||8);setTheme();cam.yaw=B.ph;cam.y=B.y;stream()}
 /* Halten duckt den Fahrer ab, Loslassen drückt ihn ab: länger halten gibt mehr Pop */
@@ -103,26 +103,26 @@ function hop(p=0){IN.buf=.14;IN.pw=p}
 function charge(){if(B&&B.g&&!B.dead){IN.cg=1;IN.ch=0}else hop()}
 function release(){if(IN.cg){IN.cg=0;hop(clamp(IN.ch/.5,0,1))}}
 function crash(){if(B.dead||B.done)return;
- if(god('nc')&&mode==='play'){/* God Mode: aufrichten und weiterfahren */if(!B.g||W.H(B.s+.7,B.u)-B.y>.4)B.s+=.7;B.y=W.H(B.s,B.u);B.g=1;B.yaw=B.ph;B.pit=B.rol=B.vy=B.air=B.sp=B.fl=B.wy=B.wp=B.tp=B.fk=B.fd=0;B.tr=-1;B.tn=[];B.v=Math.max(5,B.v*.85);B.safe=.7;place();return}
+ if(god('nc')&&mode==='play'){/* God Mode: aufrichten und weiterfahren */if(!B.g||W.H(B.s+.7,B.u)-B.y>.4)B.s+=.7;B.y=W.H(B.s,B.u);B.g=1;B.yaw=B.ph;B.pit=B.rol=B.vy=B.air=B.sp=B.fl=B.wy=B.wp=B.tp=B.fk=B.fd=B.la=B.lv=0;B.tr=-1;B.tn=[];B.v=Math.max(5,B.v*.85);B.safe=.7;place();return}
  if(B.g&&B.fk){B.yaw+=PI;B.fk=0}B.dead=.001;crashes++;flow=0;cam.k=1;snd('crash');buzz(70);pop(['Autsch!','Abflug!','Bodenprobe!'][crashes%3]);
  const f=[Math.sin(B.ph),Math.cos(B.ph)];B.cb={p:B.P.clone(),v:new V3(f[0]*B.v*.45,3.5,f[1]*B.v*.45),r:6};B.cr={p:B.P.clone().add(new V3(0,.5,0)),v:new V3(f[0]*B.v*.75,4.5,f[1]*B.v*.75),r:8,a:0};B.cb.a=0;puff(24,3)}
 function land(h,m){const er=wrap(B.yaw-B.ph),ea=Math.abs(er),fak=ea>PI-.75,off=fak?PI-ea:ea,dn=wrap(B.pit-(fak?-1:1)*Math.atan(m)),dp=Math.abs(dn),im=(m*B.v-B.vy)/Math.hypot(1,m);
- if(dp>1.05*BS.ld||off>1.05*BS.ld||B.tp>.6||im>(dp<.75&&off<.5?19:14.5*BS.ld))return crash();
+ if(dp>1.05*BS.ld||off>1.05*BS.ld||B.tp>.6||B.la>.6||im>(dp<.75&&off<.5?19:14.5*BS.ld))return crash();
  const fl=Math.floor((Math.abs(B.fl)+1.4)/TAU),sp=Math.floor((Math.abs(B.sp)+.8)/PI)*180;let p=0,n=[];
- const ck2=fl&&sp>=180;if(ck2){n.push('Cork '+(fl*360+sp));p+=fl*fl*450+sp*sp/300+150}else if(fl){n.push(['','','Doppel-','Dreifach-','Vierfach-'][Math.min(fl,4)]+(B.fl>0?'Backflip':'Frontflip'));p+=fl*fl*450}
- if(sp&&!ck2){n.push((B.tk?'Fakie ':'')+sp+(fak&&!B.tk?' in den Fakie':''));p+=sp*sp/360}
+ const ck2=fl&&sp>=180,flt=!fl&&sp>=180&&B.lm>.65;if(ck2){n.push('Cork '+(fl*360+sp));p+=fl*fl*450+sp*sp/300+150}else if(flt){n.push('Flatspin '+sp+(fak&&!B.tk?' in den Fakie':''));p+=sp*sp/300+220}else if(fl){n.push(['','','Doppel-','Dreifach-','Vierfach-'][Math.min(fl,4)]+(B.fl>0?'Backflip':'Frontflip'));p+=fl*fl*450}
+ if(sp&&!ck2&&!flt){n.push((B.tk?'Fakie ':'')+sp+(fak&&!B.tk?' in den Fakie':''));p+=sp*sp/360}
  for(const t of B.tn)if(t[1]>.18){n.push(TN[t[0]]);p+=120+Math.round(t[1]*45)*10}
  if(off>.4&&!fak&&B.air>.4){n.push('Seitwärts');p+=120}
- const big=n.length,ext=B.tn.some(t=>t[1]>.18)?B.am||1:0,stz=big&&dp<.35&&off<.3&&(ext>.9||ck2);if(ext)p*=.6+ext*.4;if(stz)p*=1.25;if(B.air>.9)p+=Math.round(B.air*8)*10;p*=1+Math.max(0,big-1)*.35;
+ const big=n.length,ext=B.tn.some(t=>t[1]>.18)?B.am||1:0,stz=big&&dp<.35&&off<.3&&(ext>.9||ck2||flt);if(ext)p*=.6+ext*.4;if(stz)p*=1.25;if(B.air>.9)p+=Math.round(B.air*8)*10;p*=1+Math.max(0,big-1)*.35;
  if(B.air>.6&&dp<.25&&off<.25){p+=60;B.v+=1;if(!big)n.push('Sauber')}
  if(mode==='play'){if(fl)task('flip',fl);if(sp>=360)task('spin',1);if(B.air>1.2)task('air',1);for(const t of B.tn)if(t[1]>.18)task('t'+t[0],1);if(n.length>1)task('combo',1)}
  if(p){p=Math.round(p*(1+flow)/10)*10;score+=p;flow=Math.min(1,flow+p/3500);if(n.length)pop((stz?'Steezy ':'')+n.join(' + '));pop('+'+num(p),1);if(p>250)snd('win')}
  if(fak){B.yaw+=PI*(er>0?-1:1);B.pit=-B.pit;B.fk=1;B.fn=Math.abs(IN.y)>.3?1:0}else{B.fk=0;fakieEnd()}
- B.yaw=B.ph+wrap(B.yaw-B.ph);B.g=1;B.y=h;B.v=clamp((B.v+m*B.vy)/(1+m*m),B.v*.72,B.v*1.12)*(off>.5||dp>.6?.85:1)*(1-clamp((im-7)*.022,0,.16));B.sv-=Math.max(0,im)*.52;B.dw+=clamp(-dn*(fak?-1:1)*im*.55,-2.4,2.4);if(B.air>.4){puff(9,1.5);snd('land',im);if(im>5)buzz(18);cam.k=Math.max(cam.k,im*.035)}
+ B.yaw=B.ph+wrap(B.yaw-B.ph);B.g=1;B.y=h;B.v=clamp((B.v+m*B.vy)/(1+m*m),B.v*.72,B.v*1.12)*(off>.5||dp>.6?.85:1)*(1-clamp((im-7)*.022,0,.16));B.sv-=Math.max(0,im)*.52;B.dw+=clamp(-dn*(fak?-1:1)*im*.55,-2.4,2.4);if(B.air>.4){puff(9,1.5);snd('land',im);cam.dv-=Math.min(2.6,im*.24);if(im>5)buzz(18);cam.k=Math.max(cam.k,im*.035)}
  B.air=B.sp=B.fl=B.wy=B.wp=B.am=0;B.tr=-1;B.tn=[]}
 /* Rückwärts gerollte Zeit zählt als Punkte */
 const fakieEnd=()=>{if(B.fd>1){if(mode==='play')task('fakie',B.fd);const p=Math.round(B.fd*6*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);pop('Fakie '+B.fd.toFixed(1).replace('.',',')+' s');pop('+'+num(p),1)}B.fd=0};
-const airStart=vy=>{B.tk=B.fk;if(B.fk){B.yaw+=PI;B.pit=-B.pit;B.rol=-B.rol;B.fk=0}B.g=0;B.air=0;B.vy=vy;B.sp=B.fl=B.wy=B.wp=0;B.tn=[];B.lk=Math.hypot(IN.x,IN.y)>.3?1:0;B.lx=IN.x;B.ly=IN.y;if(B.dr>.4){const p=Math.round(B.dr*20)*10;score+=p;pop('Drift');pop('+'+p,1)}B.dr=0};
+const airStart=vy=>{B.tk=B.fk;if(B.fk){B.yaw+=PI;B.pit=-B.pit;B.rol=-B.rol;B.fk=0}B.g=0;B.air=0;B.vy=vy;B.sp=B.fl=B.wy=B.wp=B.lm=0;B.tn=[];/* Vorgespannt: Stick halten und abdrücken nimmt die Drehung mit in die Luft */const wd=IN.pw>.25;B.lk=!wd&&Math.hypot(IN.x,IN.y)>.3?1:0;if(wd){B.wy=-IN.x*1.7;B.wp=-IN.y*1.4}else B.wy=-B.st*.5;B.lx=IN.x;B.ly=IN.y;if(B.dr>.4){const p=Math.round(B.dr*20)*10;score+=p;pop('Drift');pop('+'+p,1)}B.dr=0};
 function step(dt){T+=dt;IN.buf-=dt;if(IN.cg){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.cg=0}else for(const o of W.ob)if((o.t==='log'||o.t==='rock'&&Math.abs(o.u-B.u)<1.1)&&o.s>B.s&&o.s-B.s<B.v*.12+.5){release();break}}W.scan(B.s);
  B.sv+=(-B.sq*210-B.sv*15.5)*dt;B.dw+=(((B.g&&!B.done?Math.max(0,-IN.y-.3)*(B.v>1?.24:0)-Math.max(0,IN.y)*.05:0)-B.dv)*190-B.dw*17)*dt;B.dv=clamp(B.dv+B.dw*dt,-.24,.24);B.sq=clamp(B.sq+B.sv*dt,-.38,.2);B.rev*=1-Math.min(1,dt*7);
  if(B.dead){B.dead+=dt;const gy=W.H(B.s,B.u);for(const c of[B.cb,B.cr]){c.v.y-=G*dt;c.p.addScaledVector(c.v,dt);const a=W.lerp(W.A,B.s),d=(c.p.x-B.P.x)*Math.sin(a)+(c.p.z-B.P.z)*Math.cos(a),l=(c.p.x-B.P.x)*Math.cos(a)-(c.p.z-B.P.z)*Math.sin(a),f=W.H(B.s+d,B.u+l)+(c===B.cr?.05:.1);c.a+=c.r*dt;if(c.p.y<f){c.p.y=f;c.v.y=Math.abs(c.v.y)*.35;c.v.x*=.8;c.v.z*=.8;c.r*=.8}}
@@ -147,13 +147,15 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.c
   if(IN.buf>0&&B.air<.12&&!B.pop){IN.buf=0;B.vy+=2.1+IN.pw*1.5;if(IN.pw>.6&&mode==='play')pop('Pop!',1);IN.pw=0;B.pop=1;snd('hop')}
   if(B.lk&&(Math.hypot(IN.x,IN.y)<.3||Math.hypot(IN.x-B.lx,IN.y-B.ly)>.75))B.lk=0;
   /* Zeit bis zum Boden */const hh=Math.max(0,B.y-W.H(B.s+B.v*.35,B.u)),tl=(B.vy+Math.sqrt(B.vy*B.vy+2*G*hh))/G;
-  const ix=B.lk||B.air<.07?0:IN.x,iy=B.lk||B.air<.07?0:IN.y,ax=Math.abs(ix)>.3&&Math.abs(ix)>Math.abs(iy)*.45,ay=Math.abs(iy)>.3&&Math.abs(iy)>Math.abs(ix)*.45;
-  if(ax)B.wy+=(-Math.sign(ix)*Math.min(1,.45+Math.abs(ix)*.6)*7.4*BS.sn-B.wy)*Math.min(1,dt*5.5*BS.sn);else{/* Schwung bleibt: er dreht weiter zur nächsten sauberen Landung, wenn die Zeit reicht */let e=wrap(B.ph-B.yaw);if(Math.abs(e)>PI/2)e=wrap(e+PI);const w=Math.abs(B.wy);if(w>2.2&&e*B.wy<0&&Math.abs(e)>.5&&(PI-Math.abs(e))/Math.max(w,3.5)<tl-.12)e+=Math.sign(B.wy)*PI;B.wy+=(clamp(e*6.4,-6.2,6.2)-B.wy)*Math.min(1,dt*7)}
+  const ix=B.lk||B.air<.07?0:IN.x,iy=B.lk||B.air<.07?0:IN.y,late0=tl<.4&&B.air>.35,ax=!late0&&Math.abs(ix)>.3&&Math.abs(ix)>Math.abs(iy)*.45,ay=!late0&&Math.abs(iy)>.3&&Math.abs(iy)>Math.abs(ix)*.45;
+  const rs=[.82,1,1.35][S.set.rot]*BS.sn,late=ss(.75,.45,tl);if(ax&&ay&&iy>0&&tl>.5){if(!B.lay){B.lay=1;B.ls=-Math.sign(ix)}}else if(!ax)B.lay=0;
+  /* Flatspin: flach auf die Seite legen, rechtzeitig vor der Landung aufrichten */{const t=B.lay?1:Math.abs(B.wy)>2.2&&B.la>.4&&tl>.62?.9:0,k=t*(ax&&B.lay?1:1-late);B.lv+=((k-B.la)*(k>B.la?26:44)-B.lv*(k>B.la?9:12))*dt;B.la=clamp(B.la+B.lv*dt,0,1.05);B.lm=Math.max(B.lm,B.la)}
+  if(ax)B.wy+=(-Math.sign(ix)*Math.min(1,.45+Math.abs(ix)*.6)*5*rs-B.wy)*Math.min(1,dt*3.6*rs);else{/* Schwung bleibt: er dreht weiter zur nächsten sauberen Landung, wenn die Zeit reicht */let e=wrap(B.ph-B.yaw);if(Math.abs(e)>PI/2)e=wrap(e+PI);const w=Math.abs(B.wy);if(w>2.2&&e*B.wy<0&&Math.abs(e)>.5&&(PI-Math.abs(e))/clamp(w,3,4.4)<tl-.16)e+=Math.sign(B.wy)*PI;/* so ruhig wie möglich, so schnell wie nötig */const q=clamp(Math.abs(e)/Math.max(.12,tl-.1),4.8,7.5);B.wy+=(clamp(e*(tl<.5?8:5),-q,q)-B.wy)*Math.min(1,dt*(tl<.6?12:5))}
   const back=Math.cos(B.yaw-B.ph)<0?-1:1;
-  if(ay)B.wp+=(-Math.sign(iy)*Math.min(1,.45+Math.abs(iy)*.6)*7.2*BS.sn-B.wp)*Math.min(1,dt*5.5*BS.sn);else{let e=wrap(back*Math.atan2(B.vy,Math.max(B.v,4))*.85-B.pit);const w=Math.abs(B.wp);if(w>2.6&&e*B.wp<0&&Math.abs(e)>1.2&&(TAU-Math.abs(e))/Math.max(w,4.5)<tl-.1)e+=Math.sign(B.wp)*TAU;B.wp+=(clamp(e*6.4,-6.2,6.2)-B.wp)*Math.min(1,dt*7)}
+  if(ay&&!B.lay)B.wp+=(-Math.sign(iy)*Math.min(1,.45+Math.abs(iy)*.6)*5.3*rs-B.wp)*Math.min(1,dt*3.8*rs);else{let e=wrap(back*Math.atan2(B.vy,Math.max(B.v,4))*.85-B.pit);const w=Math.abs(B.wp);if(w>2.6&&e*B.wp<0&&Math.abs(e)>1.2&&(TAU-Math.abs(e))/clamp(w,3.4,5)<tl-.14)e+=Math.sign(B.wp)*TAU;const q=clamp(Math.abs(e)/Math.max(.12,tl-.1),5.2,8);B.wp+=(clamp(e*(tl<.5?8:5.2),-q,q)-B.wp)*Math.min(1,dt*(tl<.6?12:5))}
   B.yaw+=B.wy*dt;B.sp+=B.wy*dt;B.pit+=B.wp*dt;B.fl+=B.wp*dt;B.rol+=(clamp(-B.wy*.045,-.3,.3)-B.rol)*Math.min(1,dt*4);B.st*=1-dt*6;
   if(IN.h&&B.air>.1){B.hold+=dt;const q=IN.dir>=0?IN.dir:B.hold>.2?8:-1;if(q>=0)B.am=Math.max(B.am||0,IN.amt);if(q>=0&&(B.tr<0||B.tr===q)){if(B.tr<0){snd('whoosh');B.tr=q;B.tt=0;B.tn.push([q,0])}B.tt+=dt;B.tp=Math.min(1,B.tp+dt*6);if(B.tp>.6)B.tn[B.tn.length-1][1]+=dt}else if(B.tr!==q)down(dt)}else{B.hold=0;down(dt)}}
- if(B.g){B.tp=Math.max(0,B.tp-dt*8)}
+ if(B.g){B.tp=Math.max(0,B.tp-dt*8);B.la*=1-Math.min(1,dt*10);B.lv=B.lay=0;/* Pumpen: bergab ducken bringt Tempo */if(IN.cg&&W.M[B.s|0]<-.1&&IN.ch<1.2)B.v+=1.3*dt}
  /* Bewegung entlang der Strecke */
  const e=wrap(B.ph-A),os=B.s,ou=B.u,oh=W.H(os,ou);B.s+=B.v*Math.cos(e)/(1-K*B.u)*dt;B.u+=B.v*Math.sin(e)*dt;let h=W.H(B.s,B.u);
  for(const r of W.near)if(B.s>r.s&&B.s<r.e&&Math.abs(ou)>=r.w&&Math.abs(B.u)<r.w&&h-B.y>.35){B.u=ou;h=W.H(B.s,B.u);B.ph=B.yaw=A}
