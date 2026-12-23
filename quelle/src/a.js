@@ -34,7 +34,7 @@ class World{
  constructor(t){this.t=t;this.r=rnd(t.seed||Date.now()&1e6);this.ph=this.r()*50;this.X=[];this.Z=[];this.A=[];this.K=[];this.Y=[];this.M=[];this.ramps=[];this.ob=[];this.hints=[];this.cp=[];
   this.x=this.z=this.a=this.y=0;this.sl=-.12;this.last='';this.near=[];
   this.seg(30,0,-.2);
-  if(t===TR[0]){this.hints=KEYB?[[4,'A und D lenken, S bremst'],[34,'Baumstamm! Leertaste für Hop'],[74,'In der Luft W A S D: Flip oder Spin'],[54,'Leertaste halten, an der Kante loslassen: Pop'],[128,'In der Luft Pfeiltaste halten: Trick, E: Indian Air']]:[[4,'Linker Daumen: lenken, nach unten bremsen'],[34,'Baumstamm! Rechts tippen für Hop'],[74,'In der Luft links ziehen: Flip oder Spin'],[54,'Rechts halten, an der Kante loslassen: Pop'],[128,'In der Luft rechts wischen und halten: Trick']];
+  if(t===TR[0]){this.hints=KEYB?[[4,'A und D lenken, S bremst'],[34,'Baumstamm! Leertaste für Hop'],[74,'W A S D: Flip oder Spin. Bei Grün loslassen'],[54,'Leertaste halten, an der Kante loslassen: Pop'],[128,'In der Luft Pfeiltaste halten: Trick, E: Indian Air']]:[[4,'Linker Daumen: lenken, nach unten bremsen'],[34,'Baumstamm! Rechts tippen für Hop'],[74,'Links ziehen: Flip oder Spin. Bei Grün loslassen'],[54,'Rechts halten, an der Kante loslassen: Pop'],[128,'In der Luft rechts wischen und halten: Trick']];
    this.seg(24,0,-.2);this.ob.push({t:'log',s:this.n-4});this.seg(26,0,-.2);this.jump('table',.1);this.seg(12,0,-.2);this.jump('table',.3)}
   if(t.items){this.span=t.items.map(([k,z])=>{const a=this.n;this.cp.push(a);this.block(k,z);return[a,this.n]})}
   else while(t.len?this.n<t.len:this.n<420)this.piece();
@@ -102,12 +102,18 @@ function begin(t,s){REC=[];skN=0;if(W)clearWorld();W=new World(t);cur=t;crashes=
 function hop(p=0){IN.buf=.14;IN.pw=p}
 function charge(){if(B&&B.g&&!B.dead){IN.cg=1;IN.ch=0}else hop()}
 function release(){if(IN.cg){IN.cg=0;hop(clamp(IN.ch/.5,0,1))}}
-function crash(){if(B.dead||B.done)return;
+function crash(why){if(B.dead||B.done)return;
  if(god('nc')&&mode==='play'){/* God Mode: aufrichten und weiterfahren */if(!B.g||W.H(B.s+.7,B.u)-B.y>.4)B.s+=.7;B.y=W.H(B.s,B.u);B.g=1;B.yaw=B.ph;B.pit=B.rol=B.vy=B.air=B.sp=B.fl=B.wy=B.wp=B.tp=B.fk=B.fd=B.la=B.lv=0;B.tr=-1;B.tn=[];B.v=Math.max(5,B.v*.85);B.safe=.7;place();return}
- if(B.g&&B.fk){B.yaw+=PI;B.fk=0}B.dead=.001;crashes++;flow=0;cam.k=1;snd('crash');buzz(70);pop(['Autsch!','Abflug!','Bodenprobe!'][crashes%3]);
+ if(B.g&&B.fk){B.yaw+=PI;B.fk=0}B.dead=.001;crashes++;flow=0;cam.k=1;snd('crash');buzz(70);pop(why||['Autsch!','Abflug!','Bodenprobe!'][crashes%3]);
  const f=[Math.sin(B.ph),Math.cos(B.ph)];B.cb={p:B.P.clone(),v:new V3(f[0]*B.v*.45,3.5,f[1]*B.v*.45),r:6};B.cr={p:B.P.clone().add(new V3(0,.5,0)),v:new V3(f[0]*B.v*.75,4.5,f[1]*B.v*.75),r:8,a:0};B.cb.a=0;puff(24,3)}
+/* Nach dem Loslassen läuft die Drehung aus. Ein knappes Stück nach vorn dreht er noch fertig, zurückgedreht wird nie. */
+function turn(k,e,tot,dt){const w=B[k],D=6.5;if(tot<.45&&Math.abs(e)<.7){B[k]+=(clamp(e*5,-4,4)-w)*Math.min(1,dt*6);return}
+ const dir=Math.sign(w)||1,rest=(e-w/D)*dir;B[k]=Math.abs(w)>.12&&rest>0&&rest<.5&&e*dir>0?w+(e*D-w)*Math.min(1,dt*6):w*Math.exp(-D*dt)}
+/* Jetzt loslassen? Dann steht das Bike nach dem Auslaufen gerade */
+function aimed(){if(Math.abs(B.fl)<1&&Math.abs(B.sp)<1)return false;let y=wrap(B.ph-B.yaw);if(Math.abs(y)>PI/2)y=wrap(y+PI);const p=wrap((B.tg||0)-B.pit),f=(e,w)=>{const r=(e-w/6.5)*(Math.sign(w)||1);return r>-.45&&r<.5};return f(y,B.wy)&&f(p,B.wp)}
 function land(h,m){const er=wrap(B.yaw-B.ph),ea=Math.abs(er),fak=ea>PI-.75,off=fak?PI-ea:ea,dn=wrap(B.pit-(fak?-1:1)*Math.atan(m)),dp=Math.abs(dn),im=(m*B.v-B.vy)/Math.hypot(1,m);
- if(dp>1.05*BS.ld||off>1.05*BS.ld||B.tp>.6||B.la>.6||im>(dp<.75&&off<.5?19:14.5*BS.ld))return crash();
+ const lp=(Math.abs(B.fl)>.6?.8:1.05)*BS.ld,lo=(Math.abs(B.sp)>.6?.78:1.05)*BS.ld;if(dp>lp||off>lo){const x=dp>lp?Math.abs(B.fl)%TAU:Math.abs(B.sp)%PI;return crash(dp>lp&&Math.abs(B.fl)<.6||dp<=lp&&Math.abs(B.sp)<.6?'Schief gelandet':x<(dp>lp?PI:PI/2)&&(dp>lp?Math.abs(B.fl)>PI:Math.abs(B.sp)>PI/2)?'Überdreht':'Zu kurz gedreht')}
+ if(B.tp>.6||B.la>.6||im>(dp<.75&&off<.5?19:14.5*BS.ld))return crash();
  const fl=Math.floor((Math.abs(B.fl)+1.4)/TAU),sp=Math.floor((Math.abs(B.sp)+.8)/PI)*180;let p=0,n=[];
  const ck2=fl&&sp>=180,flt=!fl&&sp>=180&&B.lm>.65;if(ck2){n.push('Cork '+(fl*360+sp));p+=fl*fl*450+sp*sp/300+150}else if(flt){n.push('Flatspin '+sp+(fak&&!B.tk?' in den Fakie':''));p+=sp*sp/300+220}else if(fl){n.push(['','','Doppel-','Dreifach-','Vierfach-'][Math.min(fl,4)]+(B.fl>0?'Backflip':'Frontflip'));p+=fl*fl*450}
  if(sp&&!ck2&&!flt){n.push((B.tk?'Fakie ':'')+sp+(fak&&!B.tk?' in den Fakie':''));p+=sp*sp/360}
@@ -122,7 +128,7 @@ function land(h,m){const er=wrap(B.yaw-B.ph),ea=Math.abs(er),fak=ea>PI-.75,off=f
  B.air=B.sp=B.fl=B.wy=B.wp=B.am=0;B.tr=-1;B.tn=[]}
 /* Rückwärts gerollte Zeit zählt als Punkte */
 const fakieEnd=()=>{if(B.fd>1){if(mode==='play')task('fakie',B.fd);const p=Math.round(B.fd*6*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);pop('Fakie '+B.fd.toFixed(1).replace('.',',')+' s');pop('+'+num(p),1)}B.fd=0};
-const airStart=vy=>{B.tk=B.fk;if(B.fk){B.yaw+=PI;B.pit=-B.pit;B.rol=-B.rol;B.fk=0}B.g=0;B.air=0;B.vy=vy;B.sp=B.fl=B.wy=B.wp=B.lm=0;B.tn=[];/* Vorgespannt: Stick halten und abdrücken nimmt die Drehung mit in die Luft */const wd=IN.pw>.25;B.lk=!wd&&Math.hypot(IN.x,IN.y)>.3?1:0;if(wd){B.wy=-IN.x*1.7;B.wp=-IN.y*1.4}else B.wy=-B.st*.5;B.lx=IN.x;B.ly=IN.y;if(B.dr>.4){const p=Math.round(B.dr*20)*10;score+=p;pop('Drift');pop('+'+p,1)}B.dr=0};
+const airStart=vy=>{B.tk=B.fk;if(B.fk){B.yaw+=PI;B.pit=-B.pit;B.rol=-B.rol;B.fk=0}B.g=0;B.air=0;B.vy=vy;B.sp=B.fl=B.wy=B.wp=B.lm=0;B.tg=null;B.tn=[];/* Vorgespannt: Stick halten und abdrücken nimmt die Drehung mit in die Luft */const wd=IN.pw>.25;B.lk=!wd&&Math.hypot(IN.x,IN.y)>.3?1:0;if(wd){B.wy=-IN.x*1.7;B.wp=-IN.y*1.4}else B.wy=-B.st*.5;B.lx=IN.x;B.ly=IN.y;if(B.dr>.4){const p=Math.round(B.dr*20)*10;score+=p;pop('Drift');pop('+'+p,1)}B.dr=0};
 function step(dt){T+=dt;IN.buf-=dt;if(IN.cg){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.cg=0}else for(const o of W.ob)if((o.t==='log'||o.t==='rock'&&Math.abs(o.u-B.u)<1.1)&&o.s>B.s&&o.s-B.s<B.v*.12+.5){release();break}}W.scan(B.s);
  B.sv+=(-B.sq*210-B.sv*15.5)*dt;B.dw+=(((B.g&&!B.done?Math.max(0,-IN.y-.3)*(B.v>1?.24:0)-Math.max(0,IN.y)*.05:0)-B.dv)*190-B.dw*17)*dt;B.dv=clamp(B.dv+B.dw*dt,-.24,.24);B.sq=clamp(B.sq+B.sv*dt,-.38,.2);B.rev*=1-Math.min(1,dt*7);
  if(B.dead){B.dead+=dt;const gy=W.H(B.s,B.u);for(const c of[B.cb,B.cr]){c.v.y-=G*dt;c.p.addScaledVector(c.v,dt);const a=W.lerp(W.A,B.s),d=(c.p.x-B.P.x)*Math.sin(a)+(c.p.z-B.P.z)*Math.cos(a),l=(c.p.x-B.P.x)*Math.cos(a)-(c.p.z-B.P.z)*Math.sin(a),f=W.H(B.s+d,B.u+l)+(c===B.cr?.05:.1);c.a+=c.r*dt;if(c.p.y<f){c.p.y=f;c.v.y=Math.abs(c.v.y)*.35;c.v.x*=.8;c.v.z*=.8;c.r*=.8}}
@@ -147,12 +153,12 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.c
   if(IN.buf>0&&B.air<.12&&!B.pop){IN.buf=0;B.vy+=2.1+IN.pw*1.5;if(IN.pw>.6&&mode==='play')pop('Pop!',1);IN.pw=0;B.pop=1;snd('hop')}
   if(B.lk&&(Math.hypot(IN.x,IN.y)<.3||Math.hypot(IN.x-B.lx,IN.y-B.ly)>.75))B.lk=0;
   /* Zeit bis zum Boden */const hh=Math.max(0,B.y-W.H(B.s+B.v*.35,B.u)),tl=(B.vy+Math.sqrt(B.vy*B.vy+2*G*hh))/G;
-  const ix=B.lk||B.air<.07?0:IN.x,iy=B.lk||B.air<.07?0:IN.y,late0=tl<.4&&B.air>.35,ax=!late0&&Math.abs(ix)>.3&&Math.abs(ix)>Math.abs(iy)*.45,ay=!late0&&Math.abs(iy)>.3&&Math.abs(iy)>Math.abs(ix)*.45;
+  const ix=B.lk||B.air<.07?0:IN.x,iy=B.lk||B.air<.07?0:IN.y,ax=Math.abs(ix)>.3&&Math.abs(ix)>Math.abs(iy)*.45,ay=Math.abs(iy)>.3&&Math.abs(iy)>Math.abs(ix)*.45;
   const rs=[.82,1,1.35][S.set.rot]*BS.sn,late=ss(.75,.45,tl);if(ax&&ay&&iy>0&&tl>.5){if(!B.lay){B.lay=1;B.ls=-Math.sign(ix)}}else if(!ax)B.lay=0;
   /* Flatspin: flach auf die Seite legen, rechtzeitig vor der Landung aufrichten */{const t=B.lay?1:Math.abs(B.wy)>2.2&&B.la>.4&&tl>.62?.9:0,k=t*(ax&&B.lay?1:1-late);B.lv+=((k-B.la)*(k>B.la?26:44)-B.lv*(k>B.la?9:12))*dt;B.la=clamp(B.la+B.lv*dt,0,1.05);B.lm=Math.max(B.lm,B.la)}
-  if(ax)B.wy+=(-Math.sign(ix)*Math.min(1,.45+Math.abs(ix)*.6)*5*rs-B.wy)*Math.min(1,dt*3.6*rs);else{/* Schwung bleibt: er dreht weiter zur nächsten sauberen Landung, wenn die Zeit reicht */let e=wrap(B.ph-B.yaw);if(Math.abs(e)>PI/2)e=wrap(e+PI);const w=Math.abs(B.wy);if(w>2.2&&e*B.wy<0&&Math.abs(e)>.5&&(PI-Math.abs(e))/clamp(w,3,4.4)<tl-.16)e+=Math.sign(B.wy)*PI;/* so ruhig wie möglich, so schnell wie nötig */const q=clamp(Math.abs(e)/Math.max(.12,tl-.1),4.8,7.5);B.wy+=(clamp(e*(tl<.5?8:5),-q,q)-B.wy)*Math.min(1,dt*(tl<.6?12:5))}
-  const back=Math.cos(B.yaw-B.ph)<0?-1:1;
-  if(ay&&!B.lay)B.wp+=(-Math.sign(iy)*Math.min(1,.45+Math.abs(iy)*.6)*5.3*rs-B.wp)*Math.min(1,dt*3.8*rs);else{let e=wrap(back*Math.atan2(B.vy,Math.max(B.v,4))*.85-B.pit);const w=Math.abs(B.wp);if(w>2.6&&e*B.wp<0&&Math.abs(e)>1.2&&(TAU-Math.abs(e))/clamp(w,3.4,5)<tl-.14)e+=Math.sign(B.wp)*TAU;const q=clamp(Math.abs(e)/Math.max(.12,tl-.1),5.2,8);B.wp+=(clamp(e*(tl<.5?8:5.2),-q,q)-B.wp)*Math.min(1,dt*(tl<.6?12:5))}
+  if(ax)B.wy+=(-Math.sign(ix)*Math.min(1,.45+Math.abs(ix)*.6)*5*rs-B.wy)*Math.min(1,dt*3.6*rs);else{let e=wrap(B.ph-B.yaw);if(Math.abs(e)>PI/2)e=wrap(e+PI);turn('wy',e,Math.abs(B.sp),dt)}
+  /* Das Bike folgt der Flugbahn, alles darüber hinaus dreht nur der Fahrer */const tg=Math.cos(B.yaw-B.ph)*Math.atan2(B.vy,Math.max(B.v,4))*.85;if(B.tg!==null)B.pit+=tg-B.tg;B.tg=tg;
+  if(ay&&!B.lay)B.wp+=(-Math.sign(iy)*Math.min(1,.45+Math.abs(iy)*.6)*5.3*rs-B.wp)*Math.min(1,dt*3.8*rs);else turn('wp',wrap(tg-B.pit),Math.abs(B.fl),dt);
   B.yaw+=B.wy*dt;B.sp+=B.wy*dt;B.pit+=B.wp*dt;B.fl+=B.wp*dt;B.rol+=(clamp(-B.wy*.045,-.3,.3)-B.rol)*Math.min(1,dt*4);B.st*=1-dt*6;
   if(IN.h&&B.air>.1){B.hold+=dt;const q=IN.dir>=0?IN.dir:B.hold>.2?8:-1;if(q>=0)B.am=Math.max(B.am||0,IN.amt);if(q>=0&&(B.tr<0||B.tr===q)){if(B.tr<0){snd('whoosh');B.tr=q;B.tt=0;B.tn.push([q,0])}B.tt+=dt;B.tp=Math.min(1,B.tp+dt*6);if(B.tp>.6)B.tn[B.tn.length-1][1]+=dt}else if(B.tr!==q)down(dt)}else{B.hold=0;down(dt)}}
  if(B.g){B.tp=Math.max(0,B.tp-dt*8);B.la*=1-Math.min(1,dt*10);B.lv=B.lay=0;/* Pumpen: bergab ducken bringt Tempo */if(IN.cg&&W.M[B.s|0]<-.1&&IN.ch<1.2)B.v+=1.3*dt}
