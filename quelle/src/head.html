@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Bergab MTB</title>
-<meta name="claude:search" content="Bergab is a 3D mountain bike downhill game in German, played with two thumbs on a phone or with a keyboard. Ride behind the biker down detailed alpine trails with waving grass, forests, a red canyon and snowy peaks, steer and drift through berms, launch off kickers, and combine flips, sideways spins, whips and grabs for points. Four trails, a daily trail, a ghost of your best run, missions, an endless run, a garage for custom bikes, helmets and clothes, a simple trail builder and a god mode. Similar to Descenders and Pumped BMX Flow; MTB, BMX, freeride, trick game.">
+<title>shoxtb</title>
+<meta name="claude:search" content="shoxtb is a 3D mountain bike downhill game in German, played with two thumbs on a phone or with a keyboard. Ride behind the biker down detailed alpine trails with waving grass, forests, a red canyon and snowy peaks, steer and drift through berms, launch off kickers, and combine flips, flatspins, corks, whips and grabs for points. Six trails including Jibpark, a line of big jumps at sunset, and Downhill, a steep foggy forest run with rock gardens, roots, drops and berms, a daily trail, a ghost of your best run, missions, an endless run, a garage for custom bikes with three invented component brands, helmets and clothes, an in-game phone with a parody clip app, camera, music and wallpapers, many settings, a helmet camera, a simple trail builder and a god mode. Similar to Descenders and Pumped BMX Flow; MTB, BMX, freeride, trick game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bergab">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="shoxtb">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,900&display=swap">
 <style>
 :root{color-scheme:light;--y:#ffd21f;--k:#17150f;--r:#d9281e;--w:#fffaf0}
@@ -100,23 +100,53 @@ input{font:700 19px "Barlow Condensed","Arial Narrow",sans-serif;user-select:tex
 #toast{position:fixed;inset:86px 0 auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#08703a;color:#fff;padding:9px 16px;border-radius:10px;font-size:20px;font-weight:700;pointer-events:none;text-align:center;z-index:3}
 .card h3{margin:12px 0 4px;font-size:18px}
 .tk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:11px 0;border-top:1px solid #17150f22;font-size:21px;font-weight:700;line-height:1.1}.tk small{display:block;font-size:16px;font-weight:600;margin-top:2px}.tk i{grid-column:1/3;height:9px;border-radius:9px;background:#e4dcc7;overflow:hidden}.tk u{display:block;height:100%;background:#08703a;border-radius:9px}
-@media(orientation:landscape) and (max-height:560px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}#menu #nav button{min-height:46px}#menu #post{gap:7px}#post .sg{min-height:74px}#live{top:62px}h1{font-size:64px}}
+@media(orientation:landscape) and (max-height:560px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}#menu #nav button{min-height:46px}#menu #post{gap:6px}#post .sg{min-height:64px}#live{top:62px}h1{font-size:64px}}
 .geo{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:16px;background:#f1ead9;border-radius:12px;padding:10px 12px}.geo b{grid-column:1/3;font-size:17px}.geo i{height:8px;border-radius:9px;background:#ddd3bb;overflow:hidden}.geo u{display:block;height:100%;background:var(--k);border-radius:9px}
 #gm{display:block;min-height:24px;margin-top:6px;color:#b3160e;font-size:18px}
 #live.ok{color:#8dff9f}
+#hud #bh{position:absolute;right:0;top:56px}#hud #bf{position:absolute;right:0;top:112px}#hud #bf.on{background:var(--r)}#phn{position:absolute;right:1px;top:1px;width:13px;height:13px;border-radius:50%;background:#ff3d7f;border:2px solid #fff}
+#nh{position:absolute;right:20px;top:max(20px,4vh);width:50px;height:50px;border-radius:15px;background:var(--w);display:grid;place-items:center;z-index:1}
+#ph{position:fixed;inset:0;background:#17150f88;display:grid;place-items:center;z-index:9}
+#pf{position:relative;width:min(350px,92vw);height:min(720px,94vh);background:#0d0e11;border-radius:42px;padding:10px;display:flex;flex-direction:column;box-shadow:0 18px 50px #000a;animation:pin .22s ease-out}@keyframes pin{from{transform:translateY(60px) rotate(4deg);opacity:0}}
+#pb{display:flex;justify-content:space-between;color:#fff;font-size:15px;padding:4px 22px 6px;font-variant-numeric:tabular-nums}
+#ps{flex:1;min-height:0;border-radius:26px;overflow-y:auto;overscroll-behavior:contain;background:#eef0ec;padding:14px;position:relative}
+#ps:not([class]),#ps[class=""]{color:#fff}.gal i{display:block;height:170px;border-radius:12px}.gal .sel i,.gal .sel img{outline:4px solid #0fa3a3;outline-offset:-4px}.gal button{font-size:17px}#ps h3{margin:16px 0 8px}
+#phh{height:34px;display:block;flex:none}#phh::after{content:"";display:block;width:110px;height:5px;border-radius:9px;background:#fff;margin:auto}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;padding-top:14px}.apps button{font-size:16px;text-shadow:0 1px 3px #0007}.apps i{display:grid;place-items:center;width:64px;height:64px;border-radius:17px;margin:0 auto 5px}.apps svg{width:40px;height:40px}
+.wg{margin:26px 4px 0;padding:14px 16px;border-radius:20px;background:#17150f55;font-size:19px;line-height:1.5}.wg b{font-size:26px}
+#ps header{display:flex;align-items:center;gap:8px;font-size:23px;margin:-6px 0 8px}#ps header button{width:44px;height:44px;font-size:36px;line-height:1}#ps header span{margin-left:auto;font-size:16px}
+#ps.wischi{background:#0d0e11;color:#fff;padding:14px 0 0;display:flex;flex-direction:column;overflow:hidden}#ps.wischi header{padding:0 12px 0 4px}
+.fd{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}.fd section{position:relative;height:100%;scroll-snap-align:start;overflow:hidden;display:grid;place-items:center}
+.fd canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;touch-action:pan-y}.fd strong{font:italic 900 64px/1 "Barlow Condensed","Arial Narrow",sans-serif;transform:rotate(-8deg);text-shadow:0 4px 0 #17150f66}.em div{padding:30px;text-align:center;font-size:20px}
+.cp{position:absolute;inset:auto 0 0;padding:50px 74px 14px 14px;background:linear-gradient(#0000,#000c);font-size:19px}.cp small,.cp span{display:block;font-size:16px;margin-top:3px}
+.ht{position:absolute;z-index:2;right:8px;bottom:70px;width:58px;font-size:40px;line-height:1;text-shadow:0 2px 6px #0009}.ht.on{color:#ff3d7f}.ht small{display:block;font-size:15px;color:#fff}
+.po{min-height:44px;padding:0 18px;border-radius:12px;background:#8dff9f;color:#17150f;margin:8px 8px 0 0;font-size:18px;font-weight:700}.po.g{background:#ffffff}.fb{display:flex;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal img{width:100%;height:170px;object-fit:cover;border-radius:12px;display:block}.big{display:block;max-width:100%;max-height:70%;margin:auto;border-radius:12px}
+.ch{margin-bottom:16px}.ch p{margin:5px 40px 0 0;padding:9px 13px;border-radius:16px;background:#fff;font-size:18px}.ch p.me{margin:5px 0 0 60px;background:#1f8f4a;color:#fff}.ch div{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.ch button{min-height:44px;padding:4px 13px;border-radius:22px;border:2px solid #1f8f4a;font-size:16px}
+.rw{display:block;width:100%;text-align:left;background:#fff;border-radius:14px;padding:11px 14px;margin-bottom:8px;font-size:20px}.rw small{display:block;font-size:16px}.rw.on{background:#7b2fbf;color:#fff}
+.eq{height:90px;display:flex;align-items:flex-end;gap:5px;margin-bottom:14px}.eq i{flex:1;background:#7b2fbf;border-radius:4px;height:8%}
+#pno{position:absolute;left:20px;right:20px;bottom:58px;box-shadow:0 4px 16px #0006;background:#fff;border-radius:14px;padding:11px 14px;text-align:center;font-size:18px}
+#fo{position:fixed;inset:0;touch-action:none;z-index:8}#fx{position:absolute;left:16px;top:max(16px,env(safe-area-inset-top,0px));min-height:46px;padding:0 18px;border-radius:14px;background:var(--w)}#fs{position:absolute;left:50%;bottom:30px;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:#fff;border:6px solid #17150f;box-shadow:0 0 0 4px #fff}#fo.bl::after{content:"";position:absolute;inset:0;background:#fff;pointer-events:none;animation:bl .35s forwards}@keyframes bl{to{opacity:0}}
+@media(orientation:landscape) and (max-height:560px){#pf{width:330px;border-radius:30px}#nh{right:auto;left:270px}.apps{gap:8px}.apps i{width:52px;height:52px}.wg{margin-top:12px;padding:8px 14px}.fd strong{font-size:44px}}
+#hud{z-index:2}#over{z-index:3}#fps{position:fixed;left:14px;top:74px;color:#fff;font-size:15px;text-shadow:0 1px 3px #000;pointer-events:none}
+.tb5 button{font-size:16px!important}.set.wd{display:block;padding:9px 0}.set.wd .seg{width:100%;margin-top:5px}
+.xt #pts,.xt #tim,.xt #gap,.xp #mid>*,.xn #live,.xl #tb i,.xh #hint{display:none!important}
+#st{transform-origin:50% 50%}#tb{transform-origin:100% 100%}.b0 #st,.b0 #tb{scale:.8}.b2 #st,.b2 #tb{scale:1.18}.dim #st,.dim #tb{opacity:.45}.flip.b2 #st{left:auto;right:16px}.flip.b2 #tb{right:-26px}
 </style></head><body>
 <canvas id="c" aria-label="Spielfeld"></canvas>
 <div id="vg"></div>
 <div id="hud" hidden><div><b id="pts">0</b><span id="tim">0:00,0</span> <span id="gap"></span></div>
 <div id="mid"><span>Strecke</span><div id="prog"><i></i></div><span id="fl">Flow</span><div id="flow"><i></i></div></div>
-<button id="bp" aria-label="Pause"><svg width="20" height="20" fill="#fff"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button></div>
-<div id="live"></div><div id="toast" role="status" hidden></div><div id="pops"></div><div id="hint" hidden></div>
+<button id="bp" aria-label="Pause"><svg width="20" height="20" fill="#fff"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button><button id="bh" aria-label="Handy"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M4 1h12v20H4z" fill="#fff"/><path d="M6 4h8v12H6z" fill="#17150f"/></svg><em id="phn" hidden></em></button><button id="bf" aria-label="Ragdoll: fallen lassen oder aufstehen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="5.5" cy="8" r="2.6" fill="#fff" stroke="none"/><path d="M8 11l6 4 6-1M9 11l2-6 4-2M14 15l-1 6M20 14l2 5"/></svg></button></div>
+<div id="fps" hidden></div><div id="live"></div><div id="toast" role="status" hidden></div><div id="pops"></div><div id="hint" hidden></div>
 <div id="pad" hidden><div id="zl"><div id="st"><i></i></div></div><div id="zr"><div id="tb"><span>Hop</span><i>↑ Superman</i><i>← Whip</i><i>↓ Table</i><i>→ Tailwhip</i></div></div></div>
-<section class="scr" id="menu"><h1>Bergab</h1><p id="sub">Strecke wird gebaut …</p>
+<section class="scr" id="menu"><button id="nh" aria-label="Handy"><svg width="22" height="26" viewBox="0 0 20 22"><path d="M4 1h12v20H4z" fill="#17150f"/><path d="M6 4h8v12H6z" fill="#8dff9f"/></svg></button><h1>shoxtb</h1><p id="sub">Strecke wird gebaut …</p>
 <div id="post"></div>
 <nav id="nav"><button id="nt">Aufgaben<small id="ntk"></small></button><button id="ng">Garage<small id="mcoin"></small></button><button id="nm">Map bauen<small>eigene Trails</small></button><button id="ns">Einstellungen<small>God Mode, Ton</small></button></nav></section>
 <div id="bar" hidden><button id="bb">Zurück</button><b id="bt"></b><button id="bg">Fahren</button></div>
 <canvas id="mini" hidden></canvas><div id="panel" hidden></div>
+<div id="ph" hidden><div id="pf"><div id="pb"><span id="phc"></span><span>5G</span></div><div id="ps"></div><div id="pno" role="status" hidden></div><button id="phh" aria-label="Home"></button></div></div>
+<div id="fo" hidden><button id="fx">Zurück</button><button id="fs" aria-label="Foto machen"></button></div>
 <section class="scr" id="over" hidden><div class="card" id="card"></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
