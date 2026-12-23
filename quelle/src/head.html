@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Bergab MTB</title>
-<meta name="claude:search" content="Bergab is a 3D mountain bike downhill game in German, played with two thumbs on a phone or with a keyboard. Ride behind the biker down detailed alpine trails with waving grass, forests and snowy peaks, steer and drift through berms, launch off kickers, and combine flips, sideways spins, whips and grabs for points. Three trails, an endless run, a garage for custom bikes, helmets and clothes, a simple trail builder and a god mode. Similar to Descenders and Pumped BMX Flow; MTB, BMX, freeride, trick game.">
+<meta name="claude:search" content="Bergab is a 3D mountain bike downhill game in German, played with two thumbs on a phone or with a keyboard. Ride behind the biker down detailed alpine trails with waving grass, forests, a red canyon and snowy peaks, steer and drift through berms, launch off kickers, and combine flips, sideways spins, whips and grabs for points. Four trails, a daily trail, a ghost of your best run, missions, an endless run, a garage for custom bikes, helmets and clothes, a simple trail builder and a god mode. Similar to Descenders and Pumped BMX Flow; MTB, BMX, freeride, trick game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bergab">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,900&display=swap">
@@ -23,9 +23,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .scr>*{width:100%;max-width:400px}
 h1{margin:0;font:italic 900 clamp(68px,23vw,112px)/.85 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 0 #17150f55}
 h1+p{margin:0;color:#fff;font-size:20px;text-shadow:0 1px 5px #000a}
-#post{position:relative;display:grid;gap:11px;margin-top:auto;padding:12px 0}
+#post{position:relative;display:grid;gap:8px;margin-top:auto;padding:12px 0}
 #post::before{content:"";position:absolute;left:26px;top:0;bottom:-60px;width:16px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#c9ced0,#7f898d)}
-.sg{position:relative;min-height:62px;display:flex;align-items:center;gap:12px;text-align:left;padding:7px 40px 7px 16px;background:var(--y);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);width:100%}
+.sg{position:relative;min-height:55px;display:flex;align-items:center;gap:12px;text-align:left;padding:7px 40px 7px 16px;background:var(--y);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);width:100%}
 .sg:active{filter:brightness(.92)}
 .sg>i{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid #fff}
 .sg span{flex:1;font-size:26px;font-weight:700;line-height:1}.sg small{display:block;font-size:16px;font-weight:600;margin-top:3px}
@@ -56,9 +56,9 @@ h1+p{margin:0;color:#fff;font-size:20px;text-shadow:0 1px 5px #000a}
 #tb span{text-align:center;line-height:.95}#tb.air span{font-size:23px;margin-top:-16px}
 #tb i{position:absolute;font-style:normal;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000c,0 0 2px #000;white-space:nowrap;opacity:0;transition:opacity .12s}
 #tb.air i{opacity:1}#tb i:nth-of-type(1){top:-25px}#tb i:nth-of-type(2){right:130px}#tb i:nth-of-type(3){bottom:8px;color:var(--k);text-shadow:none}#tb i:nth-of-type(4){top:-48px;right:-16px}
-#pops{position:fixed;inset:23% 12px auto;display:grid;justify-items:center;pointer-events:none;text-align:center}
+#pops{position:fixed;inset:20% 12px auto;display:grid;justify-items:center;pointer-events:none;text-align:center}
 #pops b{font:italic 900 clamp(32px,9.5vw,52px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;paint-order:stroke;-webkit-text-stroke:7px var(--k);animation:p 1.6s both}
-#pops b.s{font-size:32px;color:var(--y)}
+#pops b.s{font-size:28px;color:var(--y)}
 @keyframes p{0%{transform:scale(1.7);opacity:0}10%{transform:none;opacity:1}78%{opacity:1}100%{opacity:0}}
 #hint{position:fixed;inset:86px 0 auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--y);padding:8px 16px;border-radius:10px;font-size:20px;font-weight:700;pointer-events:none;text-align:center}
 @media(orientation:landscape) and (max-height:560px){#st,#tb{bottom:20px;width:112px;height:112px}#st i{left:26px;top:26px}#tb i:nth-of-type(2){right:118px}#pops{top:16%}}
@@ -66,8 +66,8 @@ h1+p{margin:0;color:#fff;font-size:20px;text-shadow:0 1px 5px #000a}
 .act{flex-wrap:wrap}.act button{flex:1 1 40%}
 #vg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0a0a1a2e 100%)}
 
-#nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#nav button{background:var(--w);border-radius:14px;min-height:62px;font-size:19px;font-weight:700;line-height:1.05;padding:8px 4px}#nav small{display:block;font-size:14px;font-weight:600;margin-top:3px;opacity:.75}
+#nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#nav button{background:var(--w);border-radius:14px;min-height:54px;font-size:19px;font-weight:700;line-height:1.05;padding:8px 4px}#nav small{display:block;font-size:14px;font-weight:600;margin-top:3px;opacity:.75}
 #bar{position:fixed;inset:12px 12px auto;display:flex;gap:10px;align-items:center;justify-content:space-between;color:#fff}
 #bar b{flex:1;text-align:center;font-size:24px;text-shadow:0 1px 5px #000b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bar button{min-height:48px;padding:0 16px;border-radius:14px;background:var(--w);color:var(--k);font-size:20px;font-weight:700}#bar #bg{background:var(--y)}
@@ -91,17 +91,26 @@ input{font:700 19px "Barlow Condensed","Arial Narrow",sans-serif;user-select:tex
 .mp{display:flex;gap:8px;align-items:center;border-top:1px solid #17150f22;padding:8px 0}.mp span{flex:1;font-size:21px;font-weight:700;line-height:1.05;overflow-wrap:anywhere}.mp small{display:block;font-size:15px;font-weight:600}
 .flip #zl{left:auto;right:0}.flip #zr{right:auto;left:0}.flip #tb{right:4px}
 @media(orientation:landscape) and (max-height:560px){#panel{inset:0 0 0 auto;width:46%;max-height:none;border-radius:22px 0 0 22px}#bar{right:calc(46% + 12px)}#nav{align-self:end}#menu #nav button{min-height:54px;font-size:17px}}
+#menu #post{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#post::before{display:none}
+#post .sg{min-height:78px;padding:8px 24px 8px 12px;gap:9px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}#post .sg>i{width:18px;height:18px;border-width:2px;align-self:flex-start;margin-top:2px}#post .sg span{font-size:22px}#post .sg small{font-size:15px;margin-top:2px}#post .sg em{display:block;font-size:16px;margin-top:2px;line-height:1}
+#mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 8px;align-items:center;text-align:left;line-height:1}#prog,#flow{margin:0}#fl{min-width:66px}#prog[hidden]{display:block!important;visibility:hidden}
+#gap{margin-left:4px;color:#ffb3a8}#gap.up{color:#a6f0b4}
+#live{position:fixed;inset:132px 12px auto;text-align:center;pointer-events:none;color:#fff;font-size:24px;font-weight:700;text-shadow:0 1px 5px #000b,0 0 2px #000}
+#toast{position:fixed;inset:86px 0 auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#08703a;color:#fff;padding:9px 16px;border-radius:10px;font-size:20px;font-weight:700;pointer-events:none;text-align:center;z-index:3}
+.card h3{margin:12px 0 4px;font-size:18px}
+.tk{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:11px 0;border-top:1px solid #17150f22;font-size:21px;font-weight:700;line-height:1.1}.tk small{display:block;font-size:16px;font-weight:600;margin-top:2px}.tk i{grid-column:1/3;height:9px;border-radius:9px;background:#e4dcc7;overflow:hidden}.tk u{display:block;height:100%;background:#08703a;border-radius:9px}
+@media(orientation:landscape) and (max-height:560px){#nav{grid-template-columns:repeat(2,minmax(0,1fr))}#menu #nav button{min-height:46px}#menu #post{gap:7px}#post .sg{min-height:74px}#live{top:62px}h1{font-size:64px}}
 </style></head><body>
 <canvas id="c" aria-label="Spielfeld"></canvas>
 <div id="vg"></div>
-<div id="hud" hidden><div><b id="pts">0</b><span id="tim">0:00,0</span></div>
-<div id="mid"><div id="prog"><i></i></div><div id="flow"><i></i></div><span id="fl">Flow</span></div>
+<div id="hud" hidden><div><b id="pts">0</b><span id="tim">0:00,0</span> <span id="gap"></span></div>
+<div id="mid"><span>Strecke</span><div id="prog"><i></i></div><span id="fl">Flow</span><div id="flow"><i></i></div></div>
 <button id="bp" aria-label="Pause"><svg width="20" height="20" fill="#fff"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button></div>
-<div id="pops"></div><div id="hint" hidden></div>
+<div id="live"></div><div id="toast" role="status" hidden></div><div id="pops"></div><div id="hint" hidden></div>
 <div id="pad" hidden><div id="zl"><div id="st"><i></i></div></div><div id="zr"><div id="tb"><span>Hop</span><i>↑ Superman</i><i>← Whip</i><i>↓ Table</i><i>→ Tailwhip</i></div></div></div>
 <section class="scr" id="menu"><h1>Bergab</h1><p id="sub">Strecke wird gebaut …</p>
 <div id="post"></div>
-<nav id="nav"><button id="ng">Garage<small id="mcoin"></small></button><button id="nm">Map bauen<small>eigene Trails</small></button><button id="ns">Einstellungen<small>God Mode, Ton</small></button></nav></section>
+<nav id="nav"><button id="nt">Aufgaben<small id="ntk"></small></button><button id="ng">Garage<small id="mcoin"></small></button><button id="nm">Map bauen<small>eigene Trails</small></button><button id="ns">Einstellungen<small>God Mode, Ton</small></button></nav></section>
 <div id="bar" hidden><button id="bb">Zurück</button><b id="bt"></b><button id="bg">Fahren</button></div>
 <canvas id="mini" hidden></canvas><div id="panel" hidden></div>
 <section class="scr" id="over" hidden><div class="card" id="card"></div></section>
