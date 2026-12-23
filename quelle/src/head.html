@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Bergab MTB</title>
+<meta name="claude:search" content="Bergab is a 3D mountain bike downhill game in German, played with two thumbs on a phone or with a keyboard. Ride behind the biker down detailed alpine trails with waving grass, forests and snowy peaks, steer and drift through berms, launch off kickers, and combine flips, sideways spins, whips and grabs for points. Three trails, an endless run, a garage for custom bikes, helmets and clothes, a simple trail builder and a god mode. Similar to Descenders and Pumped BMX Flow; MTB, BMX, freeride, trick game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bergab">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,900&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd21f;--k:#17150f;--r:#d9281e;--w:#fffaf0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#23566b;color:var(--k);font:600 18px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:12px 14px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;color:#fff;pointer-events:none;text-shadow:0 1px 4px #0009;font-variant-numeric:tabular-nums}
+#hud b{display:block;font-size:34px;line-height:1;font-weight:700}
+#hud button{pointer-events:auto;width:46px;height:46px;border-radius:50%;background:#17150f99;display:grid;place-items:center}
+#mid{flex:1;max-width:230px;padding-top:5px;font-size:16px;text-align:center}
+#prog,#flow{height:8px;border-radius:9px;background:#17150f88;overflow:hidden;margin-bottom:5px}
+#prog i,#flow i{display:block;height:100%;width:0;background:#fff;border-radius:9px}#flow i{background:var(--r)}
+.scr{position:fixed;inset:0;overflow-y:auto;padding:max(20px,4vh) 20px 20px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.scr>*{width:100%;max-width:400px}
+h1{margin:0;font:italic 900 clamp(68px,23vw,112px)/.85 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 0 #17150f55}
+h1+p{margin:0;color:#fff;font-size:20px;text-shadow:0 1px 5px #000a}
+#post{position:relative;display:grid;gap:11px;margin-top:auto;padding:12px 0}
+#post::before{content:"";position:absolute;left:26px;top:0;bottom:-60px;width:16px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#c9ced0,#7f898d)}
+.sg{position:relative;min-height:62px;display:flex;align-items:center;gap:12px;text-align:left;padding:7px 40px 7px 16px;background:var(--y);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);width:100%}
+.sg:active{filter:brightness(.92)}
+.sg>i{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid #fff}
+.sg span{flex:1;font-size:26px;font-weight:700;line-height:1}.sg small{display:block;font-size:16px;font-weight:600;margin-top:3px}
+.sg em{font-style:normal;font-size:19px;letter-spacing:1px;white-space:nowrap}
+#garage{background:var(--w);border-radius:18px;padding:12px 14px;position:relative}
+#garage header{display:flex;justify-content:space-between;font-size:19px;margin-bottom:8px}
+#bikes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#bikes button{border-radius:12px;padding:6px 2px;min-height:70px;background:#ece5d3;font-size:15px}
+#bikes button.sel{background:var(--k);color:#fff}
+#bikes svg{display:block;width:54px;height:32px;margin:0 auto 2px}
+.card{background:var(--w);border-radius:22px;padding:20px;margin-block:auto}
+.card h2{margin:0 0 10px;font:italic 900 46px/.95 "Barlow Condensed","Arial Narrow",sans-serif}
+.card p{margin:0;display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #17150f22;font-size:20px;font-variant-numeric:tabular-nums}
+.card p.ok b{color:#08703a}
+.act{display:flex;gap:10px;margin-top:16px}.act button{flex:1;min-height:54px;border-radius:14px;background:#e4dcc7;font-size:21px;font-weight:700}.act button:first-child{background:var(--y)}
+@media(orientation:landscape) and (max-height:560px){
+#menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-content:start}
+#menu>*{max-width:none}#post{grid-column:2;grid-row:1/4;margin:0;align-self:center;gap:8px}h1{font-size:76px}#garage{align-self:end}.sg{min-height:56px}
+.card{max-width:460px;padding:14px 18px}.card p{padding:4px 0}.card h2{font-size:36px;margin-bottom:4px}.act{margin-top:8px}}
+
+#pad{position:fixed;inset:0;pointer-events:none}
+#zl,#zr{position:absolute;top:80px;bottom:0;width:50%;pointer-events:auto;touch-action:none}#zl{left:0}#zr{right:0}
+#st,#tb{position:absolute;bottom:34px;border-radius:50%;pointer-events:none}
+#st{left:22px;width:124px;height:124px;background:#fffaf02e;border:3px solid #fffaf0b0}
+#st i{position:absolute;left:32px;top:32px;width:54px;height:54px;border-radius:50%;background:#fffaf0e8;box-shadow:0 3px 0 #17150f55}
+#tb{right:26px;width:124px;height:124px;background:var(--y);display:grid;place-items:center;font-size:27px;font-weight:700;box-shadow:0 5px 0 #17150f66}
+#tb.on{transform:translateY(4px);box-shadow:none;background:#fff}
+#tb i{position:absolute;font-style:normal;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000c,0 0 2px #000;white-space:nowrap;opacity:0;transition:opacity .12s}
+#tb.air i{opacity:1}#tb i:nth-of-type(1){top:-25px}#tb i:nth-of-type(2){right:130px}#tb i:nth-of-type(3){bottom:8px;color:var(--k);text-shadow:none}#tb i:nth-of-type(4){top:-48px;right:-16px}
+#pops{position:fixed;inset:23% 12px auto;display:grid;justify-items:center;pointer-events:none;text-align:center}
+#pops b{font:italic 900 clamp(32px,9.5vw,52px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;paint-order:stroke;-webkit-text-stroke:7px var(--k);animation:p 1.6s both}
+#pops b.s{font-size:32px;color:var(--y)}
+@keyframes p{0%{transform:scale(1.7);opacity:0}10%{transform:none;opacity:1}78%{opacity:1}100%{opacity:0}}
+#hint{position:fixed;inset:86px 0 auto;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--y);padding:8px 16px;border-radius:10px;font-size:20px;font-weight:700;pointer-events:none;text-align:center}
+@media(orientation:landscape) and (max-height:560px){#st,#tb{bottom:20px;width:112px;height:112px}#st i{left:26px;top:26px}#tb i:nth-of-type(2){right:118px}#pops{top:16%}}
+@media(prefers-reduced-motion:reduce){#pops b{animation-name:q}@keyframes q{0%,80%{opacity:1}100%{opacity:0}}}
+.act{flex-wrap:wrap}.act button{flex:1 1 40%}
+#vg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0a0a1a2e 100%)}
+
+#nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#nav button{background:var(--w);border-radius:14px;min-height:62px;font-size:19px;font-weight:700;line-height:1.05;padding:8px 4px}#nav small{display:block;font-size:14px;font-weight:600;margin-top:3px;opacity:.75}
+#bar{position:fixed;inset:12px 12px auto;display:flex;gap:10px;align-items:center;justify-content:space-between;color:#fff}
+#bar b{flex:1;text-align:center;font-size:24px;text-shadow:0 1px 5px #000b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar button{min-height:48px;padding:0 16px;border-radius:14px;background:var(--w);color:var(--k);font-size:20px;font-weight:700}#bar #bg{background:var(--y)}
+#mini{inset:70px auto auto 12px;width:104px;height:104px;border-radius:14px;background:#17150f80;pointer-events:none}
+#panel{position:fixed;inset:auto 0 0;max-height:54%;overflow-y:auto;overscroll-behavior:contain;background:var(--w);border-radius:22px 22px 0 0;padding:12px 12px max(14px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:10px;align-content:start}
+.tight .bt{padding:4px 10px}.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}.row::-webkit-scrollbar{display:none}
+.bt{flex:none;min-height:44px;padding:4px 14px;border-radius:12px;background:#e9e1cd;font-size:18px;font-weight:700;line-height:1.05}.bt small{display:block;font-size:14px;font-weight:600}
+.bt.sel,.tl.sel{background:var(--k);color:#fff}.bt.y{background:var(--y);color:var(--k)}.bt.red{color:#b3160e}.bt:disabled{opacity:.4}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#e9e1cd;border-radius:13px;padding:4px}.seg button{min-height:42px;border-radius:10px;font-size:18px;font-weight:700}.seg .sel{background:var(--k);color:#fff}
+#panel h3{margin:2px 0 -4px;font-size:18px;font-weight:700}
+.opt{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}.opt .bt{min-height:50px;padding:4px 6px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}.sw button{height:44px;border-radius:12px;box-shadow:inset 0 0 0 1px #17150f33;font-size:14px;font-weight:700}.sw .sel{outline:3px solid var(--k);outline-offset:2px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px}
+.tl{flex:none;width:66px;min-height:62px;border-radius:12px;background:#e9e1cd;font-size:14px;font-weight:700;line-height:1;padding:5px 2px}.pal .tl{width:auto}.tl svg{display:block;width:46px;height:28px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tl.bad{box-shadow:inset 0 0 0 3px var(--r)}.tl.fix{background:none;opacity:.7}
+#msg{font-size:17px;min-height:22px;flex:1}#msg.bad{color:#b3160e}#msg.ok{color:#08703a}
+input{font:700 19px "Barlow Condensed","Arial Narrow",sans-serif;user-select:text;-webkit-user-select:text;border:2px solid #17150f44;border-radius:12px;background:#fff;color:var(--k);height:46px;padding:0 12px;width:100%}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;border-top:1px solid #17150f22;font-size:20px;text-align:left}.set small{display:block;font-size:15px;font-weight:600;opacity:.75}
+.set i{flex:none;width:54px;height:32px;border-radius:20px;background:#c9c0aa;position:relative;transition:.15s}.set i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}.set[aria-checked=true] i{background:#08703a}.set[aria-checked=true] i::after{left:26px}
+.set .seg{flex:none;width:200px}.set .seg button{font-size:16px;min-height:38px}
+.mp{display:flex;gap:8px;align-items:center;border-top:1px solid #17150f22;padding:8px 0}.mp span{flex:1;font-size:21px;font-weight:700;line-height:1.05;overflow-wrap:anywhere}.mp small{display:block;font-size:15px;font-weight:600}
+.flip #zl{left:auto;right:0}.flip #zr{right:auto;left:0}.flip #tb{right:4px}
+@media(orientation:landscape) and (max-height:560px){#panel{inset:0 0 0 auto;width:46%;max-height:none;border-radius:22px 0 0 22px}#bar{right:calc(46% + 12px)}#nav{align-self:end}#menu #nav button{min-height:54px;font-size:17px}}
+</style></head><body>
+<canvas id="c" aria-label="Spielfeld"></canvas>
+<div id="vg"></div>
+<div id="hud" hidden><div><b id="pts">0</b><span id="tim">0:00,0</span></div>
+<div id="mid"><div id="prog"><i></i></div><div id="flow"><i></i></div><span id="fl">Flow</span></div>
+<button id="bp" aria-label="Pause"><svg width="20" height="20" fill="#fff"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button></div>
+<div id="pops"></div><div id="hint" hidden></div>
+<div id="pad" hidden><div id="zl"><div id="st"><i></i></div></div><div id="zr"><div id="tb"><span>Hop</span><i>↑ Superman</i><i>← Whip</i><i>↓ Table</i><i>→ Tailwhip</i></div></div></div>
+<section class="scr" id="menu"><h1>Bergab</h1><p id="sub">Strecke wird gebaut …</p>
+<div id="post"></div>
+<nav id="nav"><button id="ng">Garage<small id="mcoin"></small></button><button id="nm">Map bauen<small>eigene Trails</small></button><button id="ns">Einstellungen<small>God Mode, Ton</small></button></nav></section>
+<div id="bar" hidden><button id="bb">Zurück</button><b id="bt"></b><button id="bg">Fahren</button></div>
+<canvas id="mini" hidden></canvas><div id="panel" hidden></div>
+<section class="scr" id="over" hidden><div class="card" id="card"></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
