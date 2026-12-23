@@ -1,4 +1,4 @@
 #!/bin/sh
 # Setzt index.html aus den Teilen zusammen
 cd "$(dirname "$0")"
-{ cat head.html; echo "addEventListener('error',()=>{if(!window.ok3d)document.getElementById('sub').textContent='Die 3D-Ansicht startet hier nicht. Bitte neu laden oder einen anderen Browser nehmen.'});"; cat a.js b.js snd.js d.js e.js m.js h.js c.js; } | sed "s/^let lt=0,acc=0,sl=0,nf=0;/window.ok3d=1;&/" > ../index.html
+{ cat head.html; echo "addEventListener('error',()=>{if(!window.ok3d)document.getElementById('sub').textContent='Die 3D-Ansicht startet hier nicht. Bitte neu laden oder einen anderen Browser nehmen.'});"; cat a.js b.js snd.js d.js e.js m.js h.js w.js c.js; } | sed "s/^let lt=0,acc=0,sl=0,nf=0;/window.ok3d=1;&/" > ../index.html

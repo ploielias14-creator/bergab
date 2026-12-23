@@ -6,7 +6,7 @@
 
 **Drin:** neun Strecken mit Big Air Line, Jibpark und Downhill, Flips, Spins und neun Tricks, Garage mit drei erfundenen Teile-Marken (Föhn, Zirbel, Grantig), Handy im Spiel mit Clips, Kamera und Musik, Ragdoll, Strecken-Baukasten und viele Einstellungen.
 
-Neu: Marken-Teile lassen sich umfärben und werden mit einem kleinen Minispiel montiert. In deinem Haus kannst du herumlaufen, kochen, in der Werkstatt am Bike bauen und schlafen.
+**Haus:** Küche, Schlafzimmer, Kleiderschrank und eine Werkstatt, in der das Bike am Montageständer hängt. Dort drehst du Schrauben mit dem Mausrad oder dem Finger raus und rein, tauschst Teile und spielst für jedes Teil ein eigenes Minispiel. Die Garage im Menü ist für schnelle Farben und Schriftzüge.
 
 **Tasten am Computer:** W A S D fahren und drehen, Leertaste Hop, Pfeile Tricks, H Handy, G Ragdoll, C Kamera, P Pause.
 
