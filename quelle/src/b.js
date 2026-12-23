@@ -127,19 +127,19 @@ const V=(x,y,z)=>new V3(x,y,z);
 function pose(){const fk=B.g&&B.fk&&!B.dead,sg=fk?-1:1,t=B.tp,z=B.tr,a=n=>z===n?t*t*(3-2*t):0,q=B.sq,g=B.g,bob=g&&!B.done?Math.sin(B.ped*2)*.02:0;
  let tw=a(0)?B.tt*9.5:0,bs=a(1)?B.tt*12:0;tw=mix(Math.round(tw/TAU)*TAU,tw,Math.min(1,t*1.3));bs=mix(Math.round(bs/TAU)*TAU,bs,Math.min(1,t*1.3));
  /* Whip = Rad quer, Table = Rad flach */
- bk.rotation.order='YXZ';bk.rotation.set(a(2)*.35-a(6)*.35,a(4)*1.25+a(6)*.5,-a(4)*.95+a(6)*1.35);bk.position.set(-HD[0],-HD[1],-HD[2]).applyQuaternion(bk.quaternion).add(V(HD[0]+a(4)*.12-a(6)*.12,HD[1]+a(4)*.12+a(6)*.18+a(2)*.1,HD[2]+a(2)*.2));
+ bk.rotation.order='YXZ';bk.rotation.set(a(2)*.35-a(6)*.35+a(8)*.22,a(4)*1.25+a(6)*.5,-a(4)*.95+a(6)*1.35);bk.position.set(-HD[0],-HD[1],-HD[2]).applyQuaternion(bk.quaternion).add(V(HD[0]+a(4)*.12-a(6)*.12,HD[1]+a(4)*.12+a(6)*.18+a(2)*.1,HD[2]+a(2)*.2));
  frm.rotation.y=tw;bar.rotation.y=bs-(g?B.st*.3*sg:0)+a(4)*-.8;frm.position.y=HD[1]+q*.35;bar.position.y=HD[1]+q*.35;wr.position.y=wf.position.y=WY-HD[1]-q*.35;
  wr.rotation.x=wf.rotation.x=B.wh;crank.rotation.x=B.ped;bk.updateMatrix();frm.updateMatrix();bar.updateMatrix();crank.updateMatrix();
  const c=g?(IN.y>.4&&mode==='play'?-.2:0):.02,hip=V(0,1.2+q*1.1+c+bob,-.42),sh=V(0,1.56+q*.95+c*1.1+bob,.06),L=(v,x,y,w,k)=>v.lerp(V(x,y,w),k);
  if(g)hip.x=sh.x=-B.rol*sg*.12;
- L(hip,0,1.5,-.5,a(2));L(sh,0,1.55,.05,a(2));L(hip,0,1.45,-.3,a(0));L(sh,0,1.85,.08,a(0));L(sh,0,1.8,-.12,a(3));L(sh,0,1.72,-.02,a(1));L(hip,-.3,1.35,-.3,a(4));L(sh,-.05,1.68,.08,a(4));L(hip,.12,1.4,-.3,a(6));L(sh,0,1.72,.1,a(6));
+ L(hip,0,1.5,-.5,a(2));L(sh,0,1.55,.05,a(2));L(hip,.16,1.52,-.48,a(8));L(sh,.03,1.62,.04,a(8));L(hip,0,1.45,-.3,a(0));L(sh,0,1.85,.08,a(0));L(sh,0,1.8,-.12,a(3));L(sh,0,1.72,-.02,a(1));L(hip,-.3,1.35,-.3,a(4));L(sh,-.05,1.68,.08,a(4));L(hip,.12,1.4,-.3,a(6));L(sh,0,1.72,.1,a(6));
  const hd=sh.clone().add(V(0,.27,.13));segm(MP.t,hip,sh);MP.hip.position.copy(hip);MP.sh.position.copy(sh);segm(MP.nk,sh,hd);MP.hd.position.copy(hd);MP.hd.rotation.set(.12-B.pit*.0,a(4)*-.5-(g?B.st*.35*sg:0)+(fk?1.5:0),0);poseX(hip,sh);
  for(const i of[0,1]){const s=i?1:-1,gp=V(s*.33,.15,-.01).applyMatrix4(bar.matrix).applyMatrix4(bk.matrix);
   L(gp,s*.85,2.05,-.1,a(3));L(gp,s*.5,1.5,.35,a(1)*.9);
   const S0=sh.clone().add(V(s*.2,0,0)),el=ik(S0,gp,.36,V(s,-.35,-.3));segm(MP['ua'+i],S0,el);segm(MP['la'+i],el,gp);MP['ha'+i].position.copy(gp);MP['el'+i].position.copy(el);
   const pd=V(s*.17,.05,s*-.17);pd.applyMatrix4(crank.matrix).applyMatrix4(frm.matrix);if(z===0&&t>.3){pd.set(s*.17,.75,-.05)}pd.applyMatrix4(bk.matrix);
-  L(pd,s*.14,1.55,-1.32,a(2));L(pd,s*.85,.75,.15,a(5));if(i)L(pd,-.62,1.05,.55,a(7));
-  const H0=hip.clone().add(V(s*.09,-.02,0)),kn=ik(H0,pd,.46,V(s*.35,.2,1));segm(MP['th'+i],H0,kn);segm(MP['si'+i],kn,pd);MP['kn'+i].position.copy(kn);MP['fo'+i].position.copy(pd);MP['fo'+i].rotation.set(a(2)*1.3,s*.12,0)}
+  L(pd,s*.14,1.55,-1.32,a(2));L(pd,s*.85,.75,.15,a(5));/* Indian Air: gestreckte Beine seitlich gekreuzt */L(pd,i?.02:.68,i?1.3:1.62,i?-1.28:-1.16,a(8));if(i)L(pd,-.62,1.05,.55,a(7));
+  const H0=hip.clone().add(V(s*.09,-.02,0)),kn=ik(H0,pd,.46,V(s*.35,.2,1));segm(MP['th'+i],H0,kn);segm(MP['si'+i],kn,pd);MP['kn'+i].position.copy(kn);MP['fo'+i].position.copy(pd);MP['fo'+i].rotation.set((a(2)+a(8))*1.3,s*.12,0)}
  const E=[-B.pit*sg,B.yaw+B.rev+(fk?PI:0),0];
  if(B.dead){root.position.copy(B.cb.p).add(V(0,.35,0));root.rotation.set(B.cb.a*.8,B.yaw,B.cb.a*.5,'YXZ');man.position.copy(B.cr.p);man.rotation.set(B.cr.a,B.yaw,.4,'YXZ');man.translateY(-.9);man.position.y+=.45}
  else for(const o of[root,man]){o.position.copy(B.P);o.position.y+=.0;o.rotation.set(E[0],E[1],-B.rol*sg,'YXZ');if(!g){/* um den Schwerpunkt drehen */o.position.y+=.95;o.translateY(-.95)}}
