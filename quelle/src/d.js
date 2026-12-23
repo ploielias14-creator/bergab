@@ -61,7 +61,7 @@ function buildCam(F,dt){const q=W.span[sel],a=q?q[0]:4,z=q?q[1]-8:12,m=(a+z)/2,n
 const leave=()=>{RB.visible=false;edit=null;TRY={}};
 
 /* ---------- Einstellungen ---------- */
-function applySet(){document.body.classList.toggle('flip',!!S.set.flip);G=god('moon')?5.5:11}
+function applySet(){document.body.classList.toggle('flip',!!S.set.flip);G=god('moon')?5:9.81}
 function settings(){const s=S.set,sw=(k,n,d,v=s[k])=>`<button class="set" role="switch" aria-checked="${!!v}" data-w="${k}"><span>${n}${d?`<small>${d}</small>`:''}</span><i></i></button>`,sg=(k,n,o,v)=>`<div class="set"><span>${n}</span><div class="seg">${o.map((t,i)=>`<button data-g="${k}" data-i="${i}" class="${v===i?'sel':''}">${t}</button>`).join('')}</div></div>`,y=$('over').scrollTop;$('menu').hidden=$('hud').hidden=true;
  card('<h2>Einstellungen</h2>'+sw('god','God Mode','Alle Bikes, Teile und Skins gratis')+(s.god?sw('nc','Keine Stürze','Rekorde zählen dann nicht')+sw('moon','Mond-Schwerkraft','Riesige Sprünge, ohne Rekorde')+sw('fast','Super-Tempo','Viel schneller, ohne Rekorde'):'')+sw('snd','Ton','',!S.mute)+sg('gfx','Grafik',GF.map(g=>g.n),gq)+sg('steer','Lenkung',['Sanft','Normal','Direkt'],s.steer)+sg('cam','Kamera',['Nah','Normal','Weit'],s.cam)+sw('flip','Tasten tauschen','Lenken rechts, Tricks links'),[['Fertig',menu]]);$('over').scrollTop=y;
  $('card').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const k=b.dataset.w;if(k==='snd')S.mute=!S.mute;else s[k]=s[k]?0:1;save();applySet();if(k==='god')buildBiker();settings()});
