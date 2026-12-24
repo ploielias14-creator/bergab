@@ -1,6 +1,6 @@
 /* ---------- Garage ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pan=$('panel');let tabG=0,secG=0,GA=.7,GD=0,edit=null,sel=-1,BA=0,undo=[],bTab=0,bad=-1,bt0=0,drag=null;
-const TABS=[[['Fertig',['set']],['Rahmen',['fc','f2','fp']],['Farben',['gc','wc','tc','sc']],['Schriftzug',['mk']],['Anbauteile',['xt']]],[['Kopf',['he','hc','br','lc']],['Trikot',['js','jc','j2','nu']],['Hose',['ho','pc','kp']],['Schuhe',['sf','gl']],['Extras',['ex','ec','sk']]]];
+const TABS=[[['Fertig',['set']],['Rahmen',['fc','f2','fp']],['Farben',['gc','wc','tc','sc']],['Schriftzug',['mk']],['Anbauteile',['xt']]],[['Kopf',['he','hc','br','lc']],['Trikot',['jf','js','jc','j2','nu']],['Hose',['ho','pc','kp']],['Schuhe',['sf','gl']],['Extras',['ex','ec','sk']]]];
 const price=(k,i)=>SL[k].s||SL[k].num?0:(SL[k].c?COL[i][2]:SL[k].o[i][1])||0,key=(k,i)=>(SL[k].c?'col':k)+':'+i,owns=(k,i)=>god()||!price(k,i)||S.items.includes(key(k,i));
 function show(o){for(const i of['menu','over','hud','pad','hint'])$(i).hidden=true;$('panel').hidden=$('bar').hidden=false;$('mini').hidden=o!=='build';$('pops').replaceChildren()}
 function garage(){hOff();tabG=secG=0;$('bb').textContent='Zurück';reset();audio();begin(TR[0],22);mode='garage';B.pit=Math.atan((W.H(B.s+.6,0)-W.H(B.s-.6,0))/1.2);GD=tabG?3.1:4;B.v=0;show('garage');$('bt').textContent='Garage';$('bg').textContent='Zufall';drawG()}
