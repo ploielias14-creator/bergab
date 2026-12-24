@@ -74,11 +74,10 @@ function oJumps(t,k){if(!t.j)return;const r=rnd(k*31+7),J=OJT[t.j];let l=34,n=0;
 function oH(x,z){const X=clamp((x+OR)/OD,1,ON-2.001),Z=clamp((z+OR)/OD,1,ON-2.001),i=X|0,j=Z|0,a=X-i,b=Z-j,c=(p,q,r,s,t)=>q+.5*t*(r-p+t*(2*p-5*q+4*r-s+t*(3*(q-r)+s-p))),r=k=>{const I=(j+k)*ON+i;return c(OH[I-1],OH[I],OH[I+1],OH[I+2],a)};return c(r(-1),r(0),r(1),r(2),b)}
 const oBi=(A,x,z)=>{const X=clamp((x+OR)/OD,0,ON-1.001),Z=clamp((z+OR)/OD,0,ON-1.001),i=X|0,j=Z|0,I=j*ON+i;return mix(mix(A[I],A[I+1],X-i),mix(A[I+ON],A[I+ON+1],X-i),Z-j)};
 function oY(x,z){let y=oH(x,z);const q=oTrk(x,z);if(q.w>0)y=mix(y,q.y,q.w);if(x<360&&x>-280||x>480||z>-470)return y;for(const f of OFT){const dx=x-f.x,dz=z-f.z,l=dx*f.sn+dz*f.cs;if(l<0||l>f.len||Math.abs(dx*f.cs-dz*f.sn)>f.w)continue;y=Math.max(y,oH(x,z)+oProf(f,l))}return y}
-class OWorld{constructor(){this.open=1;this.t=OWT;this.ramps=[];this.near=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.M=[];this.fin=0;this.n=1e9;this.gd={a:0,u:0,k:0};this.A=this.K=this.X=this.Z=0;this.ob=oCoins}
+class OWorld{constructor(){this.open=1;this.t=OWT;this.ramps=[];this.near=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.M=[];this.fin=0;this.n=1e9;this.A=this.K=this.X=this.Z=0;this.ob=oCoins}
  lerp(){return 0}y0(){return 0}lat(){return 0}T(s,u){return oY(u,s)}H(s,u){return oY(u,s)}scan(){}piece(){}pos(s,u,o){o.x=u;o.z=s;return o}
  off(s,u){return ss(2,3.6,oTrk(u,s).dn)*.5}
  /* Auf einer Zeitfahrt lenkt der Trail etwas mit, solange man den Stick loslässt */
- guide(){if(!oRun)return null;oTrk(B.u,B.s);const t=OTR[oRun.t],o=oQt[oRun.t];if(!(o.d<13))return null;const i=Math.min(t.m-1,(o.l+B.v*.2)/t.ds|0),g=this.gd;g.a=t.A[i];g.u=o.u;g.k=t.K[i];return g}
  /* Bäume, Häuser und Pfosten: langsam prallt man ab, schnell liegt man */
  bump(os,ou){if(B.dead)return;const r=Math.hypot(B.s-OCZ,B.u);if(r>ORR){B.s=OCZ+(B.s-OCZ)*ORR/r;B.u*=ORR/r;B.v*=.9}for(const o of oCell.get((B.u/20|0)+','+(B.s/20|0))||[]){const dx=B.u-o[0],dz=B.s-o[1],d=Math.hypot(dx,dz),R1=o[2]+.35;if(d<R1&&B.y<o[3]){const n=d||1;if(B.v>10&&B.safe<0&&-(Math.sin(B.ph)*dx+Math.cos(B.ph)*dz)/n>.55)return crash();B.u=o[0]+dx/n*R1;B.s=o[1]+dz/n*R1;B.v*=.9;if(B.v>3)cam.k=.3}}}
  /* Auf der Zeitfahrt geht es auf dem Trail weiter, vor dem letzten Hindernis und beim zweiten Mal weiter oben */

@@ -201,7 +201,7 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.ai
   const off=W.open?W.off(B.s,B.u):ss(4,6.5,Math.abs(B.u));
   B.v+=(-G*m/(1+m*m)-.0115*B.v*B.v-.28-off*B.v*.16+(B.done?0:(4+Math.max(0,IN.y)*2.6+flow*2)*(1-Math.min(1,br*3))*(B.fk?.45:god('fast')?2.2:1)*Math.max(0,1-B.v/((god('fast')?25:16.5*BS.sp)+flow*3))*(W.open?IN.y>.15&&m<1?1.55*IN.y:0:1))-br*(dr?4:8.2-off*2.5))*dt;/* In der Oberwelt darf man anhalten, dort rollt nichts von allein zurück */if(W.open){if(B.v<0||B.v<.6&&IN.y<=.15&&Math.abs(m)<.3)B.v=0}else if(B.v<(B.done?0:2))B.v=B.done?0:2;
   let w=-B.st*BS.tu*Math.min(W.open?Math.max(.42,B.v/5):B.v/5,(14.5-off*4+Math.min(1,Math.abs(K)*50)*5)/Math.max(4,B.v))*(dr?1.75:1);
-  if(!x&&!W.open){const tg=A-clamp(B.u*.055,-.35,.35);w+=clamp(wrap(tg-B.ph)*2.2,-1.2,1.2)+K*B.v*.75}else if(!x&&W.open){const g=W.guide();if(g)w+=clamp(wrap(g.a-clamp(g.u*.09,-.6,.6)-B.ph)*3,-1.8,1.8)+g.k*B.v*.95}
+  if(!x&&!W.open){const tg=A-clamp(B.u*.055,-.35,.35);w+=clamp(wrap(tg-B.ph)*2.2,-1.2,1.2)+K*B.v*.75}/* In der Oberwelt lenkt nur der Fahrer, der Trail zieht niemanden an */
   B.yaw+=w*dt;let sl=wrap(B.yaw-B.ph);if(Math.abs(sl)>.95){sl=clamp(sl,-.95,.95);B.yaw=B.ph+sl}B.ph+=sl*(dr?2.4:Math.abs(sl)>.3?5:11)*dt;if(!dr)B.yaw-=sl*3*dt;
   if(Math.abs(sl)>.28&&B.v>5){B.dr+=dt;B.v-=Math.abs(sl)*3*dt;if(Math.random()<.35)puff(1,1.2)}else if(B.dr){if(B.dr>.4){if(mode==='play')task('drift',B.dr);const p=Math.round(B.dr*20*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);pop('Drift');pop('+'+num(p),1)}B.dr=0}
   B.rol+=(clamp(w*B.v/G*.8,-.85,.85)-B.rol)*Math.min(1,dt*9);B.pit+=wrap(Math.atan(m)-B.pit)*Math.min(1,dt*20);

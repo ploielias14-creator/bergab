@@ -413,7 +413,7 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.ai
   const off=W.open?W.off(B.s,B.u):ss(4,6.5,Math.abs(B.u));
   B.v+=(-G*m/(1+m*m)-.0115*B.v*B.v-.28-off*B.v*.16+(B.done?0:(4+Math.max(0,IN.y)*2.6+flow*2)*(1-Math.min(1,br*3))*(B.fk?.45:god('fast')?2.2:1)*Math.max(0,1-B.v/((god('fast')?25:16.5*BS.sp)+flow*3))*(W.open?IN.y>.15&&m<1?1.55*IN.y:0:1))-br*(dr?4:8.2-off*2.5))*dt;/* In der Oberwelt darf man anhalten, dort rollt nichts von allein zurück */if(W.open){if(B.v<0||B.v<.6&&IN.y<=.15&&Math.abs(m)<.3)B.v=0}else if(B.v<(B.done?0:2))B.v=B.done?0:2;
   let w=-B.st*BS.tu*Math.min(W.open?Math.max(.42,B.v/5):B.v/5,(14.5-off*4+Math.min(1,Math.abs(K)*50)*5)/Math.max(4,B.v))*(dr?1.75:1);
-  if(!x&&!W.open){const tg=A-clamp(B.u*.055,-.35,.35);w+=clamp(wrap(tg-B.ph)*2.2,-1.2,1.2)+K*B.v*.75}else if(!x&&W.open){const g=W.guide();if(g)w+=clamp(wrap(g.a-clamp(g.u*.09,-.6,.6)-B.ph)*3,-1.8,1.8)+g.k*B.v*.95}
+  if(!x&&!W.open){const tg=A-clamp(B.u*.055,-.35,.35);w+=clamp(wrap(tg-B.ph)*2.2,-1.2,1.2)+K*B.v*.75}/* In der Oberwelt lenkt nur der Fahrer, der Trail zieht niemanden an */
   B.yaw+=w*dt;let sl=wrap(B.yaw-B.ph);if(Math.abs(sl)>.95){sl=clamp(sl,-.95,.95);B.yaw=B.ph+sl}B.ph+=sl*(dr?2.4:Math.abs(sl)>.3?5:11)*dt;if(!dr)B.yaw-=sl*3*dt;
   if(Math.abs(sl)>.28&&B.v>5){B.dr+=dt;B.v-=Math.abs(sl)*3*dt;if(Math.random()<.35)puff(1,1.2)}else if(B.dr){if(B.dr>.4){if(mode==='play')task('drift',B.dr);const p=Math.round(B.dr*20*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);pop('Drift');pop('+'+num(p),1)}B.dr=0}
   B.rol+=(clamp(w*B.v/G*.8,-.85,.85)-B.rol)*Math.min(1,dt*9);B.pit+=wrap(Math.atan(m)-B.pit)*Math.min(1,dt*20);
@@ -1539,11 +1539,10 @@ function oJumps(t,k){if(!t.j)return;const r=rnd(k*31+7),J=OJT[t.j];let l=34,n=0;
 function oH(x,z){const X=clamp((x+OR)/OD,1,ON-2.001),Z=clamp((z+OR)/OD,1,ON-2.001),i=X|0,j=Z|0,a=X-i,b=Z-j,c=(p,q,r,s,t)=>q+.5*t*(r-p+t*(2*p-5*q+4*r-s+t*(3*(q-r)+s-p))),r=k=>{const I=(j+k)*ON+i;return c(OH[I-1],OH[I],OH[I+1],OH[I+2],a)};return c(r(-1),r(0),r(1),r(2),b)}
 const oBi=(A,x,z)=>{const X=clamp((x+OR)/OD,0,ON-1.001),Z=clamp((z+OR)/OD,0,ON-1.001),i=X|0,j=Z|0,I=j*ON+i;return mix(mix(A[I],A[I+1],X-i),mix(A[I+ON],A[I+ON+1],X-i),Z-j)};
 function oY(x,z){let y=oH(x,z);const q=oTrk(x,z);if(q.w>0)y=mix(y,q.y,q.w);if(x<360&&x>-280||x>480||z>-470)return y;for(const f of OFT){const dx=x-f.x,dz=z-f.z,l=dx*f.sn+dz*f.cs;if(l<0||l>f.len||Math.abs(dx*f.cs-dz*f.sn)>f.w)continue;y=Math.max(y,oH(x,z)+oProf(f,l))}return y}
-class OWorld{constructor(){this.open=1;this.t=OWT;this.ramps=[];this.near=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.M=[];this.fin=0;this.n=1e9;this.gd={a:0,u:0,k:0};this.A=this.K=this.X=this.Z=0;this.ob=oCoins}
+class OWorld{constructor(){this.open=1;this.t=OWT;this.ramps=[];this.near=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.M=[];this.fin=0;this.n=1e9;this.A=this.K=this.X=this.Z=0;this.ob=oCoins}
  lerp(){return 0}y0(){return 0}lat(){return 0}T(s,u){return oY(u,s)}H(s,u){return oY(u,s)}scan(){}piece(){}pos(s,u,o){o.x=u;o.z=s;return o}
  off(s,u){return ss(2,3.6,oTrk(u,s).dn)*.5}
  /* Auf einer Zeitfahrt lenkt der Trail etwas mit, solange man den Stick loslässt */
- guide(){if(!oRun)return null;oTrk(B.u,B.s);const t=OTR[oRun.t],o=oQt[oRun.t];if(!(o.d<13))return null;const i=Math.min(t.m-1,(o.l+B.v*.2)/t.ds|0),g=this.gd;g.a=t.A[i];g.u=o.u;g.k=t.K[i];return g}
  /* Bäume, Häuser und Pfosten: langsam prallt man ab, schnell liegt man */
  bump(os,ou){if(B.dead)return;const r=Math.hypot(B.s-OCZ,B.u);if(r>ORR){B.s=OCZ+(B.s-OCZ)*ORR/r;B.u*=ORR/r;B.v*=.9}for(const o of oCell.get((B.u/20|0)+','+(B.s/20|0))||[]){const dx=B.u-o[0],dz=B.s-o[1],d=Math.hypot(dx,dz),R1=o[2]+.35;if(d<R1&&B.y<o[3]){const n=d||1;if(B.v>10&&B.safe<0&&-(Math.sin(B.ph)*dx+Math.cos(B.ph)*dz)/n>.55)return crash();B.u=o[0]+dx/n*R1;B.s=o[1]+dz/n*R1;B.v*=.9;if(B.v>3)cam.k=.3}}}
  /* Auf der Zeitfahrt geht es auf dem Trail weiter, vor dem letzten Hindernis und beim zweiten Mal weiter oben */
