@@ -19,7 +19,7 @@ function potR(r){const a=r.N[0],e=r.N[10];if(!r.p9){r.p9=potFig(r.b);r.p9.bot9=1
  let s=0,c=0;for(const n in r.P)s+=r.w[n]||0;s=s||1;a.position.set(0,0,0);for(const n in r.P){const w=(r.w[n]||0)/s;if(w<.004)continue;const[p,q]=r.P[n].q[0];a.position.addScaledVector(p,w);c+=w;if(c===w)a.quaternion.copy(q);else a.quaternion.slerp(q,w/c)}r.p9.position.copy(a.position);r.p9.quaternion.copy(a.quaternion)}
 /* Läuft vor jedem Bild und schaltet nur um, wenn sich etwas geändert hat */
 function potTick(){const on=S.set.pot&&W.open&&OG&&!hOn&&mode!=='build'&&mode!=='garage'?1:0;if(on!==potO){potO=on;$('c').classList.toggle('pot',!!on);sun.castShadow=!on;sky.visible=!on;SN.visible=!on;CA.far=on?PTW+20:3200;
-  if(on){potWelt();potZ=pr}else{setGfx(gq);if(potZ&&potZ<pr){pr=potZ;size()}SC.fog.near=W.open?350:50;SC.fog.far=W.open?3400:W.t.giga?390:250;
+  if(on){potWelt();potZ=pr}else{setGfx(gq);if(potZ&&potZ<pr){pr=potZ;size()}SC.fog.near=W.open?350:50;SC.fog.far=W.open?3400:W.t.eins?520:W.t.giga?390:250;
    if(OG){OG.traverse(o=>{if(o.mP){o.material=o.mP;o.mP=null}if(o.fw)o.visible=true});oGrass.visible=true;if(cDet)cDet.visible=true;if(GW)for(const m of[...GW.bal,GW.vog,GW.fal,GW.blu,GW.wa9].filter(Boolean))m.visible=true}
    for(const r of RI)if(r.p9){r.p9.visible=false;r.N[0].visible=r.N[10].visible=true}}}
  if(!on)return;if(pr>PTP){pr=PTP;size()}SC.fog.near=70;SC.fog.far=PTW;if(OG.children.length!==potN)potWelt();oGrass.visible=false;if(cDet)cDet.visible=false;if(GW&&GW.G===OG)for(const m of[...GW.bal,GW.vog,GW.fal,GW.blu,GW.st,GW.glu,GW.fen,...GW.feu])m.visible=false}
