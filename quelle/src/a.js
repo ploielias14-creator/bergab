@@ -6,13 +6,13 @@ let G=9.81;const G0=9.81;const KEYB=matchMedia('(hover:hover) and (pointer:fine)
 
 /* ---------- Daten ---------- */
 const TH={
- alm:{top:'#2f8fcb',hor:'#cfe9f0',sun:'#fff3cf',amb:.62,dir:.75,g:['#6fb548','#5a9f3f','#86c257'],trail:['#c4935a','#b5834c'],m:['#6f9ab3','#88b0c4','#ffffff'],pine:['#2f7d4b','#256a40'],rock:'#a3a7a6',tuft:'#8fcc55',dust:'#d3ab78',cow:1},
+ alm:{top:'#2f8fcb',hor:'#cfe9f0',sun:'#fff3cf',amb:.62,dir:.75,g:['#79ab4a','#5f933f','#a2c062'],trail:['#c4935a','#b5834c'],m:['#6f9ab3','#88b0c4','#ffffff'],pine:['#2f7d4b','#256a40'],rock:'#a3a7a6',tuft:'#8fcc55',dust:'#d3ab78',cow:1},
  wald:{top:'#b5492f',hor:'#ffd2a0',sun:'#ffdf9e',amb:.6,dir:.8,g:['#b0702f','#9a5a2a','#c98a38'],trail:['#8f5a3a','#7f4d31'],m:['#a65a50','#c0715e','#ffe2c4'],pine:['#d0701f','#a9481f'],rock:'#96786c',tuft:'#e0a63a',dust:'#b98058'},
  nacht:{top:'#0c1536',hor:'#4a69a0',sun:'#c7d8ff',amb:.62,dir:.62,g:['#c3d4ee','#aec3e4','#d8e5f8'],trail:['#7d91b8','#7084ad'],m:['#2e4579','#3d5890','#d4e2fb'],pine:['#24506a','#1c4058'],rock:'#66779e',tuft:'#e6f0ff',dust:'#e8f0ff',night:1},
  cany:{top:'#2a7fb8',hor:'#f7d9b4',sun:'#ffe6b8',amb:.6,dir:.8,g:['#d08a4e','#b86f3a','#dca566'],trail:['#dba06a','#c08048'],m:['#b4532f','#d57a48','#f0c08c'],pine:['#5c8f4c','#37683a'],rock:'#c0683f',tuft:'#c9a052',dust:'#e2b184'},
  abend:{top:'#3c3f86',hor:'#ffb98a',sun:'#ffd0a0',amb:.6,dir:.8,g:['#6f9a52','#587f45','#9aae5c'],trail:['#b98358','#9f6c48'],m:['#5d5a8c','#8a76a0','#ffd9c4'],pine:['#2f6a52','#254f45'],rock:'#8f8794',tuft:'#a9b860',dust:'#d2a27c'},
  nebel:{top:'#6f8f96',hor:'#c9d6d2',sun:'#f4f1dc',amb:.62,dir:.7,g:['#4f7a3f','#3f6636','#6d8f4a'],trail:['#7d5a40','#6a4a34'],m:['#5f7f86','#7d9a9e','#eef4f2'],pine:['#24573a','#1b4530'],rock:'#7f8683',tuft:'#6f9a4c',dust:'#8f7058'},
- sommer:{top:'#1f86d8',hor:'#d8f1ff',sun:'#fff0c4',amb:.62,dir:.8,g:['#7cc24a','#5fa838','#a4d65e'],trail:['#c8744a','#b0603a'],m:['#5f93b8','#86b2cc','#ffffff'],pine:['#2f8a4b','#236b3c'],rock:'#a89f98',tuft:'#a2d850',dust:'#d8946c'},
+ sommer:{top:'#1f86d8',hor:'#d8f1ff',sun:'#fff0c4',amb:.62,dir:.8,g:['#7fae4c','#64963f','#a8c465'],trail:['#c8744a','#b0603a'],m:['#5f93b8','#86b2cc','#ffffff'],pine:['#2f8a4b','#236b3c'],rock:'#a89f98',tuft:'#a2d850',dust:'#d8946c'},
  berg:{top:'#2c7fc4',hor:'#e4e6da',sun:'#fff0cc',amb:.62,dir:.8,g:['#8f9a52','#7a8545','#b0ac64'],trail:['#b08558','#95693f'],m:['#6d8796','#93a5a8','#f4f2ea'],pine:['#3b6b45','#2c5438'],rock:'#a39a8c',tuft:'#b9b266',dust:'#cfa877'}};
 const TR=[
  {n:'Almwiese',l:'leicht',c:'#1769d1',th:'alm',seed:11,d:.1,len:900,t:74,p:5000},
@@ -33,7 +33,7 @@ const ORD=[0,1,4,2,5,7,6,8,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
 try{const n=localStorage.getItem('bergab3d'),o=n||localStorage.getItem('bergab1');if(o){const p=JSON.parse(o);if(!n)p.best={};S=Object.assign(S,p)}}catch(e){}
-const SD={steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0};S.set=Object.assign({god:0,nc:0,moon:0,fast:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
+const SD={steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0};S.set=Object.assign({god:0,nc:0,moon:0,fast:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
 /* God Mode nur mit Code, hier steht nur seine Prüfsumme */
 const sum1=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of'bergab:'+t.trim().toUpperCase()){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}for(let i=0;i<5000;i++){a=Math.imul(a^b>>>15,2246822507);b=Math.imul(b^a>>>13,3266489909)}return(a>>>0).toString(36)+(b>>>0).toString(36)},GC='14g8sq61bh0d4l';if(!S.gc)S.set.god=0;
 if(!S.v8){S.v8=1;for(const l of[S.look,S.glook])if(l&&l.xt===0)l.xt=1}
