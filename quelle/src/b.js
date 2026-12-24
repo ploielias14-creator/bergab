@@ -389,7 +389,7 @@ function rampG(q){const p=[],c=[],tp=[],tt=[],n=Math.round((q.e-q.s)/.5),pt3=(s,
  const out=[[geo(p,c),MD]];if(tp.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(tp,3));g.setAttribute('aT',new THREE.Float32BufferAttribute(tt,2));g.computeVertexNormals();out.push([g,MGd])}return out}
 function drop(c){const g=chunks.get(c);g.userData.own.forEach(x=>x.dispose());SC.remove(g);chunks.delete(c)}
 function clearWorld(){for(const c of[...chunks.keys()])drop(c);c0.clear()}
-function stream(one){const a=Math.max(0,Math.floor((B.s-(mode==='build'?70:30))/CH)),z=Math.min(Math.floor((W.n-2)/CH)-1,Math.floor((B.s+250)/CH));for(const c of[...chunks.keys()])if(c<a||c>z){drop(c);if(!cur.len)W.ob=W.ob.filter(o=>o.s>B.s-70)}for(let c=a;c<=z;c++)if(!chunks.has(c)){chunk(c);if(one)return}}
+function stream(one){const b0=B.s-(mode==='build'?70:30);let a=Math.max(0,Math.floor(b0/CH));/* Lange Landungen hängen am Abschnitt, in dem sie anfangen. Der bleibt stehen, bis man ganz drüber ist */for(const q of W.ramps)if(q.s<b0&&q.e>b0)a=Math.max(0,Math.min(a,Math.floor(q.s/CH)));const z=Math.min(Math.floor((W.n-2)/CH)-1,Math.floor((B.s+250)/CH));for(const c of[...chunks.keys()])if(c<a||c>z){drop(c);if(!cur.len)W.ob=W.ob.filter(o=>o.s>B.s-70)}for(let c=a;c<=z;c++)if(!chunks.has(c)){chunk(c);if(one)return}}
 
 /* Staub, Konfetti, Schnee */
 const softT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffffffb0');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
