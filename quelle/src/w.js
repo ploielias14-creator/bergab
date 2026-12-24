@@ -1,5 +1,5 @@
 /* ---------- Werkstatt: Bike am Montageständer, Teile anklicken, abschrauben, tauschen, anschrauben ---------- */
-const WP={qg:['Gabel und Federung',['gk','qg']],ql:['Lenker und Vorbau',['ql']],qf:['Griffe',['qf']],qb:['Bremsen',['qb']],qr:['Laufräder',['wh','qr']],qt:['Reifen',['qt']],qd:['Dämpfer',['qd']],qa:['Sattel und Stütze',['qa']],qk:['Kurbel',['qk']],qp:['Pedale',['qp']],qs:['Schaltung und Kette',['qs']],fr:['Rahmen',['fr']],mo:['Motor',['mm']],ma:['Auspuff',['mu']],ms:['Fahrwerk',['mf']]},
+const WP={qg:['Gabel und Federung',['gk','qg']],ql:['Lenker und Vorbau',['ql']],qf:['Griffe',['qf']],qb:['Bremsen',['qb']],qr:['Laufräder',['wh','qr']],qt:['Reifen',['qt']],qd:['Dämpfer',['qd']],qa:['Sattel und Stütze',['qa']],qk:['Kurbel',['qk']],qp:['Pedale',['qp']],qs:['Schaltung und Kette',['qs']],fr:['Rahmen',['fr']],zd:['Deck',['zd']],zl:['Lenker',['zl']],zr:['Rollen',['zr']],zg:['Griptape',['zg']],zp:['Pegs',['zp']],mo:['Motor',['mm']],ma:['Auspuff',['mu']],ms:['Fahrwerk',['mf']]},
  ATT={qr:['qr','qt'],qk:['qk','qp'],ql:['ql','qf','qb','pl']},AKP=60;
 let WK=null,wkT=null,HW=null,wkS=[],wkPt=null;const WC={y:.35,p:.12,d:3.6,f:new V3(0,1.05,-1.1)},wkQ=new THREE.Quaternion;
 const wkOff=()=>{WK=null;KIT=null;$('wk').hidden=true;$('mg').classList.remove('wkm');if(HW)HW.visible=false;if(wkT)wkT.visible=false;for(const s of wkS)s.m.visible=false};

@@ -67,7 +67,7 @@ function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,_r=0;let
  if(raw<.3){fpN++;fpT+=raw;if(fpT>.5){if(S.set.fps)$('fps').textContent=Math.round(fpN/fpT)+' Bilder/s';fpN=fpT=0}sl+=raw;if(++nf===90){if(sl/90>.024){if(gq>0&&pr<=GF[gq].p*.7){setGfx(gq-1);clearWorld0()}else if(pr>.75){pr=Math.max(.75,pr*.82);size()}}sl=nf=0}}
  if(BT)return btFrame(Math.min(.05,raw));
  dt*=slowMo(raw);if(mode==='menu'||mode==='play'){const n=Math.max(1,Math.ceil(dt*120));for(let i=0;i<n;i++){if(mode==='menu')bot();else if(mode!=='play')break;step(dt/n)}}
- if(mode==='play'){recG();hud();if(rg){const o=B.g&&!B.dead,q=ss(4,6.5,Math.abs(B.u));rg.gain.value=S.mute||!o?0:clamp(B.v/15,0,1)*(.11+q*.08+(B.dr>0?.16:0));rg.f.frequency.value=(B.dr>0?700:190)+B.v*16}if(wg)wg.gain.value=S.mute?0:clamp(B.v/16,0,1)*(B.g?.035:.09);if(B.g&&!B.dead){clk+=dt*B.v*1.6;if(clk>1){clk=0;snd('click')}}}
+ if(mode==='play'){recG();hud();if(rg){const o=B.g&&!B.dead,q=ss(4,6.5,Math.abs(B.u));rg.gain.value=S.mute||!o?0:clamp(B.v/15,0,1)*(.11+q*.08+(B.dr>0?.16:0));const pk=SCO&&W.open&&sIn(B.u,B.s);if(pk)rg.gain.value=S.mute||!o||B.gr?0:clamp(B.v/9,0,1)*.2;rg.f.frequency.value=pk?520+B.v*70:(B.dr>0?700:190)+B.v*16}if(wg)wg.gain.value=S.mute?0:clamp(B.v/16,0,1)*(B.g?.035:.09);if(B.g&&!B.dead){clk+=dt*B.v*1.6;if(clk>1){clk=0;if(!SCO)snd('click')}}}
  draw(mode==='pause'||mode==='end'?0:dt);if(mode==='play')clipCap(dt)}
 applySet();
 const hot=window.claude?.hot;

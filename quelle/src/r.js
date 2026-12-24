@@ -9,7 +9,7 @@ const rSteh={b:[0,0,-.1,.02,0,0],h:[.1,1.04,-.34],s:[.05,1.5,0],t:[.1,-.05],e:[.
 function rMach(b,i){rBau=1;rMx=b.mx||0;TRY=b.l;MB.uni.uJ.value=null;buildBiker();rBau=0;const M=MP.sk.material=MB.clone(),U={uJ:{value:MB.uni.uJ.value},uS:{value:MB.uni.uS.value.clone()},uW:{value:new THREE.Vector4(0,0,0,.4)}};MB.uni.uJ.value=null;M.customProgramCacheKey=MB.customProgramCacheKey;M.extensions={derivatives:true};M.onBeforeCompile=s=>{MB.onBeforeCompile(s);Object.assign(s.uniforms,U)};
  const r={b,ax:AX.clone(),sk:MP.sk,U,N:[],P:{},w:{fahrt:1},x:0,y:0,z:0,l:0,u:0,v:0,vy:0,air:0,wh:0,k:i},src=[root,bk,frm,bar,crank,wf,wr,sw,wrw,wfw,man,...man.children.filter(c=>c!==MP.sk)],
  nimm=(n,f)=>{spawn(-790,9);B.safe=0;B.rol=0;joint.on=0;rdT.on=0;joint.pl=joint.tk=joint.ex=joint.lk=0;joint.pd=0;f();pose(0);r.P[n]={q:src.map(o=>[o.position.clone(),o.quaternion.clone()]),m:Float32Array.from(MP.sk.skeleton.boneMatrices.subarray(0,NBN*16))};for(const k of[0,10])r.P[n].q[k][0].sub(B.P)};
- nimm('fahrt',()=>{});nimm('tief',()=>{joint.pl=1});nimm('luft',()=>{B.g=0;B.air=.35});b.tr.slice(0,b.mx===7?3:2).forEach((t,j)=>nimm('trick'+j,()=>{B.g=0;B.air=.4;B.wl=1;if(t===1)B.ba=-2.4;B.tw[t]=B.tl2[t]=1}));
+ nimm('fahrt',()=>{});nimm('tief',()=>{joint.pl=1});nimm('luft',()=>{B.g=0;B.air=.35});b.tr.slice(0,isS(b.mx)?3:2).forEach((t,j)=>nimm('trick'+j,()=>{B.g=0;B.air=.4;B.wl=1;if(t===1)B.ba=-2.4;B.tw[t]=B.tl2[t]=1}));
  {const PT=SCO?PTS:MXB?PTX:PT0,a=PT[7];PT[7]=rSteh;nimm('steht',()=>{B.v=0;B.tw[7]=B.tl2[7]=1});const g=V(...GRP).applyMatrix4(bar.matrix).applyMatrix4(bk.matrix);PT[7]={...rSteh,m:[[-.52,1.98,.12],[g.x,g.y,g.z]]};nimm('winkt',()=>{B.v=0;B.tw[7]=B.tl2[7]=1});PT[7]=a}
  /* Bike kopieren, den Fahrer ganz übernehmen */
  const G=r.G=new THREE.Group,I=new THREE.Group;G.rotation.order='YXZ';const c=root.clone(true),e=new THREE.Group,m2=new Map;{const A=[],C=[];root.traverse(o=>A.push(o));c.traverse(o=>C.push(o));A.forEach((o,j)=>m2.set(o,C[j]))}e.scale.copy(man.scale);m2.set(man,e);for(const o of[...man.children]){m2.set(o,o);e.add(o)}I.add(c,e);I.position.y=-.95;const J=r.J=new THREE.Group;J.position.y=.95;J.add(I);G.add(J);c.visible=e.visible=true;r.N=src.map(o=>m2.get(o));r.wh9=[m2.get(wrw),m2.get(wfw)];MP={};
@@ -38,7 +38,7 @@ function rStep(r,dt){const t=OTR[r.t];r.e+=dt;const near=rWeit(r.x,r.z);
  else if(r.vg!=null&&vg<r.vg-9.81*dt-1.6&&r.v>4&&(fj=t.f.find(f=>Math.abs(y0L-f.s-f.L)<1.6))){/* Absprung: Flugzeit vorausrechnen, davon hängt der Trick ab */r.v=mix(r.v,rSprung(t,fj),.7);r.vy=r.v*fj.rm;r.y=y0+r.vy*dt;r.air=dt;let q=0,l=r.l,h=r.y,v=r.vy;while(q<3){q+=.05;v-=9.81*.05;h+=v*.05;l+=r.v*.05;if(h<oTy(t,Math.min(l,t.len),r.u))break}r.tf=q;r.tn=r.l*7%2|0;r.fz=q>1.05&&Math.random()<r.b.fl?-1:0}
  else r.vg=r.vg==null?vg:mix(r.vg,vg,.6);r.ld=Math.max(0,(r.ld||0)-dt*3);if(rest<.4){r.ph='unten';r.e=0;r.v=0;r.vg=null}r.wh+=r.v*dt/.36}
 /* Höchsttempo, Querbeschleunigung und Bremse je Klasse */
-const RMV={1:[15,9,7],2:[10,8,6],3:[15.5,9.5,7],4:[11.5,8,6],5:[36,15,10],6:[17,7,5]};
+const RMV={1:[15,9,7],2:[10,8,6],3:[15.5,9.5,7],4:[11.5,8,6],5:[36,15,10],6:[17,7,5],8:[8.6,7,5]};
 /* ---------- Scooter-Fahrer im Skatepark ----------
    Sie pendeln zwischen den Quarterpipes: z Spur, v0 Schwung am Boden, ra Rail auf der Spur [Anfang, Ende, Höhe] */
 const RSK=[{z:-12,v0:7.6,ra:[-9,-2,.42]},{z:0,v0:8.5},{z:5.4,v0:7.1}];
