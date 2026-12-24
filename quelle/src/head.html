@@ -54,6 +54,7 @@ h1+p{margin:0;color:#fff;font-size:20px;text-shadow:0 1px 5px #000a}
 #st i{position:absolute;left:32px;top:32px;width:54px;height:54px;border-radius:50%;background:#fffaf0e8;box-shadow:0 3px 0 #17150f55}
 #tb{right:26px;width:124px;height:124px;background:var(--y);display:grid;place-items:center;font-size:27px;font-weight:700;box-shadow:0 5px 0 #17150f66}
 #tb.on{transform:translateY(4px);box-shadow:none;background:#fff}
+#tb2{position:absolute;right:34px;bottom:232px;width:76px;height:76px;border-radius:50%;pointer-events:none;background:var(--w);color:var(--k);display:grid;place-items:center;font-size:25px;font-weight:700;box-shadow:0 4px 0 #17150f66}#tb2.on{transform:translateY(3px);box-shadow:none;background:var(--y)}.flip #tb2{right:28px}.b0 #tb2{scale:.8}.b2 #tb2{scale:1.1;bottom:262px}.dim #tb2{opacity:.45}
 #tb span{text-align:center;line-height:.95}#tb.air span{font-size:23px;margin-top:-16px}
 #tb i{position:absolute;font-style:normal;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000c,0 0 2px #000;white-space:nowrap;opacity:0;transition:opacity .12s}
 #tb.air i{opacity:1}#tb i:nth-of-type(1){top:-25px}#tb i:nth-of-type(2){right:130px}#tb i:nth-of-type(3){bottom:8px;color:var(--k);text-shadow:none}#tb i:nth-of-type(4){top:-48px;right:-16px}
@@ -62,7 +63,7 @@ h1+p{margin:0;color:#fff;font-size:20px;text-shadow:0 1px 5px #000a}
 #pops b.s{font-size:28px;color:var(--y)}
 @keyframes p{0%{transform:scale(1.7);opacity:0}10%{transform:none;opacity:1}78%{opacity:1}100%{opacity:0}}
 #hint{position:fixed;inset:86px 0 auto;margin:auto;width:fit-content;max-width:calc(100% - 144px);background:var(--y);padding:8px 16px;border-radius:10px;font-size:20px;font-weight:700;pointer-events:none;text-align:center}
-@media(orientation:landscape) and (max-height:560px){#st,#tb{bottom:20px;width:112px;height:112px}#st i{left:26px;top:26px}#tb i:nth-of-type(2){right:118px}#pops{top:16%}}
+@media(orientation:landscape) and (max-height:560px){#st,#tb{bottom:20px;width:112px;height:112px}#tb2{right:164px;bottom:122px;width:64px;height:64px}.b2 #tb2{right:186px;bottom:132px}.flip #tb2{right:28px;bottom:200px}#st i{left:26px;top:26px}#tb i:nth-of-type(2){right:118px}#pops{top:16%}}
 @media(prefers-reduced-motion:reduce){#pops b{animation-name:q}@keyframes q{0%,80%{opacity:1}100%{opacity:0}}}
 .act{flex-wrap:wrap}.act button{flex:1 1 40%}
 #vg{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0a0a1a2e 100%)}
@@ -154,7 +155,7 @@ input{font:700 19px "Barlow Condensed","Arial Narrow",sans-serif;user-select:tex
 <div id="mid"><span>Strecke</span><div id="prog"><i></i></div><span id="fl">Flow</span><div id="flow"><i></i></div></div>
 <button id="bp" aria-label="Pause"><svg width="20" height="20" fill="#fff"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button><button id="bh" aria-label="Handy"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M4 1h12v20H4z" fill="#fff"/><path d="M6 4h8v12H6z" fill="#17150f"/></svg><em id="phn" hidden></em></button><button id="bf" aria-label="Ragdoll: fallen lassen oder aufstehen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="5.5" cy="8" r="2.6" fill="#fff" stroke="none"/><path d="M8 11l6 4 6-1M9 11l2-6 4-2M14 15l-1 6M20 14l2 5"/></svg></button></div>
 <div id="fps" hidden></div><div id="live"></div><div id="toast" role="status" hidden></div><div id="pops"></div><div id="hint" hidden></div>
-<div id="hh" hidden><div id="fd"></div><button id="hb">Menü</button><p id="hd"></p><button id="hph" aria-label="Handy"><svg width="22" height="26" viewBox="0 0 20 22"><path d="M4 1h12v20H4z" fill="#17150f"/><path d="M6 4h8v12H6z" fill="#8dff9f"/></svg></button></div><div id="pad" hidden><div id="zl"><div id="st"><i></i></div></div><div id="zr"><div id="tb"><span>Hop</span><i>↑ Superman</i><i>← Whip</i><i>↓ Table</i><i>→ Tailwhip</i></div></div></div>
+<div id="hh" hidden><div id="fd"></div><button id="hb">Menü</button><p id="hd"></p><button id="hph" aria-label="Handy"><svg width="22" height="26" viewBox="0 0 20 22"><path d="M4 1h12v20H4z" fill="#17150f"/><path d="M6 4h8v12H6z" fill="#8dff9f"/></svg></button></div><div id="pad" hidden><div id="zl"><div id="st"><i></i></div></div><div id="zr"><div id="tb"><span>Hop</span><i>↑ Superman</i><i>← Whip</i><i>↓ Table</i><i>→ Tailwhip</i></div><div id="tb2">+9</div></div></div>
 <section class="scr" id="menu"><button id="nh" aria-label="Handy"><svg width="22" height="26" viewBox="0 0 20 22"><path d="M4 1h12v20H4z" fill="#17150f"/><path d="M6 4h8v12H6z" fill="#8dff9f"/></svg></button><h1>shoxtb</h1><p id="sub">Strecke wird gebaut …</p>
 <div id="post"></div>
 <nav id="nav"><button id="nt">Aufgaben<small id="ntk"></small></button><button id="ng">Garage<small id="mcoin"></small></button><button id="nm">Map bauen<small>eigene Trails</small></button><button id="ns">Einstellungen<small>God Mode, Ton</small></button></nav></section>

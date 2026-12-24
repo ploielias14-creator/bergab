@@ -44,7 +44,7 @@ class World{
  constructor(t){this.t=t;this.r=rnd(t.seed||Date.now()&1e6);this.ph=this.r()*50;this.X=[];this.Z=[];this.A=[];this.K=[];this.Y=[];this.M=[];this.ramps=[];this.ob=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];
   this.x=this.z=this.a=this.y=0;this.sl=-.12;this.last='';this.near=[];
   this.seg(30,0,-.2);
-  if(t===TR[0]){this.hints=KEYB?[[4,'A und D lenken, S bremst'],[34,'Baumstamm! Leertaste für Hop'],[74,'W A S D: Flip oder Spin. Bei Grün loslassen'],[54,'Leertaste halten, an der Kante loslassen: Pop'],[128,'In der Luft Pfeiltaste halten: Trick, E: Indian Air']]:[[4,'Linker Daumen: lenken, nach unten bremsen'],[34,'Baumstamm! Rechts tippen für Hop'],[74,'Links ziehen: Flip oder Spin. Bei Grün loslassen'],[54,'Rechts halten, an der Kante loslassen: Pop'],[128,'In der Luft rechts wischen und halten: Trick']];
+  if(t===TR[0]){this.hints=KEYB?[[4,'A und D lenken, S bremst'],[34,'Baumstamm! Leertaste für Hop'],[74,'W A S D: Flip oder Spin. Bei Grün loslassen'],[54,'Leertaste halten, an der Kante loslassen: Pop'],[128,'In der Luft Pfeiltaste halten: Trick, mit Q dazu noch neun mehr']]:[[4,'Linker Daumen: lenken, nach unten bremsen'],[34,'Baumstamm! Rechts tippen für Hop'],[74,'Links ziehen: Flip oder Spin. Bei Grün loslassen'],[54,'Rechts halten, an der Kante loslassen: Pop'],[128,'In der Luft rechts wischen und halten: Trick, vom Plus-Knopf aus noch neun mehr']];
    this.seg(24,0,-.2);this.ob.push({t:'log',s:this.n-4});this.seg(26,0,-.2);this.jump('table',.1);this.seg(12,0,-.2);this.jump('table',.3)}
   if(t.items){this.span=t.items.map(([k,z])=>{const a=this.n;this.cp.push(a);this.block(k,z);return[a,this.n]})}
   else if(t.dh){this.hints=[[4,'Steinfeld: fahr die freie Linie'],[40,KEYB?'Leertaste halten: ducken macht schneller':'Hop halten: ducken macht schneller']];let g=1;for(const k of t.dh){const n=this.n;this.cp.push(n);
@@ -131,9 +131,10 @@ class World{
 
 /* ---------- Physik ---------- */
 /* Trick je Richtung: rechts, rechts oben, oben, links oben, links, links unten, unten, rechts unten; 8 = halten ohne Wischen */
-const TN=['Tailwhip','Barspin','Superman','No Hander','Whip','No Footer','Tabletop','Can-Can','Indian Air'];
+const TN=['Tailwhip','Barspin','Superman','No Hander','Whip','No Footer','Tabletop','Can-Can','Indian Air',
+ /* zweite Gruppe: gleiche Richtungen mit Q oder dem zweiten Knopf */'Nac Nac','Tire Grab','Superman Seat Grab','Seat Stand','T-Bog','X-Up One Foot','Invert','No Foot Can Can','Back Seat Grab'],TNN=TN.length;
 let W,B,mode='menu',cur=TR[0],time=0,score=0,got=0,crashes=0,flow=0,endT=0,T=0,ck=0;
-const IN={x:0,y:0,h:0,dir:-1,buf:0,amt:1,cg:0,ch:0,pw:0};
+const IN={set:0,x:0,y:0,h:0,dir:-1,buf:0,amt:1,cg:0,ch:0,pw:0};
 const buzz=t=>{if(mode==='play'&&S.set.vib)try{navigator.vibrate?.(t)}catch(e){}};
 /* ---------- Aufgaben: drei auf einmal, Fortschritt zählt über alle Fahrten ---------- */
 const TK={flip:['Flips landen',[5,10,20]],spin:['Mal 360 oder mehr drehen',[4,8,15]],air:['Mal lange in der Luft',[5,10,20]],combo:['Kombos aus zwei Tricks landen',[3,8,15]],fakie:['Sekunden Fakie fahren',[10,25,50]],drift:['Sekunden driften',[5,12,25]],coin:['Ritzel einsammeln',[40,80,150]],clean:['Strecken ohne Sturz schaffen',[1,3,5]],star:['Sterne in Läufen holen',[3,6,12]]};TN.forEach((n,i)=>TK['t'+i]=[n+' landen',[3,8,15]]);
@@ -142,7 +143,7 @@ function fillT(){const all=Object.keys(TK);while(S.tk.length<3){const k=all[Math
 function task(k,v){for(const t of S.tk)if(t.k===k&&t.v<t.g){t.v=Math.min(t.g,t.v+v);if(t.v>=t.g){S.coins+=t.r;S.tl++;save();toast('Aufgabe geschafft: +'+t.r+' Ritzel')}}}
 function sweepT(){const d=S.tk.filter(t=>t.v>=t.g);if(d.length){S.lk=d[0].k;S.tk=S.tk.filter(t=>t.v<t.g);fillT();save()}}
 const taskH=()=>S.tk.map(t=>`<p class="${t.v>=t.g?'ok':''}"><span>${t.v>=t.g?'✓ ':''}${t.g} ${TK[t.k][0]}</span><b>${t.v>=t.g?'+'+t.r:Math.floor(t.v)+' / '+t.g}</b></p>`).join('');
-function spawn(s,v=6){const a=W.lerp(W.A,s);W.scan(s);B={s,u:0,y:W.H(s,0),v,vy:0,ph:a,yaw:a,pit:0,rol:0,wy:0,wp:0,g:1,air:0,sp:0,fl:0,sq:0,sv:0,dv:0,dw:0,tw:Array(9).fill(0),tv:Array(9).fill(0),la:0,lv:0,lm:0,ls:1,wa:0,wv:0,ba:0,bv:0,tr:-1,tp:0,tt:0,tn:[],hold:0,dead:0,safe:1.2,wh:0,ped:0,st:0,rev:0,fk:0,fd:0,tk:0,fn:0,ws:1,dr:0,done:0,lx:0,ly:0,lk:0,P:new V3};place()}
+function spawn(s,v=6){const a=W.lerp(W.A,s);W.scan(s);B={s,u:0,y:W.H(s,0),v,vy:0,ph:a,yaw:a,pit:0,rol:0,wy:0,wp:0,g:1,air:0,sp:0,fl:0,sq:0,sv:0,dv:0,dw:0,tw:Array(TNN).fill(0),tv:Array(TNN).fill(0),la:0,lv:0,lm:0,ls:1,wa:0,wv:0,ba:0,bv:0,tr:-1,tp:0,tt:0,tn:[],hold:0,dead:0,safe:1.2,wh:0,ped:0,st:0,rev:0,fk:0,fd:0,tk:0,fn:0,ws:1,dr:0,done:0,lx:0,ly:0,lk:0,P:new V3};place()}
 const place=()=>{W.pos(B.s,B.u,B.P);B.P.y=B.y};
 function begin(t,s){REC=[];skN=0;if(W)clearWorld();W=new World(t);cur=t;crashes=time=score=got=flow=endT=0;spawn(s||8);setTheme();cam.yaw=B.ph;cam.y=B.y;stream()}
 /* Halten duckt den Fahrer ab, Loslassen drückt ihn ab: länger halten gibt mehr Pop */
@@ -219,7 +220,7 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.ai
   /* Das Bike folgt der Flugbahn, alles darüber hinaus dreht nur der Fahrer */const tg=Math.cos(B.yaw-B.ph)*Math.atan2(B.vy,Math.max(B.v,4))*.85;if(B.tg!==null)B.pit+=tg-B.tg;B.tg=tg;
   if(ay&&!B.lay)B.wp+=(-Math.sign(iy)*Math.min(1,.45+Math.abs(iy)*.6)*5.3*rs-B.wp)*Math.min(1,dt*3.8*rs);else turn('wp',wrap(tg-B.pit),Math.abs(B.fl),dt);
   B.yaw+=B.wy*dt;B.sp+=B.wy*dt;B.pit+=B.wp*dt;B.fl+=B.wp*dt;B.rol+=(clamp(-B.wy*.045,-.3,.3)-B.rol)*Math.min(1,dt*4);B.st*=1-dt*6;
-  if(IN.h&&B.air>.1){B.hold+=dt;const q=IN.dir>=0?IN.dir:B.hold>.2?8:-1;if(q>=0)B.am=Math.max(B.am||0,IN.amt);if(q>=0&&(B.tr<0||B.tr===q)){if(B.tr<0){snd('whoosh');B.tr=q;B.tt=0;B.tn.push([q,0])}B.tt+=dt;B.tp=Math.min(1,B.tp+dt*6);if(B.tp>.6)B.tn[B.tn.length-1][1]+=dt}else if(B.tr!==q)down(dt)}else{B.hold=0;down(dt)}}
+  if(IN.h&&B.air>.1){B.hold+=dt;const q=IN.dir>=0?IN.dir:B.hold>.2?8+IN.set*9:-1;if(q>=0)B.am=Math.max(B.am||0,IN.amt);if(q>=0&&(B.tr<0||B.tr===q)){if(B.tr<0){snd('whoosh');B.tr=q;B.tt=0;B.tn.push([q,0])}B.tt+=dt;B.tp=Math.min(1,B.tp+dt*6);if(B.tp>.6)B.tn[B.tn.length-1][1]+=dt}else if(B.tr!==q)down(dt)}else{B.hold=0;down(dt)}}
  /* Steinfeld und Wurzeln rütteln, außer auf der freien Linie */B.rf=0;if(B.g&&!B.done)for(const z of W.rg)if(B.s>z.s&&B.s<z.e&&Math.abs(B.u)<3.6&&(z.w||Math.abs(B.u-z.l(B.s-z.s))>.75)){B.rf=1;const q=B.s*(z.w?.55:.9)|0;if(q!==B.rq){B.rq=q;const j=.5+.5*Math.sin(q*127.1);B.sv-=(.9+j*1.5)*(q&1?-.8:1);cam.dv+=(j-.5)*1.1;if(mode==='play'){buzz(8);snd('stein')}}B.v-=(z.w?.8:1.9)*Math.max(0,B.v-7)*.16*dt*2}
  if(B.g){B.tp=Math.max(0,B.tp-dt*8);B.la*=1-Math.min(1,dt*10);B.lv=B.lay=0;/* Pumpen: bergab ducken bringt Tempo */if(IN.cg&&W.M[B.s|0]<-.1&&IN.ch<1.2)B.v+=1.3*dt}
  /* Bewegung entlang der Strecke */

@@ -217,7 +217,7 @@ const V=(x,y,z)=>new V3(x,y,z);
 const joint={pl:0,pd:1,h:V(0,1.2,-.42),s:V(0,1.56,.06),hv:V(0,0,0),sv:V(0,0,0),on:0,lk:0,tk:0,ex:0};
 const spr=(x,v,t,w,z,d)=>{v+=((t-x)*w*w-2*z*w*v)*d;return[x+v*d,v]};
 const g8=()=>B.g&&!B.dead&&mode!=='garage';
-function animate(dt){const n=Math.max(1,Math.ceil(dt*120)),d=dt/n,on=B.tr>=0&&IN.h&&!B.g&&!B.dead;for(let q=0;q<n&&dt>0;q++){for(let i=0;i<9;i++){const t=B.tr===i&&on?IN.amt:0;[B.tw[i],B.tv[i]]=spr(B.tw[i],B.tv[i],t,B.g?15:t?11:clamp(4.6/Math.max(.1,(B.tl||.5)-.08),i===4||i===6?5.5:7.5,17),t?.8:.86,d)}
+function animate(dt){const n=Math.max(1,Math.ceil(dt*120)),d=dt/n,on=B.tr>=0&&IN.h&&!B.g&&!B.dead;for(let q=0;q<n&&dt>0;q++){for(let i=0;i<TNN;i++){const t=B.tr===i&&on?IN.amt:0;[B.tw[i],B.tv[i]]=spr(B.tw[i],B.tv[i],t,B.g?15:t?11:clamp(4.6/Math.max(.1,(B.tl||.5)-.08),i===4||i===6||i===15?5.5:7.5,17),t?.8:.86,d)}
   for(const[a,v,i,sp]of[['wa','wv',0,10.5],['ba','bv',1,-13]]){if(B.tr===i&&on)B[v]+=(sp-B[v])*Math.min(1,d*9);else{const t=Math.round((B[a]+B[v]*.16)/TAU)*TAU;[B[a],B[v]]=spr(B[a],B[v],t,B.g?26:15,.95,d)}B[a]+=B.tr===i&&on?B[v]*d:0}
   const air=!B.g&&!B.dead,near=air&&B.vy<0?ss(3.2,.5,(B.y-W.H(B.s,B.u))/Math.max(1,-B.vy*.3)):0;joint.ex+=(near-joint.ex)*Math.min(1,d*10);joint.tk+=((air?Math.min(1,(Math.abs(B.wp)*1.1+Math.abs(B.wy)*.75)/5)*(1-near):0)-joint.tk)*Math.min(1,d*8);{let p=0;if(g8()){for(const r of W.near)if(r.lip){const x=r.s+r.lip-B.s;if(x>0&&x<7)p=Math.max(p,ss(6.5,2.6,x)*ss(.1,1.3,x))}if(IN.cg)p=Math.max(p,.35+Math.min(.65,IN.ch*1.5))}joint.pl+=(p-joint.pl)*Math.min(1,d*13);joint.pd+=((B.pk?1:0)-joint.pd)*Math.min(1,d*6)}joint.lk+=((air?clamp(B.wy*.2,-.95,.95):-B.st*.3)-joint.lk)*Math.min(1,d*9)}}
 /* Zielhaltung je Trick: b Bike-Drehung und Versatz, h Hüfte, s Schultern, t Oberkörper drehen und kippen, e Kopf, c Lenker, f Füße rechts und links, m Hände rechts und links */
@@ -230,9 +230,20 @@ const PT=[
  {b:[-0.2,0,0,0,0.02,0.04],h:[0,1.4,-0.342],s:[0,1.72,0],t:[0,0],e:[-.05,0,0],f:[[-0.93,1.24,-0.02],[0.93,1.24,-0.02]]},
  {b:[-0.225,0.5,1.41,-0.15,0.32,-0.08],h:[0.17,1.42,-0.34],s:[0.01,1.68,0.16],t:[-.35,.14],e:[.1,.5,-.12],c:.5},
  {b:[-0.09,0.26,-0.4,0.06,0.13,-0.02],h:[-0.13,1.34,-0.38],s:[0.07,1.727,-0.062],t:[.3,.06],e:[.05,-.3,.05],f:[null,[-0.66,1.26,0.28]]},
- {b:[0.167,0,0,0,-0.017,0.1],h:[0.06,1.7,-0.44],s:[0.02,1.72,0.1],t:[.12,-.05],e:[-.35,-.15,0],f:[[0.3,2.02,-1.06],[-0.27,1.84,-1.13]],toe:1}];
+ {b:[0.167,0,0,0,-0.017,0.1],h:[0.06,1.7,-0.44],s:[0.02,1.72,0.1],t:[.12,-.05],e:[-.35,-.15,0],f:[[0.3,2.02,-1.06],[-0.27,1.84,-1.13]],toe:1},
+ /* Nac Nac */{b:[-0.049,-0.297,0.402,-0.01,0.148,-0.006],h:[0.254,1.475,-0.406],s:[0.058,1.794,0.001],t:[.45,-.05],e:[.1,.55,-.1],f:[[.72,1.12,-1.0],null],arc:[[-.1,.5,-.35],null]},
+ /* Tire Grab */{b:[-0.844,0.068,0.004,-0.024,0.295,-0.315],h:[-0.006,1.225,-0.403],s:[0.033,1.633,-0.024],t:[-.2,.08],e:[.45,.1,0],g:[null,[1,.03,.33,-.12]]},
+ /* Superman Seat Grab */{b:[0.254,-0.02,-0.121,-0.002,0.055,0.152],h:[-0.008,1.677,-0.552],s:[0.018,1.551,-0.005],t:[.18,-.06],e:[-.6,.1,0],f:[[-.09,1.86,-1.42],[.08,1.78,-1.45]],toe:1,g:[[0,-.06,.02,-.08],null]},
+ /* Seat Stand */{b:[0.04,-0.05,0.024,-0.002,-0.027,-0.013],h:[-0.005,1.727,-0.477],s:[-0.009,1.77,0.08],t:[0,0],e:[.3,0,0],f:[[0,-.055,.065,-.03],[0,.055,.065,-.03]],arc:[[-.18,.12,0],[.18,.12,0]]},
+ /* T-Bog */{b:[0.379,0.024,0.014,-0.004,0.108,0.03],h:[0,1.212,-0.793],s:[-0.021,1.646,-0.502],t:[-.3,-.06],e:[-.1,.2,0],c:1.5,g:[[0,-.05,.02,-.1],null]},
+ /* X-Up One Foot */{b:[-0.229,-0.024,0.067,0.013,0.237,-0.037],h:[0.083,1.336,-0.331],s:[-0.006,1.752,-0.004],t:[0,0],e:[.15,.2,0],c:2.75,f:[null,[.86,1.05,.18]],arc:[null,[.1,-.12,0]]},
+ /* Invert */{b:[-0.382,0.698,1.408,-0.18,0.423,-0.095],h:[0.208,1.306,-0.392],s:[0.055,1.604,0.057],t:[-.5,.2],e:[.1,.65,-.2],c:.8},
+ /* No Foot Can Can */{b:[-0.093,0.305,-0.459,0.099,0.171,-0.032],h:[-0.236,1.429,-0.4],s:[-0.01,1.744,-0.009],t:[.25,.08],e:[.1,-.3,.05],f:[[-.62,1.0,.22],[-.5,1.3,.36]],arc:[[0,-.1,0],[.05,.4,.1]]},
+ /* Back Seat Grab */{b:[-0.2,-0.01,0.029,-0.017,0.34,-0.087],h:[0.017,1.446,-0.388],s:[-0.023,1.769,-0.156],t:[-.4,-.1],e:[-.1,-.35,0],g:[[0,0,.0,-.2],null]}/*ENDE*/];
+/* Punkt am Bike: [Teil, x, y, z], Teil 0 Sattel, 1 Vorderrad (von der Achse aus) */
+const onBike=q=>q[0]?V(AXF.x+q[1],AXF.y+q[2],AXF.z+q[3]).applyMatrix4(bar.matrix).applyMatrix4(bk.matrix):V(SEAT.x+.05+q[1],SEAT.y+q[2],SEAT.z+.07+q[3]).applyMatrix4(frm.matrix).applyMatrix4(bk.matrix);
 const AQ=new THREE.Quaternion,AQ2=new THREE.Quaternion;
-function pose(dt=0){animate(dt);const fk=B.g&&B.fk&&!B.dead,sg=fk?-1:1,a=n=>B.tw[n],g=B.g,q=B.sq,gar=mode==='garage',sum=(k,i)=>{let v=0;for(let n=0;n<9;n++)if(PT[n][k])v+=a(n)*(k==='c'?PT[n].c:PT[n][k][i]||0);return v},all=clamp(B.tw.reduce((x,y)=>x+y,0),0,1);
+function pose(dt=0){animate(dt);const fk=B.g&&B.fk&&!B.dead,sg=fk?-1:1,a=n=>B.tw[n],g=B.g,q=B.sq,gar=mode==='garage',sum=(k,i)=>{let v=0;for(let n=0;n<TNN;n++)if(PT[n][k])v+=a(n)*(k==='c'?PT[n].c:PT[n][k][i]||0);return v},all=clamp(B.tw.reduce((x,y)=>x+y,0),0,1);
  const bob=g&&!B.done&&!fk&&!gar?Math.sin(B.ped*2)*.016*joint.pd:0,tw=B.wa,bs=B.ba,qF=q-B.dv*.9,qR=q+B.dv*.7,th=clamp((qR-qF)*.35,-.14,.14),bo=g||B.dead?0:Math.sin(Math.min(1,B.air/.7)*PI)*(1-all);
  bk.rotation.order='YXZ';bk.rotation.set(sum('b',0)-bo*.1,sum('b',1),sum('b',2));bk.position.set(-HD[0],-HD[1],-HD[2]).applyQuaternion(bk.quaternion).add(v1.set(HD[0]+sum('b',3),HD[1]+sum('b',4)+a(8)*SEAT.low+joint.tk*.09+bo*.07,HD[2]+sum('b',5)));
  /* Rahmen und Lenker drehen um die echte Lenkachse */
@@ -240,7 +251,7 @@ function pose(dt=0){animate(dt);const fk=B.g&&B.fk&&!B.dead,sg=fk?-1:1,a=n=>B.tw
  const cF=-qF*.35/AX.y,cR=-qR*.35;frm.position.y=HD[1]+qF*.35;bar.position.y=HD[1]+qF*.35;wf.position.copy(AXF).addScaledVector(AX,cF);wr.position.copy(AXR);wr.position.y+=cR+th*-.9;sw.rotation.x=(cR+th*-.9)/SWL;wrw.rotation.x=wfw.rotation.x=B.wh;crank.rotation.x=B.ped;bk.updateMatrix();frm.updateMatrix();bar.updateMatrix();crank.updateMatrix();
  const pl=joint.pl,c=g?(IN.y>.4&&mode==='play'&&!fk?-.13:0)-pl*.2:.02,hip=V(0,(g&&!gar?1.12:1.19)+q*1.1+c+bob-joint.tk*.13+joint.ex*.12,(g&&!gar?-.5:-.44)-B.dv*.5-joint.tk*.05-pl*.09),sh=V(0,(g&&!gar?1.51:1.57)+q*.95+c*1.05+bob*.5-joint.tk*.12+joint.ex*.1,.05-B.dv*.25+pl*.03),L=(v,x,y,w,k)=>v.lerp(V(x,y,w),k);
  if(g){hip.x=-B.rol*sg*.24;sh.x=-B.rol*sg*.05}
- for(let n=0;n<9;n++){const w=a(n);if(Math.abs(w)>.001){L(hip,...PT[n].h,w);L(sh,...PT[n].s,w)}}
+ for(let n=0;n<TNN;n++){const w=a(n);if(Math.abs(w)>.001){L(hip,...PT[n].h,w);L(sh,...PT[n].s,w)}}
  if(!joint.on||B.dead||gar){joint.h.copy(hip);joint.s.copy(sh);joint.hv.set(0,0,0);joint.sv.set(0,0,0);joint.on=1}else{const n=Math.ceil(dt*120),d=n?dt/n:0;for(let i=0;i<n;i++)for(const[p,v,t,w]of[[joint.h,joint.hv,hip,19],[joint.s,joint.sv,sh,16]])for(const k of['x','y','z'])[p[k],v[k]]=spr(p[k],v[k],t[k],w,.76,d)}
  hip.copy(joint.h);sh.copy(joint.s);
  /* Schultern drehen gegen das Bike und in die Kurve */
@@ -249,12 +260,13 @@ function pose(dt=0){animate(dt);const fk=B.g&&B.fk&&!B.dead,sg=fk?-1:1,a=n=>B.tw
  MP.hd.rotation.set(.06+joint.ex*.2+pl*-.06+sum('e',0),sum('e',1)+joint.lk*sg+(fk?1.5:0),sum('e',2)+B.rol*sg*.3,'YXZ');poseX(hip,sh);
  const sg8=ss(.08,.92,a(8));
  for(const i of[0,1]){const s=i?1:-1,gp=V(s*.335,.15,-.012).applyMatrix4(bar.matrix).applyMatrix4(bk.matrix);let open=0;
-  for(let n=0;n<9;n++)if(PT[n].m){const w=clamp(a(n),0,1.05);if(w>.001){L(gp,...PT[n].m[i],w);gp.z+=Math.sin(clamp(w,0,1)*PI)*.12;open=Math.max(open,w)}}
+  for(let n=0;n<TNN;n++){const G1=PT[n].g&&PT[n].g[i],w=clamp(a(n),0,1);if(G1&&w>.001){/* Griff ans Bike: Punkt an Rahmen oder Lenker, im Bogen hin */gp.lerp(onBike(G1),ss(.05,.9,w));gp.x+=s*Math.sin(w*PI)*.2;open=Math.max(open,w*.5)}}
+  for(let n=0;n<TNN;n++)if(PT[n].m){const w=clamp(a(n),0,1.05);if(w>.001){L(gp,...PT[n].m[i],w);gp.z+=Math.sin(clamp(w,0,1)*PI)*.12;open=Math.max(open,w)}}
   /* Barspin: die rechte Hand zieht den Griff nach hinten zur Hüfte, lässt los und geht außen wieder nach vorne; die linke öffnet und macht Platz. Zum Schluss fangen beide */if(!g){const p=((-bs%TAU)+TAU)%TAU,off=i?ss(.05,1,p)*(1-ss(4.9,6.2,p)):ss(1.55,2.6,p)*(1-ss(4.7,6.15,p));if(off>.001){const m=ss(2.5,4.9,p);if(i)L(gp,.5,1.34,.26,off);else L(gp,-.44-Math.sin(m*PI)*.1,mix(1.26,1.36,m),mix(-.12,.3,m),off)}}
   /* Seat Grab: rechte Hand geht im Bogen an den Sattel */const sb=i?0:sg8;if(sb>0){gp.lerp(SEAT.clone().applyMatrix4(frm.matrix).applyMatrix4(bk.matrix),sb);gp.x-=Math.sin(sb*PI)*.2}
   const S0=V(s*.19,-.005,0).applyQuaternion(AQ).add(sh);S0.y-=.07*sb;S0.z-=.06*sb;const el=ik(S0,gp,.365,V(s,(g?.12:-.1)+open*.5+sb*.1-a(2)*.3,-.45-sb*.4));segm(MP['ua'+i],S0,el);segm(MP['la'+i],el,gp);MP['ha'+i].position.copy(gp);MP['ha'+i].quaternion.copy(MP['la'+i].quaternion);MP['de'+i].position.copy(S0);MP['el'+i].position.copy(el);
   const pd=V(s*.165,.045,s*-.165);pd.applyMatrix4(crank.matrix).applyMatrix4(frm.matrix);const o=clamp(a(0),0,1);pd.applyMatrix4(bk.matrix);if(o>.001)L(pd,...PT[0].f[i],Math.min(1,o*1.6));let toe=0;
-  for(let n=1;n<9;n++){const f=PT[n].f&&PT[n].f[i],w=a(n);if(f&&Math.abs(w)>.001){L(pd,...f,w);if(PT[n].toe)toe+=w}}if(a(5)>.01||i&&a(7)>.01)pd.y-=Math.sin(clamp(a(5)+(i?a(7):0),0,1)*PI)*.1;
+  for(let n=1;n<TNN;n++){const f0=PT[n].f&&PT[n].f[i],w=a(n);if(f0&&Math.abs(w)>.001){const f=f0.length===4?onBike(f0).toArray():f0;L(pd,...f,w);if(PT[n].arc)pd.add(V(...PT[n].arc[i]).multiplyScalar(Math.sin(clamp(w,0,1)*PI)));if(PT[n].toe)toe+=w}}if(a(5)>.01||i&&a(7)>.01)pd.y-=Math.sin(clamp(a(5)+(i?a(7):0),0,1)*PI)*.1;
   const H0=hip.clone().add(V(s*.085,-.02,0).applyQuaternion(AQ2)),kn=ik(H0,pd,.46,V(s*(g?.3:.22)-s*a(1)*.3+s*a(5)*.3+s*a(8)*1.3,.25-a(8)*.6,1-a(8)*.7));segm(MP['th'+i],H0,kn);segm(MP['si'+i],kn,pd);MP['kn'+i].position.copy(kn);MP['fo'+i].position.copy(pd);MP['fo'+i].rotation.set(toe*1.25-a(5)*.35+(g?0:.12),s*.12+s*a(5)*.5,-s*a(5)*.5,'YXZ')}
  const lay=ss(0,1,B.la),E=[-B.pit*sg*(1-lay*.6)-lay*.22,B.yaw+B.rev+(fk?PI:0),0];
  if(B.dead){joint.on=0;const k=1-(1-clamp(B.dead/1.15,0,1))**2.2,p0=wrap(-B.pit);root.position.copy(B.cb.p);root.rotation.set(p0+(TAU+.2-p0)*k,B.yaw+k*.9,-B.rol+1.22*k*B.ls,'YXZ');{const l=restBike(),h=Math.max(0,B.cb.p.y-hAt(B.cb.p)-.1);root.position.y+=h*(1-k*.5)-l-h}doll(dt)}
@@ -400,9 +412,9 @@ const mm=new THREE.Matrix4,qi=new THREE.Quaternion;
 /* Helmkamera: sitzt am Kopf, dreht bei Flips und Spins mit und zeigt Lenker und Hände */
 const hcQ=new THREE.Quaternion,hcT=new THREE.Quaternion,hcE=new THREE.Euler;let hcOn=0;
 /* Blick je Trick: [runter, zur Seite (+ links), Neigung, Kamera hoch, Kamera zurück] */
-const HL=[[.3,-.5,.1,.06,.05],[.22,0,0,.02,.02],[.18,0,0,.04,.1],[-.22,0,0,.04,.05],[.2,-.5,.12,.06,.06],[.34,0,0,.05,.12],[.3,-.3,.1,.3,-.04],[.24,.3,-.05,.04,.08],[.46,-.25,.08,.16,.2]],HS=[0,0,0,0,0],HV=[0,0,0,0,0];
+const HL=[[.3,-.5,.1,.06,.05],[.22,0,0,.02,.02],[.18,0,0,.04,.1],[-.22,0,0,.04,.05],[.2,-.5,.12,.06,.06],[.34,0,0,.05,.12],[.3,-.3,.1,.3,-.04],[.24,.3,-.05,.04,.08],[.46,-.25,.08,.16,.2],[.3,.45,.05,.05,.1],[.5,0,0,.04,.04],[.2,-.2,.05,.05,.12],[.55,0,0,.12,.05],[.3,-.2,.05,.06,.08],[.4,0,0,.03,.03],[.3,-.4,.1,.35,-.04],[.3,.35,-.05,.05,.08],[.2,-.35,.05,.05,.08]],HS=[0,0,0,0,0],HV=[0,0,0,0,0];
 function helmCam(dt){const on=S.set.cam===3&&!FO&&!B.dead&&(mode==='play'||mode==='pause'||mode==='end');for(const k of['hd','nk','t','sh','ex','cape'])if(MP[k])MP[k].visible=!on;if(MP.de0)MP.de0.visible=MP.de1.visible=!on;const nr=on?.04:.1;if(CA.near!==nr)CA.near=nr;if(!on){hcOn=0;return}
- man.visible=root.visible=true;man.updateMatrixWorld(true);{const T=[0,0,0,0,0],wt=calm?.4:1,h=Math.min(dt,.033);if(!B.g){for(let n=0;n<9;n++)for(let q=0;q<5;q++)T[q]+=HL[n][q]*B.tw[n]*wt;/* Flip: Landung suchen, Spin: über die Schulter schauen */T[0]-=clamp(B.wp*.09,-.25,.42)*wt;T[1]+=clamp(B.wy*.07,-.4,.4)*wt}else T[0]+=joint.pl*.08;
+ man.visible=root.visible=true;man.updateMatrixWorld(true);{const T=[0,0,0,0,0],wt=calm?.4:1,h=Math.min(dt,.033);if(!B.g){for(let n=0;n<TNN;n++)for(let q=0;q<5;q++)T[q]+=HL[n][q]*B.tw[n]*wt;/* Flip: Landung suchen, Spin: über die Schulter schauen */T[0]-=clamp(B.wp*.09,-.25,.42)*wt;T[1]+=clamp(B.wy*.07,-.4,.4)*wt}else T[0]+=joint.pl*.08;
   for(let q=0;q<5;q++){if(!hcOn){HS[q]=T[q];HV[q]=0}HV[q]+=((T[q]-HS[q])*70-HV[q]*15)*h;HS[q]+=HV[q]*h}}
  hcT.setFromEuler(hcE.set((pt?.68:.54)+HS[0],joint.lk*.35+HS[1]+(B.g&&B.fk?1.2:0),HS[2],'YXZ')).multiply(AQ.setFromAxisAngle(UP,PI));hcT.premultiply(man.quaternion);
  if(!hcOn)hcQ.copy(hcT);else hcQ.slerp(hcT,Math.min(1,dt*(calm?6:15)));hcOn=1;CA.position.copy(MP.hd.position).add(v0.set(0,.13+HS[3],-.2-HS[4])).applyMatrix4(man.matrixWorld);for(const i of[0,1]){/* Ärmel bis hinter die Kamera führen, damit kein Ende im Bild steht */const el=MP['el'+i].position,S=new V3(0,-.3,.55).applyQuaternion(hcQ).applyQuaternion(AQ.copy(man.quaternion).invert());S.add(MP.hd.position);S.x+=i?.42:-.42;S.y+=.13+HS[3];S.z-=.2+HS[4];segm(MP['ua'+i],S,el);MP['de'+i].visible=false}
