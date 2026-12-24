@@ -1,0 +1,50 @@
+/* ---------- Die Fahrer von Wischi sind auch in der Oberwelt unterwegs ----------
+   Jeder Fahrer wird einmal gebaut und in ein paar Haltungen festgehalten. Beim Fahren wird nur zwischen den Haltungen gemischt, das kostet fast nichts. */
+let rBau=0,RI=[];
+/* Wo sie am liebsten fahren (Nummern der Trails). st: steht dort und fährt nicht, [x, z, Blickrichtung] */
+const RWO={'matsch.max':{t:[1,10]},'resi.rollt':{st:[31,-809,2.6]},gondelgustl:{t:[0,8]},schotterbaron:{t:[4,3]},kehre7:{t:[3,1]},almrausch_anni:{st:[56,-111,2.4]},knieschoner_kurt:{t:[5,7]},trail_toni:{t:[6,10]},'flow.fabian':{t:[7,2]},die_steile_lena:{t:[5,2]}};
+/* Fuß am Boden, und dasselbe mit einer Hand oben */
+const rSteh={b:[0,0,-.1,.02,0,0],h:[.1,1.04,-.34],s:[.05,1.5,0],t:[.1,-.05],e:[.05,.35,0],f:[null,[.36,.1,-.12]]};
+function rMach(b,i){rBau=1;TRY=b.l;MB.uni.uJ.value=null;buildBiker();rBau=0;const M=MP.sk.material=MB.clone(),U={uJ:{value:MB.uni.uJ.value},uS:{value:MB.uni.uS.value.clone()},uW:{value:new THREE.Vector4(0,0,0,.4)}};MB.uni.uJ.value=null;M.customProgramCacheKey=MB.customProgramCacheKey;M.extensions={derivatives:true};M.onBeforeCompile=s=>{MB.onBeforeCompile(s);Object.assign(s.uniforms,U)};
+ const r={b,sk:MP.sk,U,N:[],P:{},w:{fahrt:1},x:0,y:0,z:0,l:0,u:0,v:0,vy:0,air:0,wh:0,k:i},src=[root,bk,frm,bar,crank,wf,wr,sw,wrw,wfw,man,...man.children.filter(c=>c!==MP.sk)],
+ nimm=(n,f)=>{spawn(-790,9);B.safe=0;B.rol=0;joint.on=0;rdT.on=0;joint.pl=joint.tk=joint.ex=joint.lk=0;joint.pd=0;f();pose(0);r.P[n]={q:src.map(o=>[o.position.clone(),o.quaternion.clone()]),m:Float32Array.from(MP.sk.skeleton.boneMatrices.subarray(0,NBN*16))};for(const k of[0,10])r.P[n].q[k][0].sub(B.P)};
+ nimm('fahrt',()=>{});nimm('tief',()=>{joint.pl=1});nimm('luft',()=>{B.g=0;B.air=.35});b.tr.slice(0,2).forEach((t,j)=>nimm('trick'+j,()=>{B.g=0;B.air=.4;B.wl=1;if(t===0||t===1){B[t?'ba':'wa']=t?-2.4:2.2}B.tw[t]=B.tl2[t]=1}));
+ {const a=PT[7],c=PT[3].m;PT[7]=rSteh;nimm('steht',()=>{B.v=0;B.tw[7]=B.tl2[7]=1});const g=V(.335,.15,-.012).applyMatrix4(bar.matrix).applyMatrix4(bk.matrix);PT[7]={...rSteh,m:[[-.52,1.98,.12],[g.x,g.y,g.z]]};nimm('winkt',()=>{B.v=0;B.tw[7]=B.tl2[7]=1});PT[7]=a}
+ /* Bike kopieren, den Fahrer ganz übernehmen */
+ const G=r.G=new THREE.Group,I=new THREE.Group;G.rotation.order='YXZ';const c=root.clone(true),e=new THREE.Group,m2=new Map;{const A=[],C=[];root.traverse(o=>A.push(o));c.traverse(o=>C.push(o));A.forEach((o,j)=>m2.set(o,C[j]))}e.scale.copy(man.scale);m2.set(man,e);for(const o of[...man.children]){m2.set(o,o);e.add(o)}I.add(c,e);I.position.y=-.95;const J=r.J=new THREE.Group;J.position.y=.95;J.add(I);G.add(J);c.visible=e.visible=true;r.N=src.map(o=>m2.get(o));r.wh9=[m2.get(wrw),m2.get(wfw)];MP={};
+ /* Namensschild */
+ const t=cvT(512,128,(x,w,h)=>{x.font='italic 900 58px "Barlow Condensed","Arial Narrow",sans-serif';const s='@'+b.id,q=x.measureText(s).width+60;x.fillStyle='#17150fd9';x.beginPath();const X0=(w-q)/2,X1=X0+q;x.moveTo(X0+44,20);x.arcTo(X1,20,X1,108,44);x.arcTo(X1,108,X0,108,44);x.arcTo(X0,108,X0,20,44);x.arcTo(X0,20,X1,20,44);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(s,w/2,84)}),sp=r.S=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false,toneMapped:false,fog:false}));sp.position.y=2.55;G.add(sp);G.visible=false;OG.add(G);return r}
+/* Einmal alle bauen, danach steht der eigene Fahrer wieder da wie vorher */
+function rAlle(){if(RI.length){for(const r of RI)r.G.visible=false;return}const b0=B,t0=TRY,j0=MB.uni.uJ.value,m0=mode,J0={...joint};mode='play';MB.uni.uJ.value=null;if(j0)j0.dispose();BOTS.forEach((b,i)=>RI.push(rMach(b,i)));Object.assign(joint,J0,{on:0});rdT.on=0;TRY=t0;mode=m0;buildBiker();B=b0;place();
+ RI.forEach((r,i)=>{const w=RWO[r.b.id];r.T=w.t||null;if(w.st){const[x,z,a]=w.st;Object.assign(r,{x,z,y:oY(x,z),a,ph:'steht',e:0,fix:1,gk:oH(x+Math.sin(a),z+Math.cos(a))-oH(x-Math.sin(a),z-Math.cos(a))});r.p=Math.atan(r.gk/2)}else{r.t=w.t[0];const t=OTR[r.t];/* Verteilt über den Berg, zwei warten gleich unten im Dorf */if(i===2||i===7){r.ph='unten';r.l=t.len-7;r.e=0}else{r.ph='faehrt';r.l=20+(i*.137%1)*(t.len*.7);r.v=8}rOrt(r)}rSatz(r,0)})}
+function rOrt(r){const t=OTR[r.t],q=clamp(r.l/t.ds,0,t.m-.001),i=q|0,f=q-i,a=mix(t.A[i],t.A[i]+wrap(t.A[i+1]-t.A[i]),f),x=mix(t.X[i],t.X[i+1],f)+Math.cos(a)*r.u,z=mix(t.Z[i],t.Z[i+1],f)-Math.sin(a)*r.u;r.x=x;r.z=z;r.a=a;r.gy=oY(x,z);if(!r.air)r.y=r.gy}
+const rGew=(r,n,k,d)=>{for(const p in r.P){const z=p===n?k:p==='fahrt'?1-k:0,o=r.w[p]||0;r.w[p]=n==='fahrt'&&p==='fahrt'?o+(1-o)*d:o+(z-o)*d}};
+const rQ=new THREE.Quaternion,rM=new Float32Array(NBN*16);
+/* Haltungen mischen und auf Bike, Körper und Knochen legen */
+function rSatz(r){let s=0;for(const n in r.P)s+=r.w[n]||0;s=s||1;r.N.forEach((o,j)=>{let c=0;o.position.set(0,0,0);for(const n in r.P){const w=(r.w[n]||0)/s;if(w<.004)continue;const[p,q]=r.P[n].q[j];o.position.addScaledVector(p,w);c+=w;if(c===w)o.quaternion.copy(q);else o.quaternion.slerp(q,w/c)}});rM.fill(0);for(const n in r.P){const w=(r.w[n]||0)/s;if(w<.004)continue;const m=r.P[n].m;for(let i=0;i<rM.length;i++)rM[i]+=m[i]*w}const S0=r.sk.skeleton;S0.boneMatrices.set(rM);if(S0.boneTexture)S0.boneTexture.needsUpdate=true;for(const w of r.wh9)w.rotation.x=r.wh}
+const rWeit=(x,z)=>Math.hypot(x-B.P.x,z-B.P.z);
+/* Vor einer Kante so schnell werden, dass der Sprung bis in die Landung reicht */
+function rSprung(t,f){if(f.rv)return f.rv;const l0=f.s+f.L-.05,Y=l=>oTy(t,l,0),m=(Y(l0)-Y(l0-.7))/.7,zi=f.s+f.L+f.T+f.D*.4;let b=6,be=1e9;for(let v=5;v<20;v+=.25){let l=l0,y=Y(l0),w=v*m;for(let q=0;q<200;q++){w-=.2943;y+=w*.03;l+=v*.03;if(y<=Y(l))break}const e=Math.abs(l-zi);if(e<be){be=e;b=v}}f.rm=m;return f.rv=b}
+function rTempo(r,t){for(const f of t.f){const d=f.s+f.L-r.l;if(d>-.5&&d<34)return rSprung(t,f)}return 0}
+function rStep(r,dt){const t=OTR[r.t];r.e+=dt;const near=rWeit(r.x,r.z);
+ if(r.ph==='unten'){r.v=0;/* Lift nehmen, sobald niemand zuschaut */if(r.e>14&&near>85){const n=r.T[Math.random()*r.T.length|0],q=OTR[n];if(rWeit(q.X[3],q.Z[3])>70){r.t=n;r.l=6;r.u=0;r.ph='oben';r.e=0;rOrt(r)}}return}
+ if(r.ph==='oben'){r.v=0;if(r.e>5+r.k%4){r.ph='faehrt';r.e=0}return}
+ const rest=t.len-7-r.l;let i=Math.min(t.m-1,r.l/t.ds|0),k=0;for(let q=0;q<8;q++)k=Math.max(k,Math.abs(t.K[Math.min(t.m,i+q*3)]));let vz=rTempo(r,t)||clamp(Math.sqrt(7.5/Math.max(.02,k)),7,13.5);vz=Math.min(vz,Math.sqrt(Math.max(0,rest)*5)+.4);
+ if(!r.air)r.v+=clamp(vz-r.v,-7*dt,5*dt);
+ /* Platz machen, wenn der Spieler im Weg ist */const c=Math.cos(r.a),s=Math.sin(r.a),dx=B.P.x-r.x,dz=B.P.z-r.z,lg=dx*s+dz*c,qu=dx*c-dz*s,uz=near<14&&Math.abs(qu)<2&&lg>-4?(qu>0?-1:1)*Math.min(1.7,t.w-.6):Math.sin(r.l*.05+r.k)*.5;if(!r.air)r.u+=clamp(uz-r.u,-3*dt,3*dt);
+ const y0=r.gy,y0L=r.l;let fj;r.l+=r.v*dt;rOrt(r);const vg=(r.gy-y0)/dt;
+ if(r.air){r.air+=dt;r.vy-=9.81*dt;r.y+=r.vy*dt;if(r.y<=r.gy){r.y=r.gy;r.air=0;r.ld=1;r.fz=0;r.vg=vg}}
+ else if(r.vg!=null&&vg<r.vg-9.81*dt-1.6&&r.v>4&&(fj=t.f.find(f=>Math.abs(y0L-f.s-f.L)<1.6))){/* Absprung: Flugzeit vorausrechnen, davon hängt der Trick ab */r.v=mix(r.v,rSprung(t,fj),.7);r.vy=r.v*fj.rm;r.y=y0+r.vy*dt;r.air=dt;let q=0,l=r.l,h=r.y,v=r.vy;while(q<3){q+=.05;v-=9.81*.05;h+=v*.05;l+=r.v*.05;if(h<oTy(t,Math.min(l,t.len),r.u))break}r.tf=q;r.tn=r.l*7%2|0;r.fz=q>1.05&&Math.random()<r.b.fl?-1:0}
+ else r.vg=r.vg==null?vg:mix(r.vg,vg,.6);r.ld=Math.max(0,(r.ld||0)-dt*3);if(rest<.4){r.ph='unten';r.e=0;r.v=0;r.vg=null}r.wh+=r.v*dt/.36}
+function rFahrt(dt){if(!RI.length)return;const cx=CA.position.x,cz=CA.position.z;for(const r of RI){if(!r.fix&&dt){const n=Math.min(6,Math.ceil(dt*60));for(let i=0;i<n;i++)rStep(r,dt/n)}const d=Math.hypot(r.x-cx,r.z-cz),G=r.G;G.visible=d<240;if(!G.visible)continue;if(r.sk.material.envMap!==MR.envMap){r.sk.material.envMap=MR.envMap;r.sk.material.envMapIntensity=MR.envMapIntensity;r.sk.material.needsUpdate=true}
+  const nah=rWeit(r.x,r.z),st=r.ph!=='faehrt',k=Math.min(1,dt*8);let n='fahrt',w=0,p=r.p||0,ro=0;
+  if(st){n=nah<13?'winkt':'steht';w=1;if(n==='winkt')w=.86+.14*Math.sin(oT*9)}
+  else if(r.air){const q=r.air/r.tf;if(r.tf>.62&&!r.fz&&q>.12&&q<.78){n='trick'+Math.min(r.tn,r.b.tr.length-1);w=ss(.4,1,r.tf)}else{n='luft';w=1}}
+  else{const t=OTR[r.t];let a=0;for(const f of t.f){const q=f.s+f.L-r.l;if(q>0&&q<8)a=ss(8,3,q)}w=Math.max(a,r.ld*.9);n='tief'}
+  rGew(r,n,w,k);rSatz(r);
+  if(!r.fix){const e=.7,s=Math.sin(r.a),c=Math.cos(r.a);p=r.air?Math.atan2(r.vy,Math.max(5,r.v))*.8:Math.atan((oY(r.x+s*e,r.z+c*e)-oY(r.x-s*e,r.z-c*e))/(2*e));const t=OTR[r.t],i=Math.min(t.m,r.l/t.ds|0);ro=r.air||st?0:clamp(t.K[i]*r.v*r.v/9.81*.8,-.6,.6)}
+  r.pn=dt?(r.pn||0)+(p-(r.pn||0))*Math.min(1,dt*14):p;r.rn=(r.rn||0)+(ro-(r.rn||0))*Math.min(1,dt*7);G.position.set(r.x,r.y,r.z);G.rotation.set(-r.pn,r.a,-r.rn,'YXZ');r.J.rotation.x=r.fz&&r.air?r.fz*TAU*s5(clamp((r.air/r.tf-.06)/.84,0,1)):0;
+  const S1=r.S;S1.visible=d>3.4&&d<70;const z=clamp(d*.115,1.1,4.6);S1.scale.set(z,z/4,1);S1.position.y=2.3+z*.12;const sh=d<55;if(r.sh!==sh){r.sh=sh;G.traverse(o=>{if(o.isMesh)o.castShadow=sh})}}}
+/* Wer steht neben mir? */
+function rNah(x,z){let m=5.5,q=null;for(const r of RI){if(!r.G.visible||r.v>3)continue;const d=Math.hypot(r.x-x,r.z-z);if(d<m){m=d;q=r}}return q&&{k:'bot',b:q.b,r:q}}
+function rReden(p){const b=p.b,w=()=>FN.fw[b.id]?'Nicht mehr folgen':'Folgen';mode='pause';hush();$('oa').hidden=true;oBt='';p.r.e=Math.min(p.r.e,4);card(`<div class="rk9">${avt(b)}<h2>@${b.id}</h2></div><p>„${pick(b.q)}“</p><p>${b.bio}</p><p>${cp(b.fo+(FN.fw[b.id]?1:0))} Follower, Lieblingstrick <b>${TN[b.tr[0]]}</b></p>`,[['Weiter',oGo],[w(),e=>{FN.fw[b.id]=FN.fw[b.id]?0:1;if(FN.fw[b.id]&&!FN.fb[b.id]&&!FN.q.some(q=>q.k==='b'&&q.b===b.id)&&Math.random()<.7)FN.q.push({k:'b',b:b.id,at:Date.now()+5e3});phSave();e.target.textContent=w()}],['Clips ansehen',()=>{oGo();phone(true);phApp='wischi';phDraw();wiB=b.id;wiDraw()}]])}
