@@ -133,6 +133,7 @@ class World{
 /* Trick je Richtung: rechts, rechts oben, oben, links oben, links, links unten, unten, rechts unten; 8 = halten ohne Wischen */
 const TN=['Tailwhip','Barspin','Superman','No Hander','Whip','No Footer','Tabletop','Can-Can','Indian Air',
  /* zweite Gruppe: gleiche Richtungen mit Q oder dem zweiten Knopf */'Nac Nac','Tire Grab','Superman Seat Grab','Seat Stand','T-Bog','X-Up One Foot','Invert','No Foot Can Can','Back Seat Grab'],TNN=TN.length;
+/* BT: ein Bot fährt gerade für Wischi, LND: was zuletzt gelandet wurde */let BT=null,LND=null;
 let W,B,mode='menu',cur=TR[0],time=0,score=0,got=0,crashes=0,flow=0,endT=0,T=0,ck=0;
 const IN={set:0,x:0,y:0,h:0,dir:-1,buf:0,amt:1,cg:0,ch:0,pw:0};
 const buzz=t=>{if(mode==='play'&&S.set.vib)try{navigator.vibrate?.(t)}catch(e){}};
@@ -172,7 +173,7 @@ function land(h,m){const er=wrap(B.yaw-B.ph),ea=Math.abs(er),fak=ea>PI-.75,off=f
  const big=n.length,ext=B.tn.some(t=>t[1]>.18)?B.am||1:0,stz=big&&dp<.35&&off<.3&&(ext>.9||ck2||flt);if(ext)p*=.6+ext*.4;if(stz)p*=1.25;if(B.air>.9)p+=Math.round(B.air*8)*10;p*=1+Math.max(0,big-1)*.35;
  if(B.air>.6&&dp<.25&&off<.25){p+=60;B.v+=1;if(!big)n.push('Sauber')}
  if(mode==='play'){if(fl)task('flip',fl);if(sp>=360)task('spin',1);if(B.air>1.2)task('air',1);for(const t of B.tn)if(t[1]>.18)task('t'+t[0],1);if(n.length>1)task('combo',1)}
- if(p){p=Math.round(p*(1+flow)/10)*10;score+=p;flow=Math.min(1,flow+p/3500);if(n.length)pop((stz?'Steezy ':'')+n.join(' + '));pop('+'+num(p),1);if(p>250)snd('win');clipEnd((stz?'Steezy ':'')+n.join(' + '),p)}
+ if(p){p=Math.round(p*(1+flow)/10)*10;score+=p;flow=Math.min(1,flow+p/3500);if(n.length)pop((stz?'Steezy ':'')+n.join(' + '));pop('+'+num(p),1);if(p>250)snd('win');LND={n:(stz?'Steezy ':'')+n.join(' + '),p};clipEnd((stz?'Steezy ':'')+n.join(' + '),p)}
  if(fak){B.yaw+=PI*(er>0?-1:1);B.pit=-B.pit;B.fk=1;B.fn=Math.abs(IN.y)>.3?1:0}else{B.fk=0;fakieEnd()}
  B.yaw=B.ph+wrap(B.yaw-B.ph);B.g=1;B.y=h;B.v=clamp((B.v+m*B.vy)/(1+m*m),B.v*.72,B.v*1.12)*(off>.5||dp>.6?.85:1)*(1-clamp((im-7)*.022,0,.16));B.sv-=Math.max(0,im)*.52;B.dw+=clamp(-dn*(fak?-1:1)*im*.55,-2.4,2.4);if(B.air>.4){puff(9,1.5);snd('land',im);cam.dv-=Math.min(2.6,im*.24);if(im>5)buzz(18);cam.k=Math.max(cam.k,im*.035)}
  B.air=B.sp=B.fl=B.wy=B.wp=B.am=0;B.tr=-1;B.tn=[]}

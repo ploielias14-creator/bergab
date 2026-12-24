@@ -4,7 +4,7 @@
 
 **Installieren am iPhone:** Seite in Safari öffnen, auf Teilen tippen, dann „Zum Home-Bildschirm“.
 
-**Drin:** neun Strecken mit Big Air Line, Jibpark und Downhill, Flips, Spins und 18 Tricks, Garage mit drei erfundenen Teile-Marken (Föhn, Zirbel, Grantig), Handy im Spiel mit Clips, Kamera und Musik, Ragdoll, Strecken-Baukasten und viele Einstellungen.
+**Drin:** neun Strecken mit Big Air Line, Jibpark und Downhill, Flips, Spins und 18 Tricks, Garage mit drei erfundenen Teile-Marken (Föhn, Zirbel, Grantig), Handy im Spiel mit Kamera, Musik und der Clip-App Wischi, in der zehn Bots eigene Clips fahren, kommentieren und zu Challenges herausfordern, Ragdoll, Strecken-Baukasten und viele Einstellungen.
 
 **Haus:** Küche, Schlafzimmer, Kleiderschrank und eine Werkstatt, in der das Bike am Montageständer hängt. Dort drehst du Schrauben mit dem Mausrad oder dem Finger raus und rein, tauschst Teile und spielst für jedes Teil ein eigenes Minispiel. Die Garage im Menü ist für schnelle Farben und Schriftzüge.
 
