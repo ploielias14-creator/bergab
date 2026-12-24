@@ -3,7 +3,7 @@
    Die Linien stehen bei den Trails in o.js (cl Klasse, as Asphalt, en offene Tour), hier kommen Belag, Deko und Rundenzeit dazu. */
 S.ow.rd=S.ow.rd||{};
 /* Steht das Rad gerade auf Asphalt? */
-const mAsph=()=>{if(!W.open||!OH)return false;/* oQ zeigt sonst noch auf den letzten Grashalm */oTrk(B.u,B.s);const t=OTR[oQ.t];return !!t&&!!t.as&&oQ.d<t.w+.8};
+const mAsph=()=>{if(!W.open||!OH)return false;if(cIn(B.u,B.s))return true;/* oQ zeigt sonst noch auf den letzten Grashalm */oTrk(B.u,B.s);const t=OTR[oQ.t];return !!t&&!!t.as&&oQ.d<t.w+.8};
 const mAt=(t,l,u)=>{const q=clamp(l/t.ds,0,t.m),i=Math.min(t.m-1,q|0),f=q-i,a=t.A[i]+wrap(t.A[i+1]-t.A[i])*f,x=mix(t.X[i],t.X[i+1],f)+Math.cos(a)*u,z=mix(t.Z[i],t.Z[i+1],f)-Math.sin(a)*u;return[x,oY(x,z),z,a]},
  mFr9=(x,z,r)=>{for(const t of OTR)if(t.cl||t.d)for(let i=0;i<=t.m;i+=2)if(Math.hypot(t.X[i]-x,t.Z[i]-z)<t.w+r)return false;return true};
 /* Asphalt: graues Band mit weißen Linien, in den Kurven rot-weiße Randsteine */

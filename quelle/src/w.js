@@ -1,6 +1,6 @@
 /* ---------- Werkstatt: Bike am Montageständer, Teile anklicken, abschrauben, tauschen, anschrauben ---------- */
-const WP={qg:['Gabel und Federung',['gk','qg']],ql:['Lenker und Vorbau',['ql']],qf:['Griffe',['qf']],qb:['Bremsen',['qb']],qr:['Laufräder',['wh','qr']],qt:['Reifen',['qt']],qd:['Dämpfer',['qd']],qa:['Sattel und Stütze',['qa']],qk:['Kurbel',['qk']],qp:['Pedale',['qp']],qs:['Schaltung und Kette',['qs']],fr:['Rahmen',['fr']],zd:['Deck',['zd']],zl:['Lenker',['zl']],zr:['Rollen',['zr']],zg:['Griptape',['zg']],zp:['Pegs',['zp']],mo:['Motor',['mm']],ma:['Auspuff',['mu']],ms:['Fahrwerk',['mf']]},
- ATT={qr:['qr','qt'],qk:['qk','qp'],ql:['ql','qf','qb','pl']},AKP=60;
+const WP={qg:['Gabel und Federung',['gk','qg']],ql:['Lenker und Vorbau',['ql']],qf:['Griffe',['qf']],qb:['Bremsen',['qb']],qr:['Laufräder',['wh','qr']],qt:['Reifen',['qt']],qd:['Dämpfer',['qd']],qa:['Sattel und Stütze',['qa']],qk:['Kurbel',['qk']],qp:['Pedale',['qp']],qs:['Schaltung und Kette',['qs']],fr:['Rahmen',['fr']],zd:['Deck',['zd']],zl:['Lenker',['zl']],zr:['Rollen',['zr']],zg:['Griptape',['zg']],zp:['Pegs',['zp']],mo:['Motor',['mm']],ma:['Auspuff',['mu']],ms:['Fahrwerk',['mf']],mi:['Akku',['ev']],mj:['Controller',['ec']],mh:['Kettenrad',['er']]},
+ ATT={mi:['mt'],mj:['ma'],mh:['mk'],qr:['qr','qt'],qk:['qk','qp'],ql:['ql','qf','qb','pl']},AKP=60;
 let WK=null,wkT=null,HW=null,wkS=[],wkPt=null;const WC={y:.35,p:.12,d:3.6,f:new V3(0,1.05,-1.1)},wkQ=new THREE.Quaternion;
 const wkOff=()=>{WK=null;KIT=null;$('wk').hidden=true;$('mg').classList.remove('wkm');if(HW)HW.visible=false;if(wkT)wkT.visible=false;for(const s of wkS)s.m.visible=false};
 function wkRoom(){HW=new THREE.Group();const M=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),L=[[box(5.2,3,.12),'#59636c',[0,1.5,3.95]],[box(.14,3,4.6),'#8b979c',[-2.5,1.5,1.7]],[box(.14,3,4.6),'#8b979c',[2.5,1.5,1.7]]];for(let i=0;i<11;i++)L.push([box(3.2,.2,.05),i%2?'#d9281e':'#c4231a',[0,.12+i*.215,3.87]]);L.push([box(3.5,.14,.12),'#23262c',[0,2.5,3.86]]);for(const[x,z]of[[-1.95,3.8],[1.95,3.8]])L.push([new THREE.TorusGeometry(.33,.045,8,30),'#1b1d22',[x,1.9,z]],[new THREE.TorusGeometry(.33,.045,8,30),'#1b1d22',[x,1.1,z]]);
@@ -14,7 +14,8 @@ function werk(){reset();waAus();$('over').hidden=true;hHof=0;mode='werk';TRY={};
 function wkZu(){wkOff();TRY={};reset();mode='haus';Object.assign(HB,{x:0,z:-.2,a:PI,v:0});HN=null;hLook();$('hh').hidden=$('pad').hidden=false;hStep.d=1;hWas=1;hBar()}
 const wkPart=k=>WP[k]&&!KIT?WP[k][0]:kitPlan(KIT||{mx:MXB||1,l:{fr:0}}).find(p=>p[0]===k)[1],wkCur=k=>{const L=Object.assign({},look());return WP[k][1].map(q=>SL[q].o[L[q]][0]).filter((v,i,a)=>a.length<2||v!=='Serie').join(', ')};
 /* Schrauben an ihre Löcher setzen; v: 0 fest, 1 ganz draußen */
-function wkBolts(v){const L=(BOL[WK.k]||[]).slice(0,KIT?2:4);WK.b=L.map((b,i)=>({v,f:0,...(WK.b[i]&&v===undefined?WK.b[i]:{}),d:b}));WK.b.forEach(b=>{if(b.v===undefined)b.v=0})}
+/* Akku, Controller und Kettenrad sitzen an den Schrauben ihrer Nachbarn */const wkBo=()=>{if(MXB){BOL.mi=BOL.mt;BOL.mj=BOL.ma;BOL.mh=BOL.mk&&BOL.mk.slice(-1)}};
+function wkBolts(v){wkBo();const L=(BOL[WK.k]||[]).slice(0,KIT?2:4);WK.b=L.map((b,i)=>({v,f:0,...(WK.b[i]&&v===undefined?WK.b[i]:{}),d:b}));WK.b.forEach(b=>{if(b.v===undefined)b.v=0})}
 function wkPick(k){if(k==='qd'&&!(BOL.qd&&BOL.qd.length)){toast('Dein Rahmen ist hinten starr, da ist kein Dämpfer');return}TRY={};Object.assign(WK,{k,ph:'raus',b:[],c:0,off:0,ot:0,mis:0,col:0});wkBolts(0);puff2();wkUi()}
 function wkBack(){if(KIT)return kitZu();if(WK.ph==='alle')return wkZu();TRY={};Object.assign(WK,{k:null,ph:'alle',b:[],ot:0,off:0,ak:0});hLook();man.visible=false;wkUi()}
 /* n: ein Rasten am Mausrad ist .1, positiv dreht heraus */
@@ -40,12 +41,12 @@ function wkUi(){const w=WK;if(!w)return;const p=$('wkp'),L=look(),k=w.k;$('wkc')
  all('[data-a]',d=>{const a=d.a;if(a==='set'){w.set=!w.set;wkUi()}if(a==='mal'){wkOff();return malen('werk')}if(a==='fahr'){TRY={};SPL=0;const t=TR[6];play(t);buildBiker()}if(a==='col'){w.col=!w.col;TRY={};wkRe()}if(a==='cb'&&wkBuy()){Object.assign(myLook(),TRY);TRY={};save();wkRe()}if(a==='ein')wkEin();if(a==='ak'&&!akku()&&S.coins>=AKP){S.coins-=AKP;S.hs.ak=1;save();toast('Akkuschrauber gekauft! Knopf halten');wkUi()}});
  const A=p.querySelector('[data-a=ak]');if(A&&akku())A.onpointerdown=e=>{e.preventDefault();w.ak=1};wkHot()}
 /* Nach einer Auswahl neu bauen, Schrauben behalten ihren Stand */
-function wkRe(){const v=WK.b.map(b=>b.v);hLook();man.visible=false;if(WK.k&&WK.ph!=='aus'){const f=WK.b;WK.b=(BOL[WK.k]||[]).map((d,i)=>({...(f[i]||{v:0,f:0}),d}))}wkUi()}
+function wkRe(){const v=WK.b.map(b=>b.v);hLook();wkBo();man.visible=false;if(WK.k&&WK.ph!=='aus'){const f=WK.b;WK.b=(BOL[WK.k]||[]).map((d,i)=>({...(f[i]||{v:0,f:0}),d}))}wkUi()}
 const wkSetSum=i=>{const my=Object.assign({},DEF,myLook()),n=Object.keys(PK).filter(k=>my[k]!==i);return god()||!i||!n.length?0:n.reduce((a,k)=>a+(owns(k,i)?0:price(k,i)),0)+n.length*3};
 function wkSet(i){const s=wkSetSum(i);if(S.coins<s)return;S.coins-=s;for(const k in PK){if(!owns(k,i))S.items.push(key(k,i));if(!fitted(k,i))S.fit.push(k+':'+i);myLook()[k]=i}save();WK.set=0;hLook();man.visible=false;funken(root.position.clone().add(V(0,.6,.3)));snd('win');toast(i?'Komplett auf '+PB[i].n+' umgebaut':'Alles wieder Serie');wkUi()}
 /* Klickpunkte am Bike */
 const wkAt=(k,o)=>{const b=BOL[k];if(!b||!b.length)return null;const q=k==='qr'?1:k==='qt'?0:k==='qp'||k==='qb'?0:k==='qf'?0:0,[g,p]=b[q];return g.localToWorld(o.set(...p))},HOT={qt:[0,-.1],qf:[0,.02]};
-function wkHot(){const c=$('wkh');if(WK.ph!=='alle'){c.innerHTML='';return}c.innerHTML=wpK().map(k=>`<button data-h="${k}" aria-label="${WP[k][0]}"><span>${WP[k][0]}</span></button>`).join('');c.querySelectorAll('button').forEach(b=>b.onclick=()=>wkPick(b.dataset.h))}
+function wkHot(){const c=$('wkh');wkBo();if(WK.ph!=='alle'){c.innerHTML='';return}c.innerHTML=wpK().map(k=>`<button data-h="${k}" aria-label="${WP[k][0]}"><span>${WP[k][0]}</span></button>`).join('');c.querySelectorAll('button').forEach(b=>b.onclick=()=>wkPick(b.dataset.h))}
 const wkV=new V3,wkW=new V3,wkA=new V3;
 function wkDraw(d){const w=WK;hT+=d;if(!w)return;const FW=innerWidth,FS=innerHeight,z=x=>1-Math.exp(-d*x);
  if(w.go>0&&(w.go-=d)<=0)wkFest();if(w.ak&&!MGm){wkTurn((w.ph==='raus'?1:-1)*d*1.3);if(Math.random()<.5)mgT(210+Math.random()*30,.04,.05,'sawtooth')}
