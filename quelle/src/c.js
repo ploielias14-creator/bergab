@@ -52,7 +52,7 @@ let rsT=-9e9,rsN=0;const rsOk=()=>[B.P.x,B.P.y,B.P.z,B.v,B.vy,B.s,B.u,B.y,B.ph].
 function rsKam(){/* Kamera und Körper neu aufsetzen, dort können kaputte Werte hängen bleiben */for(const k in cam)if(typeof cam[k]==='number')cam[k]=0;cam.yaw=B.ph;cam.y=B.y;cam.fov=70;rdT.on=joint.on=0;SLM=1;slT=slA=0}
 /* In der Oberwelt: letzter sicherer Platz, beim zweiten Mal der Start im Skatepark, dann das Dorf */
 function rsWelt(n){const ok=rsOk(),q=oLast&&oLast.every(Number.isFinite)?oLast:null;B.fall=0;if(n===1&&ok)try{W.back();if(rsOk())return}catch(e){}
- oRun=null;mR=null;const z=ok&&n===2&&sIn(B.u,B.s)?[SPX-24.3,SPZ-5.6,PI/2]:n===1&&q?q:[-16,-790,.5];oAt(...z);oLast=z;B.safe=1.2}
+ oRun=null;mR=null;const z=ok&&n===2&&sIn(B.u,B.s)?[SPX-22,SPZ+5.1,PI/2]:n===1&&q?q:[-16,-790,.5];oAt(...z);oLast=z;B.safe=1.2}
 /* Auf der Strecke: letzter Kontrollpunkt, beim zweiten Mal von vorn */
 function rsBahn(n){if(n>1||!cur.len||!rsOk())return play(cur);let c=8;for(const q of W.cp)if(q<B.s-1)c=q;spawn(Math.max(8,c-5),cur.mega?16:8)}
 function neu(){if(phOn)phone(false);if(FO){FO=null;$('fo').hidden=true;phResume()}

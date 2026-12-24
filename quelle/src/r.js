@@ -41,7 +41,7 @@ function rStep(r,dt){const t=OTR[r.t];r.e+=dt;const near=rWeit(r.x,r.z);
 const RMV={1:[15,9,7],2:[10,8,6],3:[15.5,9.5,7],4:[11.5,8,6],5:[36,15,10],6:[17,7,5],8:[8.6,7,5]};
 /* ---------- Scooter-Fahrer im Skatepark ----------
    Sie pendeln zwischen den Quarterpipes: z Spur, v0 Schwung am Boden, ra Rail auf der Spur [Anfang, Ende, Höhe] */
-const RSK=[{z:-12,v0:7.6,ra:[-9,-2,.42]},{z:0,v0:8.5},{z:5.4,v0:7.1}];
+const RSK=[{z:-16,v0:8.7,ra:[-18,-7,.42]},{z:-2.7,v0:8.9,fb:1},{z:5.1,v0:8.3}];
 function rSkIn(r,i){const w=RSK[RI.filter(q=>q.b.mx===7).indexOf(r)%RSK.length];Object.assign(r,{skt:1,ph:'faehrt',w9:w,X:-10+i%3*7,d:i%2?1:-1,a:0,ya:0,pi:0,gr:0,tz:0});rSkP(r)}
 function rSkP(r){r.x=SPX+r.X;r.z=SPZ+r.w9.z+(r.off||0);r.y=SPY+.06+r.Y0;r.a=(r.d>0?PI/2:-PI/2)+r.ya}
 function rSkate(r,dt){const w=r.w9,z=w.z,H=X=>sHo(X,z,1),d=r.d;if(r.Y0==null)r.Y0=H(r.X);
@@ -51,8 +51,8 @@ function rSkate(r,dt){const w=r.w9,z=w.z,H=X=>sHo(X,z,1),d=r.d;if(r.Y0==null)r.Y
  r.ld=Math.max(0,(r.ld||0)-dt*3);
  if(r.gr){r.X+=d*r.v*dt;r.v=Math.max(3,r.v-.6*dt);r.Y0=w.ra[2]+(r.gt===1?-.06:.05);r.ya+=((r.gt===1?PI/2:0)-r.ya)*Math.min(1,dt*12);r.pi+=((r.gt===2?.3:0)-r.pi)*Math.min(1,dt*10);if(d>0?r.X>w.ra[1]:r.X<w.ra[0]){r.gr=0;r.air=dt;r.vy=.6;r.tf=.45;r.tn=0;r.ex=1}rSkP(r);return}
  r.ya*=1-Math.min(1,dt*14);const m=(H(r.X+.06)-H(r.X-.06))/.12,mm=Math.abs(m)>3.2?0:m,vt=Math.sqrt(Math.max(2,w.v0*w.v0-19.62*H(r.X))),X0=r.X;r.v=vt/Math.hypot(1,mm);r.X+=d*r.v*dt;r.Y0=H(r.X);r.pi=Math.atan(mm*d);r.wh+=vt*dt/.36;
- /* oben an der Kante */for(const q of SQ)if(q.s===d&&q.s*r.X>=q.l-.03){const vy=vt*.94;r.X=q.s*(q.l-.03);r.Y0=q.h;r.air=dt;r.vy=vy;r.tf=2*vy/9.81+.08;r.qp=1;r.qA=1.2;r.tn=Math.random()*3|0;r.fz=0;rSkP(r);return}
- /* Funbox */if(!z){const k=d>0?-4.4:1.8;if((X0-k)*d<0&&(r.X-k)*d>=0){r.vy=r.v*.5+1.5;r.air=dt;r.tf=.95;r.tn=Math.random()*3|0;r.Y0=.9}}
+ /* oben an der Kante */{const q=sRa(r.X,z);if(q.f>=q.L-.03&&q.nx*d>0){const vy=vt*.94;r.X=d*(SFX+q.L-.03);r.Y0=q.h;r.air=dt;r.vy=vy;r.tf=2*vy/9.81+.08;r.qp=1;r.qA=1.2;r.tn=Math.random()*3|0;r.fz=0;rSkP(r);return}}
+ /* Funbox */if(w.fb){const k=d>0?FBX[1]:FBX[2];if((X0-k)*d<0&&(r.X-k)*d>=0){r.vy=r.v*.5+1.5;r.air=dt;r.tf=.95;r.tn=Math.random()*3|0;r.Y0=FBH}}
  /* aufs Rail springen */if(w.ra&&!r.off){const a=d>0?w.ra[0]:w.ra[1],e=(a-r.X)*d;if(e>0&&e<1.7){const t=(e+.35)/r.v;r.vy=(w.ra[2]+4.905*t*t)/t;r.air=dt;r.tf=t;r.tn=-1;r.zr=1;r.ex=0}}rSkP(r)}
 function rFahrt(dt){if(!RI.length)return;const cx=CA.position.x,cz=CA.position.z;for(const r of RI){if(!r.fix&&dt){const n=Math.min(6,Math.ceil(dt*60));for(let i=0;i<n;i++)r.skt?rSkate(r,dt/n):rStep(r,dt/n)}const d=Math.hypot(r.x-cx,r.z-cz),G=r.G;G.visible=d<240;if(!G.visible)continue;if(r.sk.material.envMap!==MR.envMap){r.sk.material.envMap=MR.envMap;r.sk.material.envMapIntensity=MR.envMapIntensity;r.sk.material.needsUpdate=true}
   const nah=rWeit(r.x,r.z),st=r.ph!=='faehrt',k=Math.min(1,dt*8);let n='fahrt',w=0,p=r.p||0,ro=0;
