@@ -27,7 +27,7 @@ TR.push({n:'Jibpark',l:'Big Air',c:'#e0457b',th:'abend',seed:91,d:.6,len:1200,t:
 /* Downhill: r Steinfeld, w Wurzeln, c Anlieger, d Drop, 0 bis 2 Sprung, s Steilstück */
 TR.push({n:'Downhill',l:'steil',c:'#00a894',th:'nebel',seed:133,d:.8,len:1500,t:99,p:12000,dh:'s1crcwd0crccs2wcdr1ccwrs2dc1'});
 /* Big Air Line: r Rollercoaster, t Table, h/H Hip links/rechts, u Step-up, n Step-down, w Whale Tail, b Bonner Log, l Log Gap, f Sharkfins, g Roadgap, z Finale */
-TR.push({n:'Big Air Line',l:'crazy',c:'#ff5a1f',th:'sommer',seed:77,d:.9,len:1900,t:118,p:26000,mega:'rthunwHblfgz'});
+TR.push({n:'Big Air Line',l:'crazy',c:'#ff5a1f',th:'sommer',seed:77,d:.9,len:1900,t:124,p:26000,mega:'rthunwHblfgz'});
 const ORD=[0,1,4,2,5,7,6,8,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
@@ -54,7 +54,9 @@ class World{
    if(k>='0'&&k<='2'){this.seg(10,0,-.4);this.jump('big',.7,+k)}
    this.seg(6,0,-.3)}}
   else if(t.park){this.hints=[[4,KEYB?'Leertaste vor der Kante halten: mehr Pop':'Hop vor der Kante halten: mehr Pop'],[40,'Große Sprünge: Zeit für Flips und Corks']];t.park.forEach((z,i)=>{this.cp.push(this.n);if(i&&i%3===0){const g=Math.abs(this.a)>.3?-Math.sign(this.a):i%2?1:-1;const n=this.n;this.seg(46,g/58,-.26);this.ob.push({t:'arrow',s:n+17,u:-g*8.5,g})}this.seg(22+z*5,0,-.42);this.jump('big',.6,z);this.seg(6,0,-.2)})}
-  else if(t.mega)for(const k of t.mega)this.mega(k);
+  else if(t.mega){for(const k of t.mega)this.mega(k);
+   /* Fahnen an jeder Kante, weiße Linien auf der Landung zeigen das Ziel, Zuschauer an den dicksten Sprüngen */
+   for(const q of this.ramps)if(q.to){const L=q.s+q.lip,l=this.ramps.find(r=>r!==q&&!r.fin&&q.to>r.s&&q.to<r.e)||q;if(!q.fin)this.dec.push({t:'flags',s:L-.4,u:(q.wf?q.wf(q.lip):q.w)+.9,y:this.H(L-.1,0,1)});if(!q.fin||!q.u)this.dec.push({t:'mark',s:q.to-9,u:l.u||0,w:l.w-.5,wf:l.wf&&(x=>l.wf(x-l.s)-.4)});if(q.whale||q===this.ramps[this.ramps.length-2])for(const g of[-1,1])for(let i=0;i<9;i++)this.dec.push({t:'fan',s:q.s+(q.whale?6:-14)+i*3.6+(i*7%3)*.6,u:g*(8.3+(i*5%4)*.7),k:i+(g+1)*5,g})}}
   else while(t.len?this.n<t.len:this.n<420)this.piece();
   if(t.len){this.fin=this.n+8;this.seg(22,0,-.1);this.seg(330,0,0)}}
  get n(){return this.X.length}
@@ -64,21 +66,29 @@ class World{
  jump(k,d,z){const r=this.r,s0=this.n+12;let Lk=6,m=.52+d*.12,D=8+d*4,Ln=9;if(k==='big'){[Lk,m,D,Ln]=[[8,.74,12,12],[9,.86,17,13],[10,.96,21,15],[11,1.04,25,19]][z??1]}
   const hk=m*Lk/2,a=x=>m*x*x/(2*Lk),l=x=>hk*(.5+.5*Math.cos(PI*clamp(x/Ln,0,1)));
   this.seg(12+Lk+D+Ln+12,0,k==='big'?-.26:-.2);const w=k==='big'?3.4:3;
-  if(k==='table')this.ramps.push({s:s0,e:s0+Lk+D+Ln,w,p:x=>x<Lk?a(x):x<Lk+D?hk-.3*ss(0,1,(x-Lk)*2):Math.min(hk-.3,l(x-Lk-D)),lip:Lk});
-  else this.ramps.push({s:s0,e:s0+Lk,w,p:a,lip:Lk,wood:1},{s:s0+Lk+D,e:s0+Lk+D+Ln,w:w+.6,p:x=>l(x)*.94});
+  if(k==='table')this.ramps.push({s:s0,e:s0+Lk+D+Ln,w,p:x=>x<Lk?a(x):x<Lk+D?hk-.3*ss(0,1,(x-Lk)*2):Math.min(hk-.3,l(x-Lk-D)),lip:Lk,to:s0+Lk+D+Ln*.72});
+  else this.ramps.push({s:s0,e:s0+Lk,w,p:a,lip:Lk,wood:1,to:s0+Lk+D+Ln*.72},{s:s0+Lk+D,e:s0+Lk+D+Ln,w:w+.6,p:x=>l(x)*.94});
   const S0=s0+Lk-.05,y0=this.H(S0,0,1),mm=this.M[S0|0]+m;this.coins(S0+3,k==='big'?7:4,0,x=>y0+1+mm*(x+3)-G/2*((x+3)/13)**2)}
  /* Riesensprünge: Die Weite kommt aus der Flugbahn bei v m/s, damit die Landung dort steht, wo man ankommt */
- mega(k){const F={t:['Riesen-Table',13,1.12,14.4,8.6,48],h:['Hip: in der Luft zur Seite',12,1.04,14.6,7.4,40],u:['Step-up: hoch hinauf',13,1.25,13.8,12,38],n:['Step-down: tief hinunter',13,.86,15.2,3.6,38],w:['Whale Tail',14,1.12,14.2,8,40],b:['Bonner Log: links halten und antippen',13,1.1,14.4,8,40],l:['Log Gap: über die Stämme',13,1.17,14.2,8.4,41],g:['Roadgap: über die Straße',14,1.2,14.2,9,42],z:['Finale: alles geben!',15,1.32,14,10.5,46]},g=k==='H'?-1:1;if(k==='H')k='h';
+ mega(k){const F={t:['Riesen-Table',13,1.12,14.4,8.6,48],h:['Hip: in der Luft zur Seite',12,1.04,14.6,7.4,40],u:['Step-up: hoch hinauf',13,1.25,13.8,12,38],n:['Step-down: tief hinunter',13,.86,15.2,3.6,38],b:['Bonner Log: links halten und antippen',13,1.1,14.4,8,40],l:['Log Gap: über die Stämme',13,1.17,14.2,8.4,41],g:['Roadgap: über die Straße',14,1.2,14.2,9,42],z:['Finale: alles geben!',15,1.32,14,10.5,46]},g=k==='H'?-1:1;if(k==='H')k='h';
   this.cp.push(this.n);const hn=s=>this.hints.push([this.n+2,s]);
   if(k==='r'){hn('Rollercoaster');this.seg(16,0,-.3);const s=this.n,E=112;this.seg(30,1/110,-.2);this.seg(52,-1/85,-.2);this.seg(38,1/110,-.24);this.ramps.push({s,e:s+E,w:1.9,wood:1,open:1,p:x=>1.3*Math.min(ss(0,16,x),ss(0,18,E-x))+(x>11&&x<101?.95*(1-Math.cos((x-11)/30*TAU)):0)});this.coins(s+14,12);return}
-  if(k==='f'){hn('Sharkfins: such dir eine Flosse aus');this.seg(26,0,-.46);const s=this.n+10;for(const[u,x,L,h,w]of[[0,0,7,3.1,.95],[2.5,5,7,3.7,.9],[-2.5,5,7,3.7,.9]])this.ramps.push({s:s+x,e:s+x+L,w,u,p:q=>h*(q/L)**2.3,lip:L,fin:1});
+  if(k==='f'){hn('Sharkfins: such dir eine Flosse aus');this.seg(26,0,-.46);const s=this.n+10;for(const[u,x,L,h,w]of[[0,0,7,3.1,.95],[2.5,5,7,3.7,.9],[-2.5,5,7,3.7,.9]])this.ramps.push({s:s+x,e:s+x+L,w,u,p:q=>h*(q/L)**2.3,lip:L,fin:1,to:s+26+13+49*.7});
    const a=s+26;this.seg(118,0,-.34);this.ramps.push({s:a,e:a+62,w:4.8,p:x=>5*(x<13?ss(0,13,x):.5+.5*Math.cos(PI*clamp((x-13)/49,0,1)))});return}
+  /* Whale Tail: Holzbau wie eine Walflosse. Mit einem Sprung drauf, durch die Mulde, am hochgezogenen Ende mit dem nächsten Sprung wieder runter */
+  if(k==='w'){hn('Whale Tail: Sprung drauf, Sprung runter');const L1=12,m1=.98,h1=7,L2=52,lo=2.3,Lk2=12,m2=1.12,sw=-.27,Ld=46,hd=8.4,k1=x=>m1*x*x/(2*L1),
+    reach=(m,v,up)=>{const q=G0/(2*v*v);return(m+Math.sqrt(m*m+4*q*up))/(2*q)};this.seg(46,0,-.62);this.seg(8+L1,0,-.36);
+   const s=this.n-L1,D1=Math.round(reach(m1,14.4,m1*L1/2-h1*.93)-9),t=s+L1+D1,b=L2-Lk2,h2=lo+m2*Lk2/2,D2=Math.round(reach(m2,12.1,h2-hd*.92)-15),e=t+L2+D2;this.seg(D1+L2+D2+Ld+16,0,sw);
+   this.ramps.push({s,e:s+L1,w:3.2,p:k1,lip:L1,wood:1,to:t+22},
+    {s:t,e:t+L2,wf:x=>x<b?mix(5.4,2.5,ss(6,b-4,x)):mix(2.5,4.6,ss(b,L2,x)),w:5.4,p:x=>x<b?mix(lo,h1,.5+.5*Math.cos(PI*clamp((x-3)/(b-7),0,1))):lo+m2*(x-b)**2/(2*Lk2),lip:L2,wood:1,open:1,whale:1,c:['#4f87a8','#437894','#2c5670'],to:e+4+(Ld-4)*.6},
+    {s:e,e:e+Ld,w:5,p:x=>hd*(.5+.5*Math.cos(PI*clamp((x-4)/(Ld-4),0,1)))});
+   for(const[a,m,n]of[[s+L1,m1,7],[t+L2,m2,8]]){const S=a-.05,y=this.H(S,0,1),mm=this.M[S|0]+m;this.coins(S+3,n,0,x=>y+1+mm*(x+3)-G0/2*((x+3)/14)**2)}return}
   const[nm,Lk,m,v,hl,Ln]=F[k],dk=4,hk=m*Lk/2,q=G0/(2*v*v),xh=(m+Math.sqrt(m*m+4*q*(hk-.92*hl)))/(2*q),D=Math.round(xh-dk-Ln*.28);hn(nm);
   this.seg(46,0,-.62);this.seg(8+Lk,0,-.36);const s0=this.n-Lk,sw=k==='n'?-.42:-.28,w=3.4;
   if(k==='h'){const L=D+dk+6;this.seg(L,g*.2/(L*.72),sw);this.seg(Ln+10,0,sw)}else this.seg(D+dk+Ln+16,0,sw);
   const a=x=>m*x*x/(2*Lk),l=x=>hl*(.5+.5*Math.cos(PI*clamp((x-dk)/Ln,0,1))),e=s0+Lk+D;
-  if(k==='t')this.ramps.push({s:s0,e:e+dk+Ln,w,p:x=>x<Lk?a(x):x<Lk+D?mix(hk-.3,hl,ss(0,D,x-Lk)):l(x-Lk-D),lip:Lk});
-  else{this.ramps.push(k==='w'?{s:s0,e:s0+Lk,w:3.6,wf:x=>x<Lk*.5?mix(2.5,1.5,ss(0,Lk*.5,x)):mix(1.5,3.9,ss(Lk*.5,Lk,x)),p:a,lip:Lk,wood:1,c:['#4f87a8','#437894','#2c5670']}:{s:s0,e:s0+Lk,w,p:a,lip:Lk,wood:k!=='h'&&k!=='u'?1:0},{s:e,e:e+dk+Ln,w:k==='h'?7.8:4.6,u:k==='h'?-g*2.8:0,p:l})}
+  if(k==='t')this.ramps.push({s:s0,e:e+dk+Ln,w,p:x=>x<Lk?a(x):x<Lk+D?mix(hk-.3,hl,ss(0,D,x-Lk)):l(x-Lk-D),lip:Lk,to:e+dk+Ln*.62});
+  else{this.ramps.push({s:s0,e:s0+Lk,w,p:a,lip:Lk,wood:k!=='h'&&k!=='u'?1:0,to:e+dk+Ln*.62},{s:e,e:e+dk+Ln,w:k==='h'?7.8:4.6,u:k==='h'?-g*2.8:0,p:l})}
   const S0=s0+Lk-.05,y0=this.H(S0,0,1),mm=this.M[S0|0]+m,at=x=>y0+mm*x-q*x*x;
   if(k!=='h')this.coins(S0+4,9,0,x=>at(x+4)+1);
   if(k==='b'){const s=S0+6;this.dec.push({t:'pole',s,u:1.1,y:at(6)-.4});this.ob.push({t:'bonk',s,u:1.1,y:at(6)-.4})}
@@ -165,7 +175,13 @@ function land(h,m){const er=wrap(B.yaw-B.ph),ea=Math.abs(er),fak=ea>PI-.75,off=f
  B.air=B.sp=B.fl=B.wy=B.wp=B.am=0;B.tr=-1;B.tn=[]}
 /* Rückwärts gerollte Zeit zählt als Punkte */
 const fakieEnd=()=>{if(B.fd>1){if(mode==='play')task('fakie',B.fd);const p=Math.round(B.fd*6*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);pop('Fakie '+B.fd.toFixed(1).replace('.',',')+' s');pop('+'+num(p),1)}B.fd=0};
-const airStart=vy=>{B.tk=B.fk;if(B.fk){B.yaw+=PI;B.pit=-B.pit;B.rol=-B.rol;B.fk=0}B.g=0;B.air=0;B.vy=vy;B.sp=B.fl=B.wy=B.wp=B.lm=0;B.tg=null;B.b0=Math.round(B.ba/TAU);B.w0=Math.round(B.wa/TAU);B.tn=[];/* Vorgespannt: Stick halten und abdrücken nimmt die Drehung mit in die Luft */const wd=IN.pw>.25;B.lk=!wd&&Math.hypot(IN.x,IN.y)>.3?1:0;if(wd){B.wy=-IN.x*1.7;B.wp=-IN.y*(S.set.inv?-1:1)*1.4}else B.wy=-B.st*.5;B.lx=IN.x;B.ly=IN.y;if(B.dr>.4){const p=Math.round(B.dr*20)*10;score+=p;pop('Drift');pop('+'+p,1)}B.dr=0};
+/* Wo landet der Flug? Rechnet ihn mit Tempo vt und Steigen vy bis zum Boden durch, geprüft wird erst hinter der Kante */
+function fly(vt,vy,lip){let s=B.s,u=B.u,y=B.y,v=B.v;const dt=1/60;for(let i=0;i<480;i++){v+=(vt-v)*dt*6;vy-=G*dt;y+=vy*dt;const e=wrap(B.ph-W.lerp(W.A,s));s+=v*Math.cos(e)/(1-W.lerp(W.K,s)*u)*dt;u+=v*Math.sin(e)*dt;if(s>lip+1&&y<=W.H(s,u,1))break}return s}
+/* Weite treffen: Hop macht den Flug höher statt weiter. Was über die Landung hinausginge, wird erst Tempo und dann Höhe weniger */
+function aimAir(h=1){B.vt=0;if(god('moon'))return;const r=W.ramps.find(r=>r.to&&B.s>r.s-12&&B.s<r.s+r.lip+5&&Math.abs(B.u-(r.u||0))<r.w+1);if(!r)return;const lip=r.s+r.lip,over=(k,q)=>fly(B.v*k,B.vy*q,lip)>r.to+(h?0:2);
+ if(!over(1,1))return;let k=.64,q=1;if(over(k,1)){let a=.3,b=1;for(let i=0;i<7;i++){const m=(a+b)/2;if(over(k,m))b=m;else a=m}q=a}else{let a=k,b=1;for(let i=0;i<6;i++){const m=(a+b)/2;if(over(m,1))b=m;else a=m}k=a}
+ B.vt=B.v*k;B.vr+=B.v-B.vt;B.vy*=q}
+const airStart=(vy,h)=>{B.tk=B.fk;if(B.fk){B.yaw+=PI;B.pit=-B.pit;B.rol=-B.rol;B.fk=0}B.g=0;B.air=0;B.vy=vy;B.sp=B.fl=B.wy=B.wp=B.lm=0;B.tg=null;B.b0=Math.round(B.ba/TAU);B.w0=Math.round(B.wa/TAU);B.tn=[];/* Vorgespannt: Stick halten und abdrücken nimmt die Drehung mit in die Luft */const wd=IN.pw>.25;B.lk=!wd&&Math.hypot(IN.x,IN.y)>.3?1:0;if(wd){B.wy=-IN.x*1.7;B.wp=-IN.y*(S.set.inv?-1:1)*1.4}else B.wy=-B.st*.5;B.lx=IN.x;B.ly=IN.y;if(B.dr>.4){const p=Math.round(B.dr*20)*10;score+=p;pop('Drift');pop('+'+p,1)}B.dr=0;B.vr=0;B.vq=B.v;aimAir(h)};
 function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.cg=0}else for(const o of W.ob)if((o.t==='log'||o.t==='rock'&&Math.abs(o.u-B.u)<1.1)&&o.s>B.s&&o.s-B.s<B.v*.12+.5){release();break}}W.scan(B.s);
  B.sv+=(-B.sq*210-B.sv*15.5)*dt;B.dw+=(((B.g&&!B.done?Math.max(0,-IN.y-.3)*(B.v>1?.24:0)-Math.max(0,IN.y)*.05:0)-B.dv)*190-B.dw*17)*dt;B.dv=clamp(B.dv+B.dw*dt,-.24,.24);B.sq=clamp(B.sq+B.sv*dt,-.38,.2);B.rev*=1-Math.min(1,dt*7);
  if(B.dead){B.dead+=dt;const gy=W.H(B.s,B.u);for(const c of[B.cb,B.cr]){c.v.y-=G*dt;c.p.addScaledVector(c.v,dt);const a=W.lerp(W.A,B.s),d=(c.p.x-B.P.x)*Math.sin(a)+(c.p.z-B.P.z)*Math.cos(a),l=(c.p.x-B.P.x)*Math.cos(a)-(c.p.z-B.P.z)*Math.sin(a),f=W.H(B.s+d,B.u+l)+(c===B.cr?.05:.1);c.a+=c.r*dt;if(c.p.y<f){c.p.y=f;c.v.y=Math.abs(c.v.y)*.35;c.v.x*=.8;c.v.z*=.8;c.r*=.8}}
@@ -173,7 +189,7 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.ai
  if(mode==='play'&&!B.done)time+=dt;B.safe-=dt;flow=Math.max(0,flow-dt*.015);
  const K=W.lerp(W.K,B.s),A=W.lerp(W.A,B.s);let nv=B.v;
  const H=d=>{const e=wrap(B.ph-A);return W.H(B.s+d*Math.cos(e)/(1-K*B.u),B.u+d*Math.sin(e))};
- if(B.g){const h=H(0),m1=(h-H(-.35))/.35,m2=(H(.35)-h)/.35,/* senkrechte Kanten zählen nicht als Rampe */m=Math.abs(m1)>1.6?Math.abs(m2)>1.6?0:m2:Math.abs(m2)>1.6?m1:(m1+m2)/2;
+ if(B.g){/* Nach der Landung kommt das Tempo vom Absprung zurück */if(B.vr>0){const q=Math.min(B.vr,dt*5);B.v+=q;B.vr-=q}const h=H(0),m1=(h-H(-.35))/.35,m2=(H(.35)-h)/.35,/* senkrechte Kanten zählen nicht als Rampe */m=Math.abs(m1)>1.6?Math.abs(m2)>1.6?0:m2:Math.abs(m2)>1.6?m1:(m1+m2)/2;
   const br=B.done?1:Math.max(0,-IN.y-.3)/.7,x=Math.abs(IN.x)>.12?clamp(IN.x*[.72,1,1.35][S.set.steer],-1.2,1.2):0,dr=br>.15&&Math.abs(x)>.35&&B.v>5;B.st+=(x-B.st)*Math.min(1,dt*7.5);
   const off=ss(4,6.5,Math.abs(B.u));
   B.v+=(-G*m/(1+m*m)-.0115*B.v*B.v-.28-off*B.v*.16+(B.done?0:(4+Math.max(0,IN.y)*2.6+flow*2)*(1-Math.min(1,br*3))*(B.fk?.45:god('fast')?2.2:1)*Math.max(0,1-B.v/((god('fast')?25:16.5*BS.sp)+flow*3)))-br*(dr?4:8.2-off*2.5))*dt;if(B.v<(B.done?0:2))B.v=B.done?0:2;
@@ -184,10 +200,10 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.ai
   B.rol+=(clamp(w*B.v/G*.8,-.85,.85)-B.rol)*Math.min(1,dt*9);B.pit+=wrap(Math.atan(m)-B.pit)*Math.min(1,dt*20);
   if(B.fk){B.fd+=dt;if(Math.abs(IN.y)<.3)B.fn=0;if(IN.y>.6&&!B.fn&&!B.done){/* Stick nach oben: zurückdrehen */B.fk=0;B.rev=(B.st<0?-1:1)*PI;B.v*=.95;puff(8,1.5);fakieEnd()}}
   B.pk=!B.done&&br<.2&&(B.fk||B.v<(IN.y>.4?15:10.5)&&Math.abs(B.st)<.6&&!IN.cg&&!W.near.some(r=>r.lip&&r.s+r.lip>B.s&&r.s-B.s<4))?1:0;if(B.pk)B.ped+=(B.fk?-1.2:2.5+B.v*.45)*dt;B.ws=B.fk?-1:1;B.wh+=B.ws*B.v*dt/.36;
-  if(IN.buf>0&&!B.done){IN.buf=0;airStart(B.v*m+5+IN.pw*1.9);IN.pw=0;B.y+=.03;B.pop=1;B.sv+=2.5;snd('hop')}
-  else if((m2-m1)/.35*B.v*B.v<-G*1.6&&B.v>3){airStart(B.v*(Math.abs(m1)>1.6?m:m1));B.pop=0}
- }else{B.air+=dt;B.pk=0;B.vy-=G*dt;B.v-=.0035*B.v*B.v*dt;B.wh+=B.ws*B.v*dt/.36;
-  if(IN.buf>0&&B.air<.12&&!B.pop){IN.buf=0;B.vy+=2.1+IN.pw*1.5;if(IN.pw>.6&&mode==='play')pop('Pop!',1);IN.pw=0;B.pop=1;snd('hop')}
+  if(IN.buf>0&&!B.done){IN.buf=0;airStart(B.v*m+5+IN.pw*1.9,1);IN.pw=0;B.y+=.03;B.pop=1;B.sv+=2.5;snd('hop')}
+  else if((m2-m1)/.35*B.v*B.v<-G*1.6&&B.v>3){airStart(B.v*(Math.abs(m1)>1.6?m:m1),0);B.pop=0}
+ }else{B.air+=dt;B.pk=0;B.vy-=G*dt;if(B.vt)B.v+=(B.vt-B.v)*Math.min(1,dt*6);else B.v-=.0035*B.v*B.v*dt;B.wh+=B.ws*B.v*dt/.36;
+  if(IN.buf>0&&B.air<.12&&!B.pop){IN.buf=0;B.vy+=2.1+IN.pw*1.5;if(IN.pw>.6&&mode==='play')pop('Pop!',1);IN.pw=0;B.pop=1;B.v=B.vq;B.vr=0;aimAir();snd('hop')}
   if(B.lk&&(Math.hypot(IN.x,IN.y)<.3||Math.hypot(IN.x-B.lx,IN.y-B.ly)>.75))B.lk=0;
   /* Zeit bis zum Boden */const hh=Math.max(0,B.y-W.H(B.s+B.v*.35,B.u)),tl=(B.vy+Math.sqrt(B.vy*B.vy+2*G*hh))/G;B.tl=tl;
   const ix=B.lk||B.air<.07?0:IN.x,iy=B.lk||B.air<.07?0:IN.y*(S.set.inv?-1:1),ax=Math.abs(ix)>.3&&Math.abs(ix)>Math.abs(iy)*.45,ay=Math.abs(iy)>.3&&Math.abs(iy)>Math.abs(ix)*.45;
@@ -208,7 +224,7 @@ function step(dt){T+=dt;IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.ai
  place();if(Math.abs(B.u)>34||B.s<2){spawn(Math.max(8,B.s-4),6);pop('Zurück auf den Trail')}
  for(const o of W.ob){if(o.hit||o.s<B.s-3||o.s>B.s+3)continue;const ds=Math.abs(o.s-B.s),du=Math.abs((o.u||0)-B.u);
   if(o.t==='coin'){if(ds<1.1&&du<1.3&&Math.abs((o.f??W.H(o.s,o.u)+.9)-B.y-.8)<1.6){o.hit=1;if(o.mesh)o.mesh.visible=false;got++;score+=10;if(mode==='play')task('coin',1);snd('coin')}}
-  else if(o.t==='bonk'){if(ds<.5&&du<.95&&!B.g&&!B.dead&&Math.abs(B.y-o.y-.25)<.95){o.hit=1;const p=Math.round(30*(1+flow))*10;score+=p;flow=Math.min(1,flow+.1);B.vy=Math.max(B.vy,B.vy*.6+2.2);cam.dv+=1.2;buzz(15);snd('stein');puff(5,1);pop('Bonner Log!');pop('+'+num(p),1)}}
+  else if(o.t==='bonk'){if(ds<.5&&du<.95&&!B.g&&!B.dead&&Math.abs(B.y-o.y-.25)<.95){o.hit=1;const p=Math.round(30*(1+flow))*10;score+=p;flow=Math.min(1,flow+.1);B.vy=Math.max(B.vy,B.vy*.6+2.2);aimAir();cam.dv+=1.2;buzz(15);snd('stein');puff(5,1);pop('Bonner Log!');pop('+'+num(p),1)}}
   else if(B.safe<0&&!B.done){const up=B.y-W.T(o.s,o.u||0);if(o.t==='log'?ds<.45&&du<3.6&&up<.42:o.t==='rock'?ds<.75&&du<.85&&up<.6:o.r&&Math.hypot(ds,du)<o.r&&up<o.h)return crash()}}
  if(cur.len&&B.s>W.fin&&!B.done){B.done=1;IN.x=IN.y=IN.h=0;if(mode==='play'){snd('win');pop('Ziel!');puff(50,6,1)}}
  if(B.done){endT+=dt;if(endT>2.2){if(mode==='play')finish();else begin(cur)}}
