@@ -1,5 +1,5 @@
 /* ---------- Ton ---------- */
-let AC,wind,wg,rg;const hush=()=>{if(wg)wg.gain.value=0;if(rg)rg.gain.value=0};
+let AC,wind,wg,rg;const hush=()=>{mxHush();if(wg)wg.gain.value=0;if(rg)rg.gain.value=0};
 /* Lautstärken aus den Einstellungen */
 const VOL=[0,.4,1,1.7],vol=()=>{if(AC&&AC.fx){AC.fx.gain.value=VOL[S.set.vs];AC.wd.gain.value=VOL[S.set.vw]}};
 /* kurzer Rauschstoß für Landung, Schwung und Sturz */
