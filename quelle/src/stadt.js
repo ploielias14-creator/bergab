@@ -27,7 +27,7 @@ function cWhee(L,c,t,d){if(!W.open||!cIn(B.u,B.s))return;const z=(...k)=>L.reduc
 /* ---------- Drag-Race: 201 Meter, das ist eine Achtelmeile ----------
    ph: 0 einrollen, 1 gelb, 2 Rennen, 3 im Ziel */
 const CDX=-136,CDL=201,CDG=[['Leicht','wheelie_willi',4,{sp:1.72,kr:1.12,ac:9.5,dg:.007},.42,20],['Mittel','einrad_ela',3,{sp:2.1,kr:1.25,ac:11.6,dg:.0058},.32,40],['Schwer','dragster_dilara',5,{sp:3.35,kr:1.45,ac:13,dg:.0027},.24,80]];
-let CD=null,cAmp=[];
+let CD=null,cAmp=[],cGo=0;
 function cStart(k){const g=CDG[k],r=RI.find(r=>r.b.id===g[1]);mR=oRun=null;oAt(CTX+CDX,CTZ+3,PI/2);oLast=[CTX+CDX-6,CTZ+3,PI/2];B.safe=2;CD={k,g,r,ph:0,t:0,x:0,v:0,tr:g[4]+Math.random()*.12,me:0,he:0,rt:0,f:0};if(r){r.dr9=1;r.cx=CTX+CDX;r.x=r.cx;r.z=CTZ-3;r.y=cHoehe(r.x,r.z);r.a=PI/2;r.v=0}oGo();pop('Bereit machen');toast(MXB?KEYB?'Bei Grün W halten':'Bei Grün den linken Stick nach oben':'Bei Grün lostreten')}
 const cAus=t=>{if(CD&&CD.r){CD.r.dr9=0;CD.r.cl=0}CD=null;if(t)toast(t)};
 function cRenn(dt){const D=CD;if(!D)return;const X=B.u-CTX-CDX,b=D.g[3];if(!cIn(B.u,B.s,4))return cAus('Drag-Race abgebrochen');D.t+=dt;const an=(n,c)=>cAmp.forEach((m,i)=>m.visible=n.includes(i));
