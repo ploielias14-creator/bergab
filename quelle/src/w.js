@@ -12,7 +12,7 @@ function wkRoom(){HW=new THREE.Group();const M=new THREE.MeshStandardMaterial({v
 const funken=(p,c='#ffd21f')=>{const P=wkPt.geometry.attributes.position;wkPt.material.color.set(c);wkPt.t=1.2;for(let i=0;i<40;i++){P.setXYZ(i,p.x,p.y,p.z);wkPt.v[i].set(RD(-1,1),RD(.2,1.9),RD(-1,1)).multiplyScalar(.9)}P.needsUpdate=true};
 function werk(){reset();mode='werk';TRY={};if(!HW)wkRoom();HW.visible=true;hPose='';hAct=null;hEat.visible=false;WK={k:null,ph:'alle',b:[],c:0,off:0,ot:0,spin:[0,0,0],sp:[0,0,0],mis:0,go:0,ak:0};hLook();man.visible=false;$('hh').hidden=$('pad').hidden=true;$('wk').hidden=false;$('mg').classList.add('wkm');Object.assign(WC,{y:.35,p:.12,d:3.6});wkUi()}
 function wkZu(){wkOff();TRY={};reset();mode='haus';Object.assign(HB,{x:0,z:-.2,a:PI,v:0});HN=null;hLook();$('hh').hidden=$('pad').hidden=false;hStep.d=1;hWas=1;hBar()}
-const wkPart=k=>WP[k]&&!KIT?WP[k][0]:kitPlan(KIT||{mx:1,l:{fr:0}}).find(p=>p[0]===k)[1],wkCur=k=>{const L=Object.assign({},look());return WP[k][1].map(q=>SL[q].o[L[q]][0]).filter((v,i,a)=>a.length<2||v!=='Serie').join(', ')};
+const wkPart=k=>WP[k]&&!KIT?WP[k][0]:kitPlan(KIT||{mx:MXB||1,l:{fr:0}}).find(p=>p[0]===k)[1],wkCur=k=>{const L=Object.assign({},look());return WP[k][1].map(q=>SL[q].o[L[q]][0]).filter((v,i,a)=>a.length<2||v!=='Serie').join(', ')};
 /* Schrauben an ihre Löcher setzen; v: 0 fest, 1 ganz draußen */
 function wkBolts(v){const L=(BOL[WK.k]||[]).slice(0,KIT?2:4);WK.b=L.map((b,i)=>({v,f:0,...(WK.b[i]&&v===undefined?WK.b[i]:{}),d:b}));WK.b.forEach(b=>{if(b.v===undefined)b.v=0})}
 function wkPick(k){if(k==='qd'&&!(BOL.qd&&BOL.qd.length)){toast('Dein Rahmen ist hinten starr, da ist kein Dämpfer');return}TRY={};Object.assign(WK,{k,ph:'raus',b:[],c:0,off:0,ot:0,mis:0,col:0});wkBolts(0);puff2();wkUi()}
