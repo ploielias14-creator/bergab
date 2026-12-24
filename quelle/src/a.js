@@ -33,7 +33,7 @@ const ORD=[0,1,4,2,5,7,6,8,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
 try{const n=localStorage.getItem('bergab3d'),o=n||localStorage.getItem('bergab1');if(o){const p=JSON.parse(o);if(!n)p.best={};S=Object.assign(S,p)}}catch(e){}
-const SD={steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0,/* Scooter */ssp:1,swh:1,sho:1,san:1,sle:1,sgr:1,sla:1};S.set=Object.assign({god:0,nc:0,moon:0,fast:0,mx:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
+const SD={steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0,ta:1,/* Scooter */ssp:1,swh:1,sho:1,san:1,sle:1,sgr:1,sla:1};S.set=Object.assign({god:0,nc:0,moon:0,fast:0,mx:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
 /* God Mode nur mit Code, hier steht nur seine Prüfsumme */
 const sum1=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of'bergab:'+t.trim().toUpperCase()){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}for(let i=0;i<5000;i++){a=Math.imul(a^b>>>15,2246822507);b=Math.imul(b^a>>>13,3266489909)}return(a>>>0).toString(36)+(b>>>0).toString(36)},GC='14g8sq61bh0d4l';if(!S.gc)S.set.god=0;
 if(!S.v8){S.v8=1;for(const l of[S.look,S.glook])if(l&&l.xt===0)l.xt=1}
