@@ -35,7 +35,7 @@ const ORD=[0,1,4,2,5,7,6,8,9,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
 try{const n=localStorage.getItem('bergab3d'),o=n||localStorage.getItem('bergab1');if(o){const p=JSON.parse(o);if(!n)p.best={};S=Object.assign(S,p)}}catch(e){}
-const SD={steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0,ta:1,/* Scooter */ssp:1,swh:1,sho:1,san:1,sle:1,sgr:1,sla:1};S.set=Object.assign({god:0,nc:0,moon:0,fast:0,mx:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
+const SD={pot:0,steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0,ta:1,/* Scooter */ssp:1,swh:1,sho:1,san:1,sle:1,sgr:1,sla:1};S.set=Object.assign({god:0,nc:0,moon:0,fast:0,mx:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
 /* God Mode nur mit Code, hier steht nur seine Prüfsumme */
 const sum1=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of'bergab:'+t.trim().toUpperCase()){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}for(let i=0;i<5000;i++){a=Math.imul(a^b>>>15,2246822507);b=Math.imul(b^a>>>13,3266489909)}return(a>>>0).toString(36)+(b>>>0).toString(36)},GC='14g8sq61bh0d4l';if(!S.gc)S.set.god=0;
 if(!S.v8){S.v8=1;for(const l of[S.look,S.glook])if(l&&l.xt===0)l.xt=1}
@@ -167,7 +167,7 @@ function sweepT(){const d=S.tk.filter(t=>t.v>=t.g);if(d.length){S.lk=d[0].k;S.tk
 const taskH=()=>S.tk.map(t=>`<p class="${t.v>=t.g?'ok':''}"><span>${t.v>=t.g?'✓ ':''}${t.g} ${TK[t.k][0]}</span><b>${t.v>=t.g?'+'+t.r:Math.floor(t.v)+' / '+t.g}</b></p>`).join('');
 function spawn(s,v=6){const a=W.lerp(W.A,s);W.scan(s);B={s,u:0,y:W.H(s,0),v,vy:0,ph:a,yaw:a,pit:0,rol:0,wy:0,wp:0,g:1,air:0,sp:0,fl:0,sq:0,sv:0,dv:0,dw:0,tw:Array(TNN).fill(0),tv:Array(TNN).fill(0),tl2:Array(TNN).fill(0),la:0,lv:0,lm:0,ls:1,wa:0,wv:0,ba:0,bv:0,ra:0,rk:0,qr:0,mk:null,gr:null,tr:-1,tp:0,tt:0,tn:[],hold:0,dead:0,safe:1.2,wh:0,ped:0,st:0,rev:0,fk:0,fd:0,tk:0,fn:0,ws:1,wz:1,wq:4,wl:0,rw:-1,rp:0,rt:0,r0:0,r1:0,rv:0,w4:0,wm:0,dr:0,done:0,lx:0,ly:0,lk:0,P:new V3};place()}
 const place=()=>{W.pos(B.s,B.u,B.P);B.P.y=B.y};
-function begin(t,s){REC=[];skN=0;if(W)clearWorld();W=t.open?new OWorld:new World(t);cur=t;SC.fog.near=t.open?350:50;SC.fog.far=t.open?3400:t.giga?390:250;crashes=time=score=got=flow=endT=0;spawn(s||8);setTheme();cam.yaw=B.ph;cam.y=B.y;stream()}
+function begin(t,s){ckX=0;REC=[];skN=0;if(W)clearWorld();W=t.open?new OWorld:new World(t);cur=t;SC.fog.near=t.open?350:50;SC.fog.far=t.open?3400:t.giga?390:250;crashes=time=score=got=flow=endT=0;spawn(s||8);setTheme();cam.yaw=B.ph;cam.y=B.y;stream()}
 /* Halten duckt den Fahrer ab, Loslassen drückt ihn ab: länger halten gibt mehr Pop */
 function hop(p=0){IN.buf=.14;IN.pw=p}
 function charge(){if(B&&B.dead&&B.fall){IN.cg=1;IN.ch=0}else if(B&&B.g&&!B.dead){IN.cg=1;IN.ch=0}else hop()}
@@ -233,7 +233,7 @@ function mEnde(){const L9=(B.wl9||[]).filter(q=>q[1]>.25),c9=Math.floor(Math.abs
 function step(dt){T+=dt;kTick(dt);sTon();IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.cg=0}else for(const o of W.ob)if((o.t==='log'||o.t==='rock'&&Math.abs(o.u-B.u)<1.1)&&o.s>B.s&&o.s-B.s<B.v*.12+.5){release();break}}W.scan(B.s);
  B.sv+=(-B.sq*210-B.sv*15.5)*dt;B.dw+=(((B.g&&!B.done&&!B.mt?Math.max(0,-IN.y-.3)*(B.v>1?.24:0)-Math.max(0,IN.y)*.05:0)-B.dv)*190-B.dw*17)*dt;B.dv=clamp(B.dv+B.dw*dt,-.24,.24);B.sq=clamp(B.sq+B.sv*dt,-.38,.2);B.rev*=1-Math.min(1,dt*7);
  if(B.dead){B.dead+=dt;const gy=W.H(B.s,B.u);for(const c of[B.cb,B.cr]){c.v.y-=G*dt;c.p.addScaledVector(c.v,dt);const a=W.lerp(W.A,B.s),d=(c.p.x-B.P.x)*Math.sin(a)+(c.p.z-B.P.z)*Math.cos(a),l=(c.p.x-B.P.x)*Math.cos(a)-(c.p.z-B.P.z)*Math.sin(a),f=W.H(B.s+d,B.u+l)+(c===B.cr?.05:.1);c.a+=c.r*dt;if(c.p.y<f){c.p.y=f;c.v.y=Math.abs(c.v.y)*.35;c.v.x*=.8;c.v.z*=.8;c.r*=.8}}
-  if(B.dead>(B.fall?B.fall:1.6)){B.fall=0;if(W.open)return W.back();if(!cur.len&&mode==='play')return finish();let c=8;for(const q of W.cp)if(q<B.s-1)c=q;spawn(Math.max(8,c-5),cur.mega?16:8)}return}
+  if(B.dead>(B.fall?B.fall:1.6)){B.fall=0;if(W.open)return W.back();if(ckZu())return;if(!cur.len&&mode==='play')return finish();let c=8;for(const q of W.cp)if(q<B.s-1)c=q;spawn(Math.max(8,c-5),cur.mega?16:8)}return}
  if(mode==='play'&&!B.done)time+=dt;B.safe-=dt;flow=Math.max(0,flow-dt*.015);
  const K=W.lerp(W.K,B.s),A=W.lerp(W.A,B.s);let nv=B.v;
  /* An der Seitenkante einer Rampe zählt nur das Gefälle längs, sonst wird die Kante zum Katapult */
