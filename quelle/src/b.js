@@ -58,7 +58,7 @@ const SL={fr:{n:'Rahmen',o:[['Enduro'],['Hardtail'],['BMX',60],['Downhill',120],
  gk:{n:'Gabel',o:[['Federgabel'],['Starrgabel'],['Doppelbrücke',80]]},gc:{n:'Gabelfarbe',c:1},wh:{n:'Felgen',o:[['Speichen'],['Fünfstern',50],['Scheibe',90]]},wc:{n:'Felgenfarbe',c:1},tc:{n:'Reifenfarbe',c:1},
  xt:{n:'Anbauteile',o:[['Startnummer'],['Ohne'],['Schutzbleche',30],['Fahne',40]]},sc:{n:'Sattel und Griffe',c:1},
  he:{n:'Kopf',o:[['Fullface'],['Halbschale'],['Skate-Helm'],['Cap',30],['Irokese',60],['Wikinger',100],['Kürbis',120],['Krone',200]]},hc:{n:'Helmfarbe',c:1},br:{n:'Brille',o:[['Goggle'],['Sonnenbrille',20],['Ohne']]},lc:{n:'Glasfarbe',c:1},
- js:{n:'Trikot',o:[['Race'],['Uni'],['Streifen',20],['Karo',40],['Flammen',80],['Skelett',120]]},jf:{n:'Schnitt',o:[['Race'],['Baggy'],['Baggy lang'],['Baggy Hoodie',30]]},jc:{n:'Trikotfarbe',c:1},j2:{n:'Musterfarbe',c:1},nu:{n:'Rückennummer',num:1},
+ js:{n:'Trikot',o:[['Race'],['Uni'],['Streifen',20],['Karo',40],['Flammen',80],['Skelett',120]]},vi:{n:'Visier verstellen',r:1,o:Array.from({length:21},()=>[''])},jf:{n:'Schnitt',o:[['Race'],['Baggy'],['Baggy lang'],['Baggy Hoodie',30]]},jc:{n:'Trikotfarbe',c:1},j2:{n:'Musterfarbe',c:1},nu:{n:'Rückennummer',num:1},
  ho:{n:'Hose',o:[['Lang'],['Kurz'],['Jeans',20],['Baggy'],['Baggy Jeans',20],['Baggy kurz']]},pc:{n:'Hosenfarbe',c:1},kp:{n:'Knieschoner',o:[['An'],['Aus']]},gl:{n:'Handschuhe',c:1},sf:{n:'Schuhe',c:1},
  ex:{n:'Rücken',o:[['Nichts'],['Rucksack',30],['Umhang',90],['Flügel',180]]},ec:{n:'Farbe dazu',c:1},sk:{n:'Hautton',s:1}};
 /* Drei Teile-Marken. a Akzent, m Metall, k Kette, w Reifenflanke, dann was jedes Teil am Fahrverhalten ändert */
@@ -67,7 +67,7 @@ const PK={qg:['Federung vorn',45],qd:['Dämpfer',40],qr:['Laufräder',50],qt:['R
 for(const k in PK)SL[k]={n:PK[k][0],o:[['Serie'],...PB.slice(1).map((b,i)=>[b.n,PK[k][1]+i*5])]};
 /* Eigene Farben je Marken-Teil: Hauptfarbe und Akzent, -1 ist die Farbe der Marke */
 for(const k in PK){SL[k+'1']={n:'Hauptfarbe',c:1};SL[k+'2']={n:'Akzentfarbe',c:1}}
-const DEF={fr:0,mk:0,t1:'',fp:0,fc:1,f2:12,gk:0,gc:12,wh:0,wc:1,tc:12,xt:1,sc:12,he:0,hc:1,br:0,lc:6,js:0,jf:1,jc:7,j2:1,nu:7,ho:3,pc:12,kp:0,gl:12,sf:1,ex:0,ec:0,sk:1};
+const DEF={fr:0,mk:0,t1:'',fp:0,fc:1,f2:12,gk:0,gc:12,wh:0,wc:1,tc:12,xt:1,sc:12,he:0,vi:8,hc:1,br:0,lc:6,js:0,jf:1,jc:7,j2:1,nu:7,ho:3,pc:12,kp:0,gl:12,sf:1,ex:0,ec:0,sk:1};
 for(const k in PK){DEF[k]=0;DEF[k+'1']=DEF[k+'2']=-1}
 const PRE=[{fc:1,wc:1,hc:1,jc:7,j2:1,sf:1},{fc:5,wc:5,hc:5,jc:2,j2:5,sf:5},{fc:2,wc:2,hc:2,jc:0,j2:2,sf:2},{fc:10,wc:10,hc:10,jc:8,j2:10,sf:10}];
 let TRY={};if(!Object.keys(S.look).length)S.look=Object.assign({},DEF,PRE[S.bike]||PRE[0]);if(!Object.keys(S.glook).length)S.glook=Object.assign({},S.look);

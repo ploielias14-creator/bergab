@@ -1,6 +1,6 @@
 /* ---------- Garage ---------- */
-const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pan=$('panel');let tabG=0,secG=0,GA=.7,GD=0,edit=null,sel=-1,BA=0,undo=[],bTab=0,bad=-1,bt0=0,drag=null;
-const TABS=[[['Fertig',['set']],['Rahmen',['fc','f2','fp']],['Farben',['gc','wc','tc','sc']],['Schriftzug',['mk']],['Anbauteile',['xt']]],[['Kopf',['he','hc','br','lc']],['Trikot',['jf','js','jc','j2','nu']],['Hose',['ho','pc','kp']],['Schuhe',['sf','gl']],['Extras',['ex','ec','sk']]]];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pan=$('panel');let tabG=0,secG=0,GA=.7,GD=0,vz=0,vzE=0,edit=null,sel=-1,BA=0,undo=[],bTab=0,bad=-1,bt0=0,drag=null;
+const TABS=[[['Fertig',['set']],['Rahmen',['fc','f2','fp']],['Farben',['gc','wc','tc','sc']],['Schriftzug',['mk']],['Anbauteile',['xt']]],[['Kopf',['he','vi','hc','br','lc']],['Trikot',['jf','js','jc','j2','nu']],['Hose',['ho','pc','kp']],['Schuhe',['sf','gl']],['Extras',['ex','ec','sk']]]];
 const price=(k,i)=>SL[k].s||SL[k].num?0:(SL[k].c?COL[i][2]:SL[k].o[i][1])||0,key=(k,i)=>(SL[k].c?'col':k)+':'+i,owns=(k,i)=>god()||!price(k,i)||S.items.includes(key(k,i));
 function show(o){for(const i of['menu','over','hud','pad','hint'])$(i).hidden=true;$('panel').hidden=$('bar').hidden=false;$('mini').hidden=o!=='build';$('pops').replaceChildren()}
 function garage(){hOff();tabG=secG=0;$('bb').textContent='Zurück';reset();audio();begin(TR[0],22);mode='garage';B.pit=Math.atan((W.H(B.s+.6,0)-W.H(B.s-.6,0))/1.2);GD=tabG?3.1:4;B.v=0;show('garage');$('bt').textContent='Garage';$('bg').textContent='Zufall';drawG()}
@@ -9,13 +9,15 @@ function drawG(){hOn?hLook(1):buildBiker();const L=look(),my=myLook(),need=Objec
  pan.innerHTML=`<div class="row">${TABS[tabG].map((t,i)=>`<button class="bt ${i===secG?'sel':''}" data-c="${i}">${t[0]}</button>`).join('')}</div>`+
  (need.length?`<div class="row"><button class="bt y" id="buy" ${S.coins<sum?'disabled':''}>Kaufen für ${sum} Ritzel</button><button class="bt" id="nob">Doch nicht</button><span>Du hast ${num(S.coins)}</span></div>`:`<div>${god()?'God Mode: alles gratis':num(S.coins)+' Ritzel'}</div>`)+
  tg[1].map(k=>{if(k==='set')return`<div class="opt">${BK.map((b,i)=>`<button class="bt" data-p="${i}">${b.n}${S.own.includes(i)||god()?'':`<small>${b.p} Ritzel</small>`}</button>`).join('')}</div>`;const s=SL[k];
+  if(s.r)return L.he?'':`<h3>${s.n}</h3><div class="row vz"><button class="bt" data-v="-1" aria-label="Visier tiefer">Tiefer</button><input id="viz" type="range" min="0" max="${s.o.length-1}" value="${L[k]}" aria-label="${s.n}"><button class="bt" data-v="1" aria-label="Visier höher">Höher</button></div>`;
   if(s.num)return`<h3>${s.n}</h3><div class="row"><button class="bt" data-n="-10">−10</button><button class="bt" data-n="-1">−1</button><b style="font-size:26px;min-width:44px;text-align:center">${String(L.nu).padStart(2,'0')}</b><button class="bt" data-n="1">+1</button><button class="bt" data-n="10">+10</button></div>`;
   if(s.c||s.s)return`<h3>${s.n}</h3><div class="sw">${(s.s?SKIN.map((c,i)=>['Hautton '+(i+1),c]):COL).map((c,i)=>`<button data-k="${k}" data-i="${i}" aria-label="${c[0]}" class="${L[k]===i?'sel':''}" style="background:${c[1]};color:#17150f">${owns(k,i)?'':c[2]}</button>`).join('')}</div>`;
   return`<h3>${s.n}</h3><div class="opt">${s.o.map((o,i)=>`<button class="bt ${L[k]===i?'sel':''}" data-k="${k}" data-i="${i}">${o[0]}${owns(k,i)?'':`<small>${o[1]} Ritzel</small>`}</button>`).join('')}</div>`+(k==='mk'&&L.mk===6?`<input id="tx1" maxlength="14" aria-label="Eigener Schriftzug" placeholder="Dein Schriftzug" value="${esc(my.t1||'')}">`:'')}).join('');
  if(!tabG)pan.insertAdjacentHTML('beforeend','<button class="bt" id="gwk">Rahmen und Teile umbauen<small>in deiner Werkstatt im Haus</small></button>');pan.scrollTop=y;if($('gwk'))$('gwk').onclick=()=>{leave();haus(0,.2);werk()};
  const all=(q,f)=>pan.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b.dataset,b));
- all('[data-c]',d=>{secG=+d.c;TRY={};pan.scrollTop=0;drawG()});
+ all('[data-c]',d=>{secG=+d.c;vz=0;TRY={};pan.scrollTop=0;drawG()});
  all('[data-k]',d=>{const k=d.k,i=+d.i;if(owns(k,i)){delete TRY[k];my[k]=i;save()}else TRY[k]=i;drawG()});all('[data-n]',d=>{my.nu=(L.nu+ +d.n+100)%100;save();drawG()});
+ if($('viz')){const z=$('viz'),set=v=>{if(my.vi!==v){my.vi=v;setVisor(look());save()}/* der Schrank zoomt an den Kopf und dreht die Figur zur Seite */vz=1};z.oninput=()=>set(+z.value);all('[data-v]',d=>{z.value=+z.value+ +d.v;set(+z.value)})}
  if($('tx1'))$('tx1').oninput=e=>{my.t1=e.target.value;save();buildBiker()};
  all('[data-p]',(d,b)=>{const i=+d.p;if(!S.own.includes(i)&&!god()){if(S.coins<BK[i].p){b.lastElementChild.textContent='Noch '+(BK[i].p-S.coins)+' sammeln';return}S.coins-=BK[i].p;S.own.push(i)}Object.assign(my,PRE[i]);save();drawG()});
  if(need.length){$('buy').onclick=()=>{if(S.coins<sum)return;S.coins-=sum;for(const k in TRY){const i=TRY[k],q=key(k,i);if(price(k,i)&&!god()&&!S.items.includes(q))S.items.push(q);my[k]=i}TRY={};save();drawG()};$('nob').onclick=()=>{TRY={};drawG()}}}
@@ -84,4 +86,4 @@ function tasks(){reset();$('menu').hidden=$('hud').hidden=true;card('<h2>Aufgabe
 $('nt').onclick=tasks;$('ng').onclick=garage;$('nm').onclick=maps;$('ns').onclick=()=>settings();
 $('bb').onclick=()=>{const b=mode==='build';if(mode==='schrank'){TRY={};return schrankZu()}leave();if(b)maps();else menu()};$('bg').onclick=()=>{if(mode==='garage'||mode==='schrank')return shuffle();const m=edit;leave();play(mapTrack(m))};
 /* Ansicht mit dem Finger drehen */
-{const c=$('c');c.addEventListener('pointerdown',e=>{if(mode==='build'||mode==='garage'||mode==='schrank')drag=e.clientX});addEventListener('pointermove',e=>{if(drag===null)return;const d=(e.clientX-drag)*.009;drag=e.clientX;if(mode==='garage')GA-=d;else if(mode==='schrank')HB.a+=d;else BA-=d});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null)}
+{const c=$('c');c.addEventListener('pointerdown',e=>{if(mode==='build'||mode==='garage'||mode==='schrank')drag=e.clientX;if(vz)vz=2});addEventListener('pointermove',e=>{if(drag===null)return;const d=(e.clientX-drag)*.009;drag=e.clientX;if(mode==='garage')GA-=d;else if(mode==='schrank')HB.a+=d;else BA-=d});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null)}
