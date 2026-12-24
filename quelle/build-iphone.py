@@ -34,7 +34,7 @@ $('inst').hidden=!!navigator.standalone||matchMedia('(display-mode:standalone)')
 {let wl=null;const keep=async()=>{if(wl||document.hidden||!navigator.wakeLock)return;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}catch(e){}};document.addEventListener('pointerdown',keep)}
 '''+s[i:]
 (out/'index.html').write_text(s);(out/'three.min.js').write_bytes(three.read_bytes());(out/'.nojekyll').write_text('')
-(out/'manifest.webmanifest').write_text(json.dumps({"name":"shoxtb","short_name":"shoxtb","lang":"de","start_url":"./","scope":"./","display":"standalone","background_color":"#23566b","theme_color":"#23566b","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(192,512)]},indent=1))
+(out/'manifest.webmanifest').write_text(json.dumps({"name":"Slopestorm","short_name":"Slopestorm","lang":"de","start_url":"./","scope":"./","display":"standalone","background_color":"#23566b","theme_color":"#23566b","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(192,512)]},indent=1))
 F=['./','three.min.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 h=hashlib.sha256(b''.join((out/(f if f!='./' else 'index.html')).read_bytes() for f in F)).hexdigest()[:10]
 (out/'sw.js').write_text(f'''const V='bergab-{h}',F={json.dumps(F)};

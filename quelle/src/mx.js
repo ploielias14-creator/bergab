@@ -70,7 +70,7 @@ function buildMoto(K){BOL={};const ty=K.mx;mWerte(K,ty);if(ty>3)return motoNeu(K
  /* Hubraum am Motordeckel */{const q=stick9(MSP.cc[K.mm],.09,.05,['#ffffff','#7fd0ff','#ffd21f'][K.mm]);q.userData.k='mo';q.rotation.y=PI/2;q.position.set((ty===3?.127:.149)-HD[0],.37-HD[1],(ty===3?-.08:.1)-HD[2]);frm.add(q)}
  const HL=(x,y,z)=>[x-HD[0],y-HD[1],z-HD[2]],mx=[-1,0,0],px=[1,0,0];Object.assign(BOL,{mo:[[frm,HL(-.135,.31,.18),mx],[frm,HL(-.13,.4,-.19),mx]],ms:[[sw,[-.115,0,0],mx,1.3],[frm,HL(-.045,.77,-.2),mx]],mg:[[bar,pA(.13,-.06,.07),[0,0,1],.8],[bar,pA(.13,.06,.07),[0,0,1],.8]],mr:[[wf,[-.12,0,0],mx,1.4],[wr,[-.13,0,0],mx,1.4]],mk:[[frm,HL(.15,.4,-.12),px,.9],[sw,Sx(.13,WY,-.74),px,1.2]],ml:[[bar,[-.045,.085,.034],[0,1,0],.8],[bar,[.045,.085,.034],[0,1,0],.8]],ma:[[frm,HL(-.06,.59,.24),[0,0,1],.8],[frm,HL(-.232,.7,-.45),mx,.9]],mt:[[frm,HL(0,1,.12),[0,1,0]],[frm,HL(-.15,.8,.33),mx,.8]],mv:[[frm,HL(-.2,.8,.3),mx,.8],[frm,HL(.14,.85,-.55),px,.8]],mz:[[frm,HL(-.1,.92,-.6),mx,.9],[frm,HL(.1,.92,-.6),px,.9]]});BOL.cl=null;MK9='';frm.position.set(...HD);bar.position.set(...HD);RM=null}
 /* Wo die Füße stehen: auf den Pedalen oder auf den Rasten */
-const fussP=s=>MXB?V(s*(MSP&&MSP.f||.205)/(MSP&&MSP.sc||1),.045,.0):V(s*.18,.045,s*-.165);
+const fussP=s=>SCO?V(s*.018,DKY+.048,s>0?.185:-.085):MXB?V(s*(MSP&&MSP.f||.205)/(MSP&&MSP.sc||1),.045,.0):V(s*.18,.045,s*-.165);
 /* ---------- Motor: Gas, Drehzahl, Klang, Fehlzündung, Wheelie ---------- */
 /* Gas gibt nur der Fahrer: W oder Stick nach oben. Ohne Eingabe rollt die Maschine */
 const mxGas=()=>B.ap?.5:clamp((IN.y-.12)/.55,0,1);
