@@ -8,10 +8,9 @@ const mKa=(i,b,t,s,k='',x='')=>`<button class="ka ${k}" id="${i}">${b?`<img src=
 const mTop=()=>TR[ORD.find(i=>TR[i].len&&((S.best[i]||{}).st||0)<3)??ORD[0]];
 function menuBau(){const n=Object.keys(S.ow.tb).length,ks=kaSum();
  $('mri').textContent=god()?'∞':num(S.coins);
- const nx=OFW?0:mTop(),nI=TR.indexOf(nx);$('post').innerHTML=(OFW?mKa('now','ow','Oberwelt','5 Lifte, 11 Trails, 6 Motorrad-Spots','gr',`<strong>Losfahren</strong>${n?`<small class="ge">${n} von ${OTR.length} gefahren</small>`:''}`)
+ const nx=OFW?0:mTop(),nI=TR.indexOf(nx);$('post').innerHTML=(OFW?'':'<p class="nurpc"><b>Nur am PC verfügbar:</b> Oberwelt, Wheelie-Stadt und Skatepark</p>')+(OFW?mKa('now','ow','Oberwelt','5 Lifte, 11 Trails, 6 Motorrad-Spots','gr',`<strong>Losfahren</strong>${n?`<small class="ge">${n} von ${OTR.length} gefahren</small>`:''}`)
  +mKa('nsk','sk','Skatepark','mit dem Scooter','kl')+mKa('nsb','sb','Skateboard','gratis leihen','kl')+mKa('nst','st','Wheelie-Stadt','und Drag-Race','kl'):mKa('nlo','t'+nI,nx.n,num(nx.len)+' m, '+nx.l,'gr','<strong>Losfahren</strong>'))
  +mZe('nka','ka','Karriere',(S.kn?'Neuer Auftrag! ':'')+kaRang()+', '+ks+' von 18','#2fb4ee','',ks/18)+mZe('nco','co','Contest',S.ct&&S.ct.b?'Dein Bester: '+coP(S.ct.b):'3 Läufe mit Jury','#ff5f9a')
  +(S.tuf?'':mZe('ntu','tu',S.tu?'Tour mit Coach Sepp: weiter':'Tour mit Coach Sepp',(OFW?'Erster Trick, Werkstatt und Oberwelt':'Erster Trick und Werkstatt')+'. Dafür gibt es 60 Ritzel','#57d17a','br'))
  +'<h2>Strecken</h2>'+ORD.map(i=>{const t=TR[i],b=S.best[i]||{},p=i===5?'t'+({alm:0,wald:1,nacht:2,cany:5}[t.th]):'t'+i;return mKa('t'+i,p,t.n,t.len?(b.time?'Bestzeit '+fmt(b.time):num(t.len)+' m, '+t.l):(b.dist?'Rekord '+num(b.dist)+' m':'bis zum Sturz'),'st9',t.len?mSte9(b.st||0):'')}).join('')
- +(OFW?'':'<p class="nurpc">Oberwelt, Wheelie-Stadt und Skatepark gibt es nur am Computer.</p>')
  +mZe('nho','ho','Dein Haus',S.hs.run?'Müde: ab ins Bett':'Tag '+S.hs.d+', ausgeschlafen','#ffb02e','hs')}

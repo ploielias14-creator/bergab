@@ -260,7 +260,7 @@ body:has(#over:not([hidden])) #toast{top:max(10px,env(safe-area-inset-top,0px))!
 /* Handy */
 #pf{background:linear-gradient(145deg,#2b3239,#0d0e11 30%);box-shadow:0 22px 60px #000c,inset 0 0 0 1.5px #ffffff38}.apps i{border-radius:20px;box-shadow:0 5px 12px #0005,inset 0 1.5px 0 #ffffff59,inset 0 -14px 20px #0000002e}.apps button{font-weight:700}.wg{background:#0f1a2399;box-shadow:inset 0 0 0 1.5px #ffffff2e}.wg b{font:var(--hd);font-size:32px}
 #ps header b{font:var(--hd);font-size:28px}.shb{box-shadow:0 2px 8px #0002}.shb b{font:var(--hd);font-size:25px}.shb button{background:var(--y);color:var(--k)}.sht .on{background:var(--ti)}.rw{box-shadow:0 1px 5px #0001}#ps .rw{color:#17150f}#ps .rw.on{color:#fff}#ps input{background:#fff;color:#17150f}
-.nurpc{grid-column:1/-1;margin:2px 4px;font-size:16px;line-height:1.2;color:#dfe8ee;text-align:center}
+.nurpc,.card p.nurpc,#card p.nurpc{display:block;grid-column:1/-1;margin:0 0 4px;padding:9px 12px;border-radius:12px;background:#ffd21f;font-size:17px;line-height:1.2;color:#17150f;text-align:center}
 /* Handy im Querformat: oben eine schmale Leiste, rechts unten alles im Bogen um den Daumen, nichts unter der Kamera-Aussparung */
 @media(orientation:landscape) and (max-height:560px){
 body{--sl:max(14px,env(safe-area-inset-left,0px));--sr:max(14px,env(safe-area-inset-right,0px));--sb:max(18px,env(safe-area-inset-bottom,0px))}
@@ -3180,7 +3180,7 @@ function oKarte(){if(mode!=='play'||!cur.open||B.dead)return;if(TU)TU.q.k=1;mode
  const pick=p=>{oGoal=oGoal===p?null:p;oGo();if(oGoal)toast('Ziel: '+(p.k==='st'||p.k==='moto'||p.k==='skate'||p.k==='city'||S.ow.f.includes(p.n)||p.tr?p.n:'Unbekannter Ort'))},trail=i=>{const t=OTR[i];if(!t.go)t.go={k:'trail',tr:1,n:t.n,x:t.X[6],z:t.Z[6],y:t.Y[6]};pick(t.go)};c.onclick=e=>{const r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width*720,b=(e.clientY-r.top)/r.height*720;let m=30,q=null;for(const p of OSP){const d=Math.hypot(oPx(p.x)-a,oPz(p.z)-b);if(d<m){m=d;q=p}}q&&pick(q)};$('card').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pick(OSP[+b.dataset.o]));$('card').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>trail(+b.dataset.r))}
 function oGo(){$('over').hidden=true;$('pad').hidden=$('hud').hidden=false;mode='play';audio();oBt=''}
 /* ---------- Betreten und Verlassen ---------- */
-function welt(p,now){if(!OFW){oRet=sGo=cGo=0;if(mode!=='menu')menu();return toast('Oberwelt, Wheelie-Stadt und Skatepark gibt es nur am Computer')}if(!OG&&!now){/* der Berg braucht einen Moment, darum erst den Hinweis zeigen */$('ob').hidden=false;setTimeout(()=>{try{welt(p,1)}finally{$('ob').hidden=true}},60);return}hOff();if(!OG){/* Felsfarbe hängt am Thema, darum zuerst umstellen */clearWorld();cur=OWT;setTheme();oBuild()}oRet=0;const q=p||S.ow.p||[-16,-790,.5];oIn=1;play(OWT);oIn=0;oAt(...q);oLast=q;oGoal=oGoal||null;GON=null;rAlle();oRun=null;if(sGo){sLeih(sGo>1?sGo:0);sGo=0;sStart()}if(cGo){cGo=0;if(!mxOn())setTimeout(()=>mode==='play'&&cSpot(),0)}oDraw.X=null;$('om').hidden=false;oBt='-';oMini()}
+function welt(p,now){if(!OFW){oRet=sGo=cGo=0;if(mode!=='menu')menu();return toast('Oberwelt, Wheelie-Stadt und Skatepark sind nur am PC verfügbar')}if(!OG&&!now){/* der Berg braucht einen Moment, darum erst den Hinweis zeigen */$('ob').hidden=false;setTimeout(()=>{try{welt(p,1)}finally{$('ob').hidden=true}},60);return}hOff();if(!OG){/* Felsfarbe hängt am Thema, darum zuerst umstellen */clearWorld();cur=OWT;setTheme();oBuild()}oRet=0;const q=p||S.ow.p||[-16,-790,.5];oIn=1;play(OWT);oIn=0;oAt(...q);oLast=q;oGoal=oGoal||null;GON=null;rAlle();oRun=null;if(sGo){sLeih(sGo>1?sGo:0);sGo=0;sStart()}if(cGo){cGo=0;if(!mxOn())setTimeout(()=>mode==='play'&&cSpot(),0)}oDraw.X=null;$('om').hidden=false;oBt='-';oMini()}
 /* Beim Weggehen den Platz merken, damit man genau dort weiterfährt */
 const oKeep=()=>{if(cur.open&&B&&OH){const q=oLast||[B.u,B.s,B.ph];S.ow.p=q.map(v=>Math.round(v*100)/100);save()}},oHide=()=>{oKeep();mR=null;cAus();mWeg();if(OG){OG.visible=false;if(cur.open)thn=''}$('oa').hidden=$('om').hidden=$('ga').hidden=true;oBt='';arStop();GON=null};
 function oUse(){const p=oNear;if(!p||mode!=='play'||B.dead)return;if(p.k==='bot')return rReden(p);oLast=[p.x-Math.sin(p.a)*3,p.z-Math.cos(p.a)*3,p.a+PI];oBt='';$('oa').hidden=true;
@@ -3717,7 +3717,7 @@ function tuBild(){const s=TUS[TU.i];$('tu').innerHTML=`<svg viewBox="0 0 48 48" 
 $('tu').addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(!b||!TU)return;e.stopPropagation();b.dataset.tu==='e'?tuEnde():tuWeiter()});
 /* Läuft in jedem Bild */
 function tuTick(d){if(!TU)return;if(mode==='menu'&&$('ob').hidden&&performance.now()-TU.z>400)return tuEnde();const s=TUS[TU.i];$('tu').hidden=!!phOn||mode==='pause'&&TU.i!==TUS.length-1;if(TU.w){TU.w-=d;if(TU.w<=0)tuWeiter();return}if(s.ok&&s.ok(TU.q,d)){TU.w=.9;$('tu').classList.add('ok');snd('coin')}}
-function tuFrag(){card('<h2>Servus!</h2><p><span>Ich bin Coach Sepp. In '+(OFW?'drei Minuten zeig ich dir deinen ersten Trick, die Werkstatt und die Oberwelt':'zwei Minuten zeig ich dir deinen ersten Trick und die Werkstatt')+'. Am Ende gibt es 60 Ritzel.</span></p>',[['Tour starten',()=>tour(0)],['Selbst schauen',()=>{S.tu9=1;save();menu()}]]);$('menu').hidden=true}
+function tuFrag(){card('<h2>Servus!</h2><p><span>Ich bin Coach Sepp. In '+(OFW?'drei Minuten zeig ich dir deinen ersten Trick, die Werkstatt und die Oberwelt':'zwei Minuten zeig ich dir deinen ersten Trick und die Werkstatt')+'. Am Ende gibt es 60 Ritzel.</span></p>'+(OFW?'':'<p class="nurpc"><b>Nur am PC verfügbar:</b> Oberwelt, Wheelie-Stadt und Skatepark</p>'),[['Tour starten',()=>tour(0)],['Selbst schauen',()=>{S.tu9=1;save();menu()}]]);$('menu').hidden=true}
 /* ---------- Menü: Kacheln mit Bildern aus dem Spiel ---------- */
 /* i Knopf, b Bild, t Titel, s Zeile darunter, k Klasse, x Zusatz */
 const mKa=(i,b,t,s,k='',x='')=>`<button class="ka ${k}" id="${i}">${b?`<img src="${MBI[b]}" alt="">`:''}<span><b>${t}</b><small>${s}</small>${x}</span></button>`,
@@ -3728,12 +3728,11 @@ const mKa=(i,b,t,s,k='',x='')=>`<button class="ka ${k}" id="${i}">${b?`<img src=
 const mTop=()=>TR[ORD.find(i=>TR[i].len&&((S.best[i]||{}).st||0)<3)??ORD[0]];
 function menuBau(){const n=Object.keys(S.ow.tb).length,ks=kaSum();
  $('mri').textContent=god()?'∞':num(S.coins);
- const nx=OFW?0:mTop(),nI=TR.indexOf(nx);$('post').innerHTML=(OFW?mKa('now','ow','Oberwelt','5 Lifte, 11 Trails, 6 Motorrad-Spots','gr',`<strong>Losfahren</strong>${n?`<small class="ge">${n} von ${OTR.length} gefahren</small>`:''}`)
+ const nx=OFW?0:mTop(),nI=TR.indexOf(nx);$('post').innerHTML=(OFW?'':'<p class="nurpc"><b>Nur am PC verfügbar:</b> Oberwelt, Wheelie-Stadt und Skatepark</p>')+(OFW?mKa('now','ow','Oberwelt','5 Lifte, 11 Trails, 6 Motorrad-Spots','gr',`<strong>Losfahren</strong>${n?`<small class="ge">${n} von ${OTR.length} gefahren</small>`:''}`)
  +mKa('nsk','sk','Skatepark','mit dem Scooter','kl')+mKa('nsb','sb','Skateboard','gratis leihen','kl')+mKa('nst','st','Wheelie-Stadt','und Drag-Race','kl'):mKa('nlo','t'+nI,nx.n,num(nx.len)+' m, '+nx.l,'gr','<strong>Losfahren</strong>'))
  +mZe('nka','ka','Karriere',(S.kn?'Neuer Auftrag! ':'')+kaRang()+', '+ks+' von 18','#2fb4ee','',ks/18)+mZe('nco','co','Contest',S.ct&&S.ct.b?'Dein Bester: '+coP(S.ct.b):'3 Läufe mit Jury','#ff5f9a')
  +(S.tuf?'':mZe('ntu','tu',S.tu?'Tour mit Coach Sepp: weiter':'Tour mit Coach Sepp',(OFW?'Erster Trick, Werkstatt und Oberwelt':'Erster Trick und Werkstatt')+'. Dafür gibt es 60 Ritzel','#57d17a','br'))
  +'<h2>Strecken</h2>'+ORD.map(i=>{const t=TR[i],b=S.best[i]||{},p=i===5?'t'+({alm:0,wald:1,nacht:2,cany:5}[t.th]):'t'+i;return mKa('t'+i,p,t.n,t.len?(b.time?'Bestzeit '+fmt(b.time):num(t.len)+' m, '+t.l):(b.dist?'Rekord '+num(b.dist)+' m':'bis zum Sturz'),'st9',t.len?mSte9(b.st||0):'')}).join('')
- +(OFW?'':'<p class="nurpc">Oberwelt, Wheelie-Stadt und Skatepark gibt es nur am Computer.</p>')
  +mZe('nho','ho','Dein Haus',S.hs.run?'Müde: ab ins Bett':'Tag '+S.hs.d+', ausgeschlafen','#ffb02e','hs')}
 let clk=0;
 /* ---------- Oberfläche ---------- */
