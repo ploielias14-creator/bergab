@@ -83,7 +83,7 @@ const sZieh=()=>{const p=Math.abs(wrap(B.wa))+Math.abs(wrap(B.ra));return B.g?0:
    Tricks, Grinds, Manuals und Quarter-Airs direkt hintereinander zählen zusammen. Wer länger als anderthalb Sekunden nur rollt oder stürzt, beendet sie */
 const KT={n:0,p:0,t:0};
 function kette(p){if(!SCO||mode!=='play'||!(p>0))return;KT.n++;KT.p+=p;KT.t=1.5;if(KT.n>1)pop('Combo x'+KT.n,1)}
-function kTick(dt){if(!KT.n)return;if(B.dead||!SCO){KT.n=KT.p=0;return}if(!B.g||B.gr||B.mt||(KT.t-=dt)>0)return;const n=KT.n,b=Math.round(KT.p*Math.min(9,n-1)*.02)*10;KT.n=KT.p=0;if(n<2||!b)return;score+=b;pop('Combo x'+n);pop('+'+num(b),1);if(n>(S.ow.kb||0)){S.ow.kb=n;save();if(n>3)toast('Neue längste Combo: '+n+' Tricks')}}
+function kTick(dt){if(!KT.n)return;if(B.dead||!SCO){KT.n=KT.p=0;return}if(!B.g||B.gr||B.mt||(KT.t-=dt)>0)return;const n=KT.n,b=Math.round(KT.p*Math.min(9,n-1)*.02)*10;KT.n=KT.p=0;kaTask('kombo',n,1);if(n<2||!b)return;score+=b;pop('Combo x'+n);pop('+'+num(b),1);if(n>(S.ow.kb||0)){S.ow.kb=n;save();if(n>3)toast('Neue längste Combo: '+n+' Tricks')}}
 /* ---------- Funken beim Grinden ---------- */
 const FU={i:0,L:[],m:null};
 function funk9(n){if(!FU.m){FU.m=new THREE.InstancedMesh(box(.016,.016,.095),new THREE.MeshBasicMaterial({color:'#ffc65c',toneMapped:false,fog:false}),40);FU.m.frustumCulled=false;const z=new THREE.Matrix4().makeScale(0,0,0);for(let i=0;i<40;i++){FU.m.setMatrixAt(i,z);FU.L.push(null)}SC.add(FU.m)}const b=[Math.sin(B.ph),Math.cos(B.ph)];for(let i=0;i<n;i++)FU.L[FU.i++%40]={p:V(B.P.x-b[0]*.1+(Math.random()-.5)*.12,B.P.y+.03,B.P.z-b[1]*.1+(Math.random()-.5)*.12),v:V(b[0]*B.v*.45+(Math.random()-.5)*2.4,.8+Math.random()*2.2,b[1]*B.v*.45+(Math.random()-.5)*2.4),l:.25+Math.random()*.3}}

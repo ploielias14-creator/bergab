@@ -82,7 +82,7 @@ const FRS=[{ha:64,k:1,rz:-.57,bb:[.37,-.08],st:[.8,-.21],sd:[.885,-.255],W:1.05,
  {ha:63,k:1,rz:-.6,bb:[.36,-.08],st:[.78,-.21],sd:[.865,-.275],W:1.2,sus:1,sp:1.04,tu:.95,sn:.92,ld:1.15,tb:-.02,db:-.026,i:'29 Zoll, 200 mm, laufruhig'},
  {ha:69,k:.9,rz:-.5,bb:[.35,-.07],st:[.68,-.18],sd:[.75,-.23],W:1,sus:1,sp:.98,tu:1.04,sn:1.14,ld:1.03,tb:-.014,db:-.012,i:'26 Zoll, 100 mm, für Tricks'},
  {ha:66,k:1,rz:-.56,bb:[.36,-.08],st:[.84,-.21],sd:[.925,-.265],W:.95,sus:1,sp:1.02,tu:1.04,sn:1.02,ld:.98,tb:.002,db:-.006,i:'29 Zoll, 130 mm, leicht'}];
-let BS=FRS[0];const AX=new V3(0,1,0),MKN=['Slopestorm','Gamsbock','Steilhang','Lawine','Kante 7','','*'],mark1=K=>K.mk===6?String(K.t1||'').slice(0,14):MKN[K.mk]||'';
+let BS=FRS[0];const AX=new V3(0,1,0),MKN=['Slopestorm','Gamsbock','Steilhang','Lawine','Kante 7','','*',...PB.slice(1).map(b=>b.n)],mark1=K=>K.mk===6?String(K.t1||'').slice(0,14):MKN[K.mk]||'';
 const sweep=(p,r,c,n=20,s=10)=>[new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>new V3(...q))),n,r,s),c];
 /* Rohr mit eigenem Querschnitt: breit am Steuerkopf, schlank am Ende, leicht gebogen */
 function hyd(a,b,x0,y0,x1,y1,c,bow=0,bul=0){const A=new V3(...a),D=new V3(...b).sub(A),U=new V3(0,D.z,-D.y).normalize(),p=[],ix=[],N=14,M=18,v=new V3;for(let i=0;i<=N;i++){const t=i/N,k=1+bul*Math.sin(t*PI),rx=mix(x0,x1,t)*k,ry=mix(y0,y1,t)*k;for(let j=0;j<M;j++){const f=j/M*TAU,cx=Math.cos(f),sy=Math.sin(f),e=o=>Math.sign(o)*Math.pow(Math.abs(o),.86);v.copy(A).addScaledVector(D,t).addScaledVector(U,Math.sin(t*PI)*bow+e(sy)*ry);p.push(v.x+e(cx)*rx,v.y,v.z);if(i<N){const q=i*M+j,w=i*M+(j+1)%M;ix.push(q,w,q+M,w,w+M,q+M)}}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();const n=g.attributes.normal;if((p[0]-A.x)*n.getX(0)<0){for(let i=0;i<ix.length;i+=3){const s=ix[i];ix[i]=ix[i+1];ix[i+1]=s}g.setIndex(ix);g.computeVertexNormals()}return[g,c]}
@@ -161,20 +161,21 @@ function peak(){const p=[],n1=14,n2=6,at=(i,j,o)=>{const s=i/n1*2-1,t=j/n2;retur
  const vg=new THREE.BufferGeometry();vg.setAttribute('position',new THREE.Float32BufferAttribute(p,3));vg.computeVertexNormals();return vg}
 /* Fullface: glatte Schale, Grafik, Lüftung und Schriftzug sind aufgemalt */
 /* Trikot als Rundum-Bild, Mitte ist der Rücken */
-function jersey(K){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),a=COL[K.jc][1],b=COL[K.j2][1],F=(...p)=>{x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()};x.fillStyle=a;x.fillRect(0,0,512,256);x.fillStyle=b;
+function jersey(K){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),tm=PB[K.js-5],a=tm?K.js===7?tm.m:'#1b1d22':COL[K.jc][1],b=tm?tm.a:COL[K.j2][1],F=(...p)=>{x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()};x.fillStyle=a;x.fillRect(0,0,512,256);x.fillStyle=b;
  if(K.js===0){F(0,190,256,235,512,190,512,235,256,280,0,235);F(0,0,130,0,0,90);F(512,0,382,0,512,90)}
  if(K.js===2)for(let i=0;i<5;i++)x.fillRect(0,i*56,512,26);
  if(K.js===3){x.globalAlpha=.55;for(let i=0;i<9;i++)x.fillRect(i*58,0,28,256);for(let i=0;i<5;i++)x.fillRect(0,i*56,512,26);x.globalAlpha=1}
  if(K.js===4)for(let i=0;i<13;i++){const X=i*42,h=90+(i*53%70);x.beginPath();x.moveTo(X-32,256);x.quadraticCurveTo(X-16,200,X+6,256-h);x.quadraticCurveTo(X+4,210,X+34,256);x.fill()}
  if(K.js===5)for(const X of[0,256,512]){x.fillRect(X-9,20,18,220);for(let i=0;i<5;i++)for(const s of[-1,1]){x.beginPath();x.ellipse(X+s*50,62+i*34,48,8,s*.22,0,TAU);x.fill()}}
+ if(tm){F(0,150,512,96,512,150,0,204);x.fillStyle='#ffffff';F(0,212,512,158,512,168,0,222);x.fillStyle=b;F(0,0,120,0,0,70);F(512,0,392,0,512,70)}
  if(K.js!==5){x.font='italic 900 130px "Barlow Condensed","Arial Narrow",sans-serif';x.textAlign='center';x.lineJoin='round';x.lineWidth=16;x.strokeStyle='#17150f';x.strokeText(String(K.nu).padStart(2,'0'),250,160);x.fillStyle='#fff';x.fillText(String(K.nu).padStart(2,'0'),250,160)}
- {const m=mark1(K);if(m&&K.js!==5){x.fillStyle='#fff';x.strokeStyle='#17150f';x.lineWidth=8;x.font='italic 900 38px "Barlow Condensed","Arial Narrow",sans-serif';x.strokeText(m.toUpperCase(),250,38,150);x.fillText(m.toUpperCase(),250,38,150)}}
+ {const m=tm?tm.n:mark1(K);if(m&&K.js!==5){x.fillStyle='#fff';x.strokeStyle='#17150f';x.lineWidth=8;x.font='italic 900 38px "Barlow Condensed","Arial Narrow",sans-serif';x.strokeText(m.toUpperCase(),250,38,150);x.fillText(m.toUpperCase(),250,38,150)}}
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 const freeAll=o=>{while(o.children.length){const c=o.children[0];c.traverse(q=>{if(q.geometry)q.geometry.dispose();if(q.material&&q.material.map){q.material.map.dispose();q.material.dispose()}});o.remove(c)}};
 const SEAT=new V3;SEAT.low=0;
 function buildBiker(){const K=look(),cc=k=>COL[K[k]][1];for(const g of[crank,bar,man])freeAll(g);frm.remove(crank);freeAll(frm);SCO=isS(K.mx)?K.mx-6:0;BRD=SCO===3?1:0;MXB=SCO?0:K.mx|0;mxF=null;if(!MXB)mFrei();BRD?buildBoard(K):SCO?buildScooter(K):MXB?buildMoto(K):buildBike(K);
  /* Fahrer */
- RM=null;const jn=K.ho===2||K.ho===4,sk=SKIN[K.sk],pn=jn?'#3d5f8f':cc('pc'),j=cc('jc'),slv=K.js===2||K.js===5?cc('j2'):j,O=L=>{const m=mesh(merge(L),MR);man.add(m);return m};if(MP.sk)MP.sk.skeleton.dispose?.();if(MB.uni.uJ.value)MB.uni.uJ.value.dispose();MP={};
+ RM=null;const jn=K.ho===2||K.ho===4,sk=SKIN[K.sk],pn=jn?'#3d5f8f':cc('pc'),j=cc('jc'),slv=K.js===2||K.js===5?cc('j2'):K.js>5&&PB[K.js-5]?PB[K.js-5].a:j,O=L=>{const m=mesh(merge(L),MR);man.add(m);return m};if(MP.sk)MP.sk.skeleton.dispose?.();if(MB.uni.uJ.value)MB.uni.uJ.value.dispose();MP={};
  for(const k of['t','hip','sh','nk'])MP[k]=new THREE.Object3D;
  RM=[.25,.08];if(K.he===0){MP.hd=fullface(K);man.add(MP.hd)}else MP.hd=O(headParts(K,sk,cc('hc'),cc('lc')));MP.hd.scale.setScalar(K.he===0?.92:.84);RM=null;
  const sho=PNT[K.ho].u<.7,sf=cc('sf'),so=K.sf===10?'#7d858d':'#ffffff',gl=cc('gl'),rg=[];

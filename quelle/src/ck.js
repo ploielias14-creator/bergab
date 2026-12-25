@@ -2,8 +2,8 @@
    Je Karte einer. Gemerkt werden Platz, Richtung und Tempo, damit man einen Sprung immer wieder gleich anfahren kann */
 const ckM=new Map;let ckX=0,ckR=-9,ckF=null;
 const ckN=()=>cur.open?'welt':cur.len&&!cur.map&&!cur.day?cur.n:'',ckRen=()=>!!(W.open&&CD);
-function ckDa(){if(!cur||!W)return null;let c=ckM.get(cur);const k=ckN();if(!c&&k&&S.ck&&S.ck[k]){const q=S.ck[k];if(Array.isArray(q)&&q.length===5&&q.every(Number.isFinite)){c={u:q[0],s:q[1],ph:q[2],v:q[3],n:q[4]};ckM.set(cur,c)}}if(!c)return null;return(cur.open||(cur.len?c.n===Math.round(W.n):c.w===W))?c:null}
-function ckSetz(){if(mode!=='play'||B.done)return;if(ckRen())return toast('Im Drag-Race geht kein Checkpoint');if(B.dead||!B.g||B.gr||!rsOk())return toast('Checkpoint geht nur am Boden');
+function ckDa(){if(!cur||!W||CO)return null;let c=ckM.get(cur);const k=ckN();if(!c&&k&&S.ck&&S.ck[k]){const q=S.ck[k];if(Array.isArray(q)&&q.length===5&&q.every(Number.isFinite)){c={u:q[0],s:q[1],ph:q[2],v:q[3],n:q[4]};ckM.set(cur,c)}}if(!c)return null;return(cur.open||(cur.len?c.n===Math.round(W.n):c.w===W))?c:null}
+function ckSetz(){if(mode!=='play'||B.done)return;if(ckRen())return toast('Im Drag-Race geht kein Checkpoint');if(CO)return toast('Im Contest gibt es keine eigenen Checkpoints');if(B.dead||!B.g||B.gr||!rsOk())return toast('Checkpoint geht nur am Boden');
  const c={u:B.u,s:B.s,ph:B.ph,v:Math.max(0,B.v),n:cur.open?0:Math.round(W.n),w:W,sc:score,r:W.open?oRun:null,l:W.open&&oRun?oRun.l:0,m:W.open&&mR?[mR,mR.n,mR.l,mR.q]:null};ckM.set(cur,c);const k=ckN();if(k){S.ck=S.ck||{};S.ck[k]=[c.u,c.s,c.ph,c.v,c.n].map(x=>Math.round(x*1000)/1000);save()}snd('coin');buzz(30);pop('Checkpoint gesetzt')}
 function ckWeg(){if(!ckDa())return false;ckM.delete(cur);const k=ckN();if(k&&S.ck)delete S.ck[k];save();toast('Checkpoint gelöscht');return true}
 /* Zurück zum Checkpoint. Wer weiter vorn einsteigt, als er in dieser Fahrt war, fährt ohne Rekord */
