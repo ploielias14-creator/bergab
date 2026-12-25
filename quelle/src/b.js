@@ -177,7 +177,7 @@ function buildBiker(){const K=look(),cc=k=>COL[K[k]][1];for(const g of[crank,bar
  /* Fahrer */
  RM=null;const jn=K.ho===2||K.ho===4,sk=SKIN[K.sk],pn=jn?'#3d5f8f':cc('pc'),j=cc('jc'),slv=K.js===2||K.js===5?cc('j2'):K.js>5&&PB[K.js-5]?PB[K.js-5].a:j,O=L=>{const m=mesh(merge(L),MR);man.add(m);return m};if(MP.sk)MP.sk.skeleton.dispose?.();if(MB.uni.uJ.value)MB.uni.uJ.value.dispose();MP={};
  for(const k of['t','hip','sh','nk'])MP[k]=new THREE.Object3D;
- RM=[.25,.08];if(K.he===0){MP.hd=fullface(K);man.add(MP.hd)}else MP.hd=O(headParts(K,sk,cc('hc'),cc('lc')));MP.hd.scale.setScalar(K.he===0?.92:.84);RM=null;
+ RM=[.25,.08];if(K.he===0){MP.hd=fullface(K);man.add(MP.hd)}else {MP.hd=O(headParts(K,sk,cc('hc'),cc('lc')));if(K.br===0&&K.he!==6)glas(MP.hd,cc('lc'),.183,.68,[PI/2-.24,.45],[0,.031,-.002],[.95,1,1.02])}MP.hd.scale.setScalar(K.he===0?.92:.84);RM=null;
  const sho=PNT[K.ho].u<.7,sf=cc('sf'),so=K.sf===10?'#7d858d':'#ffffff',gl=cc('gl'),rg=[];
  for(const i of[0,1]){const q=i?1:-1;for(const k of['ua','la','de','el','ha','th','si','kn','fo'])MP[k+i]=new THREE.Object3D;
   /* Hand umgreift den Lenker */
@@ -189,10 +189,19 @@ function buildBiker(){const K=look(),cc=k=>COL[K[k]][1];for(const g of[crank,bar
  if(K.ex===2){const g=new THREE.PlaneGeometry(.62,1.05,4,6);g.translate(0,-.52,0);const m=mesh(g,new THREE.MeshStandardMaterial({color:col(ec),side:THREE.DoubleSide,roughness:.7}));man.add(m);MP.cape=m}
  if(K.ex===3){const L=[];for(const s of[-1,1])for(let i=0;i<6;i++)L.push([box(.1,.62-i*.075,.018),ec,[s*(.16+i*.115),.16-i*.035,-.25-i*.02],[0,0,-s*(.32+i*.17)]]);MP.ex=O(L)}
  maAuf()}
+/* Augen: Augapfel, Iris mit dunklem Rand, Pupille, Glanzpunkt, Lid mit Wimpernkante und Braue */
+const IRI=['#2f8fe0','#2f9a5c','#8a5526','#6b3f1c','#54301a'];
+function augen(L,sk,k,x0,y,z,r,brow=1){const cap=(R0,a,b=0)=>new THREE.SphereGeometry(R0,22,8,0,TAU,b,a),P=(g,c,p,q,s)=>{const e=[g,c,p,q,s];e.r=[.14,0];L.push(e)};for(const s of[-1,1]){const p=[s*x0,y,z],t=s*.16,f=[PI/2,0,-t],ey=new THREE.Euler(PI/2,0,0);
+  P(sph(r,22,16),'#fbfcff',p);for(const[g,c]of[[cap(r*1.012,.66),'#16243a'],[cap(r*1.022,.57),IRI[k]||IRI[2]],[cap(r*1.032,.3),'#0a0b10']]){g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(ey));P(g,c,p,[.03,t*.5,0])}
+  for(const[a,X,Y]of[[.13,.3,-.3],[.07,-.26,.24]]){const g=cap(r*1.045,a);g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(ey));P(g,'#ffffff',p,[Y+.03,X+t*.5,0])}
+  L.push([cap(r*1.1,.92),sk,p,[.06,0,s*.1]],[cap(r*1.13,.12,.87),'#1c120c',p,[.06,0,s*.1]]);if(brow)L.push([sph(1,14,8),'#3b2415',[s*(x0+.002),y+r*1.42,z+r*.62],[0,s*.35,-s*.06],[r*.92,r*.2,r*.32]])}}
+/* Brille: Rahmen mit Fenster, dahinter sieht man die Augen, dazu ein Lichtstreifen auf dem Glas */
+const rahm=(r,p,q,p1,q1)=>{const w=36,h=18,g=new THREE.SphereGeometry(r,w,h,PI/2-p,p*2,q[0],q[1]),I=g.index.array,A=g.attributes.position,o=[];for(let i=0;i<I.length;i+=3){let x=0,y=0,z=0;for(let j=0;j<3;j++){x+=A.getX(I[i+j])/3;y+=A.getY(I[i+j])/3;z+=A.getZ(I[i+j])/3}if(Math.abs(Math.atan2(x,z))<p1&&Math.abs(Math.asin(y/r)-q1[0])<q1[1])continue;o.push(I[i],I[i+1],I[i+2])}g.setIndex(o);return g},glM={};
+function glas(m,c,r,p,q,ps,sc){const M=glM[c]=glM[c]||new THREE.MeshStandardMaterial({color:col(c),transparent:true,opacity:.3,roughness:.12,metalness:.1,depthWrite:false}),g=new THREE.SphereGeometry(r,30,12,PI/2-p,p*2,...q);g.scale(...sc);g.translate(...ps);const o=mesh(g,M,0);o.receiveShadow=false;m.add(o)}
 function headParts(K,sk,c,l){const L=[],full=K.he===0,arc=(R0,a,n,f)=>{for(let i=0;i<n;i++){const t=-a+2*a*i/(n-1);L.push(f(Math.sin(t)*R0,Math.cos(t)*R0,t))}},
  open=()=>{L.push([sph(.158,26,20),sk,[0,.03,0],[0,0,0],[.93,1.06,1]],[sph(.115,20,14),sk,[0,-.065,.035],[0,0,0],[.92,.82,1]],[sph(.024,10,8),sk,[0,-.012,.162],[0,0,0],[.85,1.15,1]]);for(const x of[-1,1])L.push([sph(.03,10,8),sk,[x*.147,-.002,0],[0,0,0],[.45,1.1,.8]]);
-  /* freundliches Gesicht: Augen, Brauen, Lächeln */if(K.br===2)for(const x of[-1,1])L.push([sph(.026,14,10),'#ffffff',[x*.054,.035,.137],[0,x*.3,0],[1,1.15,.5]],[sph(.0135,10,8),'#2a1c12',[x*.053,.033,.15],[0,0,0],[1,1.2,.5]],[box(.044,.009,.012),'#3b2415',[x*.055,.076,.143],[0,x*.3,-x*.12]]);
-  for(let i=0;i<7;i++){const t=(i/6-.5)*1.5;L.push([sph(.0085,6,5),'#9c4a3e',[Math.sin(t)*.046,-.076+(1-Math.cos(t))*.036,.139-Math.abs(t)*.012],[0,0,0],[1.35,.8,.7]])}},
+  /* freundliches Gesicht: Augen, Brauen, Lächeln */if(K.br!==1&&K.he!==6)augen(L,sk,K.sk,.055,.032,.118,.038,K.br===2);
+  for(let i=0;i<21;i++){const x=(i/10-1)*.043,y=-.103+(x/.043)**2*.017,z=.035+.115*Math.sqrt(Math.max(0,1-(x/.1058)**2-((y+.065)/.0943)**2));L.push([sph(.0052,6,5),'#8e3b32',[x,y,z],[0,0,0],[1.1,.85+.5*(1-(x/.043)**2),.8]])}},
  dome=(r,y,s=[.95,1,1.08],q=.55,t=-.08)=>[new THREE.SphereGeometry(r,40,22,0,TAU,0,PI*q),c,[0,y,0],[t,0,0],s],slot=(R0,y0,th,ph,l=.03)=>[sph(1,12,8),'#15171c',[Math.sin(ph)*Math.sin(th)*R0*.955,y0+Math.cos(th)*R0,Math.cos(ph)*Math.sin(th)*R0*1.08],[th*Math.cos(ph)-PI/2,ph*.0,0],[.012,l,.006]],hair=()=>{L.push([new THREE.SphereGeometry(.171,26,16,0,TAU,0,PI*.62),'#4a2f1c',[0,.04,-.016],[-.35,0,0],[.96,1,1]]);for(let i=0;i<7;i++){const a=PI+(i-3)*.34;L.push([sph(.04,8,6),'#4a2f1c',[Math.sin(a)*.13,-.035-(i%2)*.018,Math.cos(a)*.135]])}};
  open();
  if(K.he===1){hair();L.push(dome(.19,.072,[.95,.96,1.1],.53,-.16),[peak(),COL[K.jc][1],[0,-.012,-.004],[-.06,0,0],[1.08,1,1.02]]);for(const th of[.42,.85])for(const ph of[-.75,0,.75])L.push(slot(.19,.074,th,ph));for(const ph of[2.3,3.14,3.98])L.push(slot(.19,.074,.7,ph));L.push([new THREE.TorusGeometry(.182,.007,6,40),'#15171c',[0,.056,-.002],[PI/2-.16,0,0],[.95,1.1,1]])}
@@ -202,7 +211,7 @@ function headParts(K,sk,c,l){const L=[],full=K.he===0,arc=(R0,a,n,f)=>{for(let i
  if(K.he===5){L.push(dome(.198,.04,[.97,1.05,1.04],.52),[new THREE.TorusGeometry(.19,.02,6,24),'#8b949c',[0,.05,0],[PI/2,0,0]]);for(const s of[-1,1])L.push([cone(.05,.17,10),'#f3e6c8',[s*.235,.13,0],[0,0,-s*1.05]],[cone(.034,.17,10),'#f3e6c8',[s*.3,.24,0],[0,0,-s*.1]])}
  if(K.he===6){L.length=0;for(let i=0;i<8;i++)L.push([sph(.13,10,10),'#ee7a14',[Math.sin(i*TAU/8)*.1,.03,Math.cos(i*TAU/8)*.1],[0,0,0],[.9,1.4,.9]]);L.push([cyl(.02,.035,.1,6),'#3e7a2c',[0,.23,0],[.2,0,0]],[box(.18,.03,.03),'#2a1205',[0,-.05,.212]]);for(const x of[-.075,.075])L.push([new THREE.CylinderGeometry(.04,.04,.05,3),'#2a1205',[x,.06,.2],[PI/2,0,0]]);for(const x of[-.05,.01,.06])L.push([box(.025,.04,.032),'#2a1205',[x,-.03,.213]]);return L}
  if(K.he===7){hair();L.push([new THREE.CylinderGeometry(.18,.165,.07,20,1,true),'#ffc23d',[0,.17,0]],[new THREE.CylinderGeometry(.165,.18,.07,20,1,true),'#ffc23d',[0,.17,0],[PI,0,0]]);for(let i=0;i<8;i++){const a=i*TAU/8;L.push([cone(.042,.12,4),'#ffc23d',[Math.sin(a)*.172,.25,Math.cos(a)*.172]],[sph(.016,6,5),i%2?'#e02a20':'#1769d1',[Math.sin(a)*.184,.17,Math.cos(a)*.184]])}}
- if(K.br===0)L.push([new THREE.SphereGeometry(.176,36,14,PI/2-.78,1.56,PI/2-.3,.56),'#1d2027',[0,.03,-.002],[0,0,0],[.95,1,1.02]],[new THREE.SphereGeometry(.183,36,14,PI/2-.66,1.32,PI/2-.21,.38),l,[0,.031,-.002],[0,0,0],[.95,1,1.02]],[new THREE.CylinderGeometry(.176,.176,.034,40,1,true,.75,TAU-1.5),'#1d2027',[0,.032,-.004],[0,0,0],[1,1,1.05]]);
+ if(K.br===0)L.push([rahm(.18,.8,[PI/2-.31,.6],.66,[.012,.21]),'#1d2027',[0,.03,-.002],[0,0,0],[.95,1,1.02]],...[[.3,.05],[.42,.022]].map(([x,w])=>[new THREE.SphereGeometry(.186,4,8,PI/2-x,w,PI/2-.17,.32),'#ffffff',[0,.031,-.002],[0,0,-.22],[.95,1,1.02]]),[new THREE.CylinderGeometry(.176,.176,.034,40,1,true,.75,TAU-1.5),'#1d2027',[0,.032,-.004],[0,0,0],[1,1,1.05]]);
  if(K.br===1){const z=full?.2:.163;for(const x of[-.058,.058])L.push([cyl(.043,.04,.014,20),l,[x,.038,z],[PI/2,0,x*2],[1.05,1,.72]]);L.push([box(.05,.012,.012),'#17150f',[0,.055,z]])}
  return L}
 let K_EX=0;/* Sturz: 13 Punkte mit festen Abständen fallen, rollen und schleifen, der Körper hängt daran */
