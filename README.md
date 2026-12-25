@@ -13,4 +13,5 @@
 **Tasten am Computer:** W A S D fahren und drehen, Leertaste Hop, Pfeile Tricks, Q dazu neun weitere Tricks, H Handy, G Ragdoll, C Kamera, P Pause.
 
 Die fertige App liegt im Hauptordner, der bearbeitbare Code in `quelle/`.
+Eine einzelne Datei zum Doppelklicken baut `python3 quelle/einzeldatei.py Slopestorm.html`.
 Verwendet three.js (MIT) und die Schrift Barlow Condensed (SIL Open Font License).
