@@ -251,6 +251,23 @@ body:has(#over:not([hidden])) #toast{top:max(10px,env(safe-area-inset-top,0px))!
 /* Handy */
 #pf{background:linear-gradient(145deg,#2b3239,#0d0e11 30%);box-shadow:0 22px 60px #000c,inset 0 0 0 1.5px #ffffff38}.apps i{border-radius:20px;box-shadow:0 5px 12px #0005,inset 0 1.5px 0 #ffffff59,inset 0 -14px 20px #0000002e}.apps button{font-weight:700}.wg{background:#0f1a2399;box-shadow:inset 0 0 0 1.5px #ffffff2e}.wg b{font:var(--hd);font-size:32px}
 #ps header b{font:var(--hd);font-size:28px}.shb{box-shadow:0 2px 8px #0002}.shb b{font:var(--hd);font-size:25px}.shb button{background:var(--y);color:var(--k)}.sht .on{background:var(--ti)}.rw{box-shadow:0 1px 5px #0001}#ps .rw{color:#17150f}#ps .rw.on{color:#fff}#ps input{background:#fff;color:#17150f}
+.nurpc{grid-column:1/-1;margin:2px 4px;font-size:16px;line-height:1.2;color:#dfe8ee;text-align:center}
+/* Handy im Querformat: oben eine schmale Leiste, rechts unten alles im Bogen um den Daumen, nichts unter der Kamera-Aussparung */
+@media(orientation:landscape) and (max-height:560px){
+body{--sl:max(14px,env(safe-area-inset-left,0px));--sr:max(14px,env(safe-area-inset-right,0px));--sb:max(18px,env(safe-area-inset-bottom,0px))}
+body #hud{inset:10px var(--sr) auto var(--sl)}#hud #mid{margin:0 216px 0 0;min-width:0}
+#hud #bh,#hud #bk,#hud #br,#hud #bf{top:0}#hud #bh{right:54px}#hud #bk{right:108px}#hud #br{right:162px}#hud #bf{right:216px}
+#pad #zl,#pad #zr{margin:0;top:62px}#pad #st{margin:0;left:calc(var(--sl) + 8px);bottom:var(--sb)}
+#pad #tb,.flip #pad #tb,.flip.b2 #pad #tb{right:calc(var(--sr) + 8px);bottom:var(--sb);margin:0;width:118px;height:118px}
+#pad #tb3,.b2 #pad #tb3{right:calc(var(--sr) + 138px);bottom:var(--sb);width:84px;height:56px;font-size:18px}
+#pad #tb2,.b2 #pad #tb2{right:calc(var(--sr) + 134px);bottom:calc(var(--sb) + 72px);width:66px;height:66px}
+.b2 #pad #tb3{right:calc(var(--sr) + 160px)}.b2 #pad #tb2{right:calc(var(--sr) + 156px)}
+#pad #tb i:nth-of-type(n){right:0;left:auto;bottom:auto;color:#fff;text-shadow:0 1px 4px #000c,0 0 2px #000}#pad #tb i:nth-of-type(1){top:-72px}#pad #tb i:nth-of-type(2){top:-50px}#pad #tb i:nth-of-type(4){top:-28px}#pad #tb i:nth-of-type(3){top:auto;bottom:10px;left:0;text-align:center;color:var(--k);text-shadow:none}
+.flip #pad #st,.flip.b2 #pad #st{left:auto;right:calc(var(--sr) + 8px)}.flip #pad #tb,.flip.b2 #pad #tb{transform-origin:0 100%;right:auto;left:calc(var(--sl) + 8px)}
+.flip #pad #tb3{right:auto;left:calc(var(--sl) + 138px)}.flip #pad #tb2{right:auto;left:calc(var(--sl) + 134px);bottom:calc(var(--sb) + 72px)}.flip.b2 #pad #tb3{left:calc(var(--sl) + 160px)}.flip.b2 #pad #tb2{left:calc(var(--sl) + 156px)}
+.flip #pad #tb i:nth-of-type(n){left:92px;right:auto}.flip #pad #tb i:nth-of-type(1){top:-94px}.flip #pad #tb i:nth-of-type(2){top:-72px}.flip #pad #tb i:nth-of-type(4){top:-50px}.flip #pad #tb i:nth-of-type(3){left:0;right:0}
+.flip #hud #ta{left:calc(var(--sl) + 98px);top:8px;transform:scale(.74)}.flip #hud #mid{margin-left:88px}
+#oa{left:calc(50% - 50px);bottom:var(--sb);min-height:54px;padding:4px 20px;font-size:21px;line-height:1.05;white-space:normal;max-width:calc(100% - 420px);text-wrap:balance}.flip #oa{left:calc(50% + 50px)}}
 </style></head><body>
 <canvas id="c" aria-label="Spielfeld"></canvas>
 <div id="vg"></div>

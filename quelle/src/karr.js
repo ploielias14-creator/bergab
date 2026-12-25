@@ -8,6 +8,8 @@ const KAS=[{k:'f',i:1,w:'Tempo',t:['Wir bauen leicht. Zeig, dass du schnell bist
  {k:'g',i:3,w:'Durchhalten',t:['Schönwetterfahrer haben wir genug. Und du?','Jetzt eine Strecke ohne Sturz.','Geht doch. Weiter, nicht jammern.','Quer fahren und über Kopf. Beides.','Das Material hält. Hältst du auch?','Letzter Auftrag. Fall ja nicht hin.'],
   j:[[['drift',4,'Sekunden driften'],['fakie',4,'Sekunden Fakie fahren']],[['clean',1,'Strecke ohne Sturz schaffen']],[['sauber:Wurzelwald',1,'Wurzelwald ohne Sturz'],['coin',60,'Ritzel einsammeln']],[['drift',15,'Sekunden driften'],['flip',12,'Flips landen']],[['sauber:Downhill',1,'Downhill ohne Sturz'],['fakie',20,'Sekunden Fakie fahren']],[['sauber:Gipfelnacht',1,'Gipfelnacht ohne Sturz'],['clean',4,'Strecken ohne Sturz schaffen']]]}],
  KAR=[40,60,80,120,160,300],KAP=[['qf'],['qp','qt'],['ql','qa'],['qb','qk'],['qr','qg'],['qd','qs','js','mk']],KAN=[[18,'Legende'],[15,'Star'],[11,'Profi'],[7,'Teamfahrer'],[3,'Lokalheld'],[0,'Nachwuchs']];
+/* Am Handy gibt es keinen Skatepark, dort stehen andere Ziele */
+if(!OFW){const z=KAS[1];z.t[2]='Dreh die Kiste unter dir durch.';z.j[2][0]=['t0',5,'Tailwhips landen'];z.j[4][0]=['air',15,'Mal über 1,2 s in der Luft']}
 /* Teamtrikot und Schriftzug gibt es nur vom Sponsor, die 1 am Ende sperrt sie im Laden */
 PB.slice(1).forEach(b=>{SL.js.o.push(['Team '+b.n,1,1]);SL.mk.o.push([b.n,1,1])});
 const kaIdx=(k,i)=>k==='js'?5+i:k==='mk'?6+i:i,kaTeil=(k,i)=>k==='js'?'Teamtrikot':k==='mk'?'Schriftzug '+PB[i].n:PK[k][0],kaZu=(k,i)=>!SL[k].c&&!SL[k].s&&!SL[k].num&&!!(SL[k].o[i]&&SL[k].o[i][2])&&!owns(k,i);

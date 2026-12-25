@@ -2,7 +2,7 @@ const $=i=>document.getElementById(i),TAU=Math.PI*2,PI=Math.PI,V3=THREE.Vector3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const wrap=a=>{a%=TAU;return a>PI?a-TAU:a<-PI?a+TAU:a};
-let G=9.81;const G0=9.81;const KEYB=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let G=9.81;const G0=9.81;/* OFW: Oberwelt, Wheelie-Stadt und Skatepark gibt es nur am Computer, am Handy sind sie gesperrt */const KEYB=matchMedia('(hover:hover) and (pointer:fine)').matches,OFW=KEYB,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Daten ---------- */
 const TH={
