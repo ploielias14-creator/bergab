@@ -6,7 +6,7 @@ SL.yd={n:'Deck',o:[['Serie'],['Breit',60],['Schmal',50]]};SL.ya={n:'Achsen',o:[[
 Object.assign(DEF,{yd:0,ya:0,yr:0,yg:0});
 Object.assign(MXI,{yd:['ausgewogen','steht stabil, dreht langsamer','flippt und dreht schneller'],ya:['wendig','fängt Rails früher und rutscht länger','leichter, dreht schneller'],yr:['schnell auf Beton','leise, rollt auch auf Wegen gut','leicht, für schnelle Flips'],yg:['schlicht','mit Streifen in der Zweitfarbe','mit deinem Schriftzug','zwei Farbflächen']});
 /* Trick je Eingabe, wie SCM beim Scooter */
-const SBM=[38,43,48,44,37,42,39,40,49, 45,47,51,53,46,50,41,52,54],WTB=Array(9).fill(30),sMap=()=>BRD?SBM:SCM;
+const SBM=[38,43,48,44,37,42,39,40,49, 45,47,51,53,46,50,41,52,54],WTB=Array(9).fill(30),sMap=()=>BRD===3?SIM:BRD===2?SNM:BRD?SBM:SCM;
 /* Umdrehungen je Durchgang: flach drehen (Shove-it), um die Längsachse (Flip), über Nose und Tail. Von hinten gesehen dreht der Kickflip gegen den Uhrzeigersinn, der Heelflip mit ihm */
 const SKF={37:[0,-1,0],38:[0,1,0],39:[-.5,0,0],40:[.5,0,0],41:[-1,0,0],42:[-.5,-1,0],43:[.5,1,0],44:[-1,-1,0],45:[1,1,0],46:[.5,-1,0],47:[-.5,1,0],48:[0,0,-1]};
 /* Antippen macht einen ganzen Flip, halten dreht weiter. skp: wie weit der laufende Trick ist, skc: welcher, skb: Board steht verkehrt herum */

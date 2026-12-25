@@ -49,7 +49,7 @@ const mNeon=[];
 function mStand(){for(const s of mSt){const o=SHOP.find(o=>o.mx===s.cl);mBt=s.cl;TRY={...vLook({}),...o.l,mm:2};buildBiker();spawn(-790,0);joint.on=0;pose(0);const c=root.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);c.visible=true;const g=s.G=new THREE.Group;g.add(c);g.position.set(s.x,s.y,s.z);g.rotation.y=s.a;g.traverse(o=>{if(o.isMesh)o.castShadow=true});OG.add(g)}mBt=0;TRY={}}
 const mBild=dt=>{for(const s of mSt)if(s.G){s.G.visible=Math.hypot(s.x-CA.position.x,s.z-CA.position.z)<150;if(s.G.visible)s.G.rotation.y+=dt*.25}};
 /* ---------- Leihen ---------- */
-const mWeg=()=>{if(!LEI)return;LEI=null;buildBiker()};
+const mWeg=()=>{if(!LEI||LEI.mx>9&&snZ)return;LEI=null;buildBiker()};
 function mSpot(p){const t=OTR[p.t],D=MKL[p.cl],b=S.ow.rd[t.n],own=mxTy()===p.cl,o=SHOP.find(o=>o.mx===p.cl);mode='pause';hush();$('oa').hidden=true;oBt='';
  const los=()=>{oRun=null;mR=null;buildBiker();const l=t.en?1:t.len-9,[x,,z,a]=mAt(t,l,0);oAt(x,z,a);pose(0);oLast=[x,z,a];B.safe=.6;oGo();pop(t.n);toast(t.en?'Folge dem Schotterweg bis zum Zieltor oben':'Die Zeit läuft, sobald du durch das Tor fährst')};
  card(`<h2>${t.n}</h2><p>Klasse <b>${D.n}</b></p><p>${t.en?'Bis zum Ziel':'Eine Runde'} <b>${num(t.len)} m ${t.as?'Asphalt':'Dreck'}</b></p><p>Bestzeit <b>${b?fmt(b):'noch keine'}</b></p><small>${o.i[0].toUpperCase()+o.i.slice(1)}. ${isS(p.cl)?(KEYB?'Mit W anstoßen. Leertaste halten, wenn es in den Wellen bergab geht, das pumpt dich schneller.':'Stick nach oben stößt an. Hop halten, wenn es in den Wellen bergab geht, das pumpt dich schneller.'):KEYB?'Gas ist W, Bremse ist S.':'Stick nach oben ist Gas, nach unten Bremse.'}${LEI?' Du fährst gerade eine Leihmaschine.':''}</small>`,

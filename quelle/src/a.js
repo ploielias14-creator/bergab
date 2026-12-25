@@ -36,7 +36,12 @@ TH.sprung={...TH.sommer};TH.forst={top:'#5f93a8',hor:'#dbe6cf',sun:'#fff2c8',amb
 TR.push({n:'Der Riesensprung',l:'ein Sprung',c:'#8a3ffc',th:'sprung',seed:311,d:.9,len:560,t:40,p:6000,mega:'1',giga:1,eins:1});
 /* Singleline: schmaler Pfad durch dichten Wald, nur Wurzeln und Steine. w Wurzelteppich, s Steinfeld, t Wurzeltreppe, f große Felsen am Rand, k Kehre */
 TR.push({n:'Singleline',l:'technisch',c:'#5b7f2b',th:'forst',seed:419,d:.7,len:1300,t:112,p:3000,sgl:'wkswtfkwstkfwskttwfkswtkfs'});
-const EVA=13,EVB=28,ORD=[0,1,4,2,5,11,7,6,8,9,10,3];
+/* Schnee: wd macht die Bahn breiter, sn heißt Schnee. c Carving-Kurven, g Riesenslalom, r Wellen, 0 bis 2 Kicker, d Wechte, h Schuss, b Box */
+Object.assign(TH,{glet:{top:'#1766bd',hor:'#d3e6f6',sun:'#fff3da',amb:.62,dir:.8,g:['#dbe6f5','#c3d3ea','#eef5ff'],trail:['#eef4fc','#d5e1f2'],m:['#5f82aa','#93b0cf','#ffffff'],pine:['#2c6a4c','#1f4f39'],rock:'#77828f',tuft:'#e6f0ff',dust:'#ffffff',sn:1},
+ spark:{top:'#33408f',hor:'#ffbf9c',sun:'#ffcfa0',amb:.6,dir:.8,g:['#cfd2ec','#b3b8dc','#efe6f2'],trail:['#e6e2f2','#cbc9e4'],m:['#6a6aa0','#a08fb8','#ffe6da'],pine:['#275a52','#1c4340'],rock:'#77758c',tuft:'#eadff2',dust:'#fff4ee',sn:1}});
+TR.push({n:'Gletscherpiste',l:'breit',c:'#2b9fd8',th:'glet',seed:523,d:.5,len:1700,t:128,p:12000,snow:'cgr0hcdg1crcgh2',wd:5,sn:1});
+TR.push({n:'Snowpark',l:'Kicker',c:'#7a5cff',th:'spark',seed:541,d:.6,len:1450,t:112,p:18000,snow:'0br1b12bcr0b212',wd:4,sn:1});
+const EVA=13,EVB=28,ORD=[0,12,13,1,4,2,5,11,7,6,8,9,10,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
 try{const n=localStorage.getItem('bergab3d'),o=n||localStorage.getItem('bergab1');if(o){const p=JSON.parse(o);if(!n)p.best={};S=Object.assign(S,p)}}catch(e){}
@@ -49,7 +54,7 @@ const save=()=>{try{localStorage.setItem('bergab3d',JSON.stringify(S))}catch(e){
 
 /* ---------- Strecke: Mittellinie in Metern, u = Abstand nach links ---------- */
 class World{
- constructor(t){this.t=t;this.r=rnd(t.seed||Date.now()&1e6);this.ph=this.r()*50;this.X=[];this.Z=[];this.A=[];this.K=[];this.Y=[];this.M=[];this.ramps=[];this.ob=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.bst=[];
+ constructor(t){this.t=t;this.wd=t.wd||0;this.sn=t.sn?1:0;this.r=rnd(t.seed||Date.now()&1e6);this.ph=this.r()*50;this.X=[];this.Z=[];this.A=[];this.K=[];this.Y=[];this.M=[];this.ramps=[];this.ob=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.bst=[];
   this.x=this.z=this.a=this.y=0;this.sl=-.12;this.last='';this.near=[];
   this.seg(30,0,-.2);
   if(t===TR[0]){this.hints=KEYB?[[4,'A und D lenken, S bremst'],[34,'Baumstamm! Leertaste für Hop'],[74,'W A S D: Flip oder Spin. Bei Grün loslassen'],[54,'Leertaste halten, an der Kante loslassen: Pop'],[128,'In der Luft Pfeiltaste halten: Trick, mit Q dazu noch neun mehr']]:[[4,'Linker Daumen: lenken, nach unten bremsen'],[34,'Baumstamm! Rechts tippen für Hop'],[74,'Links ziehen: Flip oder Spin. Bei Grün loslassen'],[54,'Rechts halten, an der Kante loslassen: Pop'],[128,'In der Luft rechts wischen und halten: Trick, vom Plus-Knopf aus noch neun mehr']];
@@ -62,6 +67,7 @@ class World{
    if(k>='0'&&k<='2'){this.seg(10,0,-.4);this.jump('big',.7,+k)}
    this.seg(6,0,-.3)}}
   else if(t.park){this.hints=[[4,KEYB?'Leertaste vor der Kante halten: mehr Pop':'Hop vor der Kante halten: mehr Pop'],[40,'Große Sprünge: Zeit für Flips und Corks']];t.park.forEach((z,i)=>{this.cp.push(this.n);if(i&&i%3===0){const g=Math.abs(this.a)>.3?-Math.sign(this.a):i%2?1:-1;const n=this.n;this.seg(46,g/58,-.26);this.ob.push({t:'arrow',s:n+17,u:-g*8.5,g})}this.seg(22+z*5,0,-.42);this.jump('big',.6,z);this.seg(6,0,-.2)})}
+  else if(t.snow)this.schnee(t.snow);
   else if(t.sgl)this.single(t.sgl);
   else if(t.mega){for(const k of t.mega)t.giga?this.giga(k):this.mega(k);
    /* Fahnen an jeder Kante, weiße Linien auf der Landung zeigen das Ziel, Zuschauer an den dicksten Sprüngen */
@@ -109,6 +115,17 @@ class World{
   this.po={s:this.n+2,u:-9.2};this.dec.push({t:'portal',...this.po});for(const x of[4,9,14,19,24])for(const u of[-3,0,3])this.ob.push({t:'coin',s:lip+XE+TL+x*2,u,f:null});
   const e=S.ej;this.hints=[[4,'Nur ein Sprung: Je schneller du bist, desto weiter fliegst du'],[46,MXB?'Vollgas: ganz weit. Bremsen: kürzer':KEYB?'W halten: ganz weit. S bremst für einen kurzen Flug':'Stick nach oben: ganz weit. Nach unten: kürzer'],...(e?[[92,'Dein Rekord: '+e[0]+' Meter']]:[]),[Math.round(lip+XE+TL*.5),'Rechts neben dem Ziel: Portal nach oben']];
   for(const g of[-1,1])for(let j=0;j<10;j++)this.dec.push({t:'fan',s:lip-16+j*2.6+(j*7%3)*.6,u:g*(16+(j*5%4)*.7),k:j+(g+1)*5,g})}
+ /* Breite Piste im Schnee */
+ schnee(P){const r=this.r,A=8.5+this.wd,L=this.t.len-30;let g=1,i=0;this.hints=[[4,KEYB?'A und D: auf die Kante und durch die Kurve ziehen':'Links ziehen: auf die Kante und durch die Kurve ziehen'],[40,this.wd>4?'Fahr durch die Tore, jedes Tor in Folge zählt mehr':KEYB?'Leertaste vor der Kante halten, dann loslassen: mehr Pop':'Hop vor der Kante halten, dann loslassen: mehr Pop']];
+  while(this.n<L){const k=P[i++%P.length],n=this.n;this.cp.push(n);
+   if(k==='c'){g=Math.abs(this.a)>.35?-Math.sign(this.a):-g;const R=mix(62,48,r());for(const z of[1,-1,1]){const m=this.n;this.seg(z>0&&m===n?46:64,z*g/R,-.27);this.ob.push({t:'arrow',s:m+20,u:-z*g*A,g:z*g})}this.coins(n+16,7,q=>g*2.4*Math.sin(q*PI))}
+   if(k==='g'){/* Riesenslalom: abwechselnd rechts und links */const N=8;this.seg(18+N*23,0,-.29);for(let j=0;j<N;j++)this.ob.push({t:'tor',s:n+20+j*23,u:(j%2?-1:1)*mix(2.6,3.9,r()),w:2.3,k:j,n:N})}
+   if(k==='r'){this.seg(4*11+18,0,-.26);this.ramps.push({s:n+7,e:n+7+44,w:3.6+this.wd,dirt:1,p:x=>.55*(1-Math.cos(x/11*TAU))})}
+   if(k==='h')this.seg(70,0,-.48);
+   if(k==='d'){/* Wechte über die halbe Bahn, unten steil */const h=2.4;this.seg(14,0,-.14);const s=this.n;this.seg(18,0,-.16);this.seg(34,0,-.52);this.ramps.push({s,e:s+16,w:3.4+this.wd,dirt:1,p:x=>h*ss(0,13,x)})}
+   if(k==='b'){this.seg(16,0,-.24);const s=this.n;this.seg(34,0,-.17);for(const[u,h,B1]of[[-3.4,.5,.62],[0,.62,.5],[3.4,.4,.8]])this.ramps.push({s:s+(u?3:0),e:s+(u?3:0)+(u?17:20),w:B1,u,wood:1,box:1,c:u>0?['#ff7a3c','#ff7a3c','#e9edf2']:u<0?['#2f9ae0','#2f9ae0','#e9edf2']:['#ffd21f','#ffd21f','#e9edf2'],p:x=>h*ss(0,3,x)})}
+   if(k>='0'&&k<='2'){this.seg(16,0,-.42);const z=this.ramps.length;this.jump('big',.6,+k);for(const q of this.ramps.slice(z))q.w+=q.wood?1.2:2.2,q.wood=0,q.dirt=1,q.kik=1}
+   this.seg(8,0,-.24)}}
  /* Schmaler Waldpfad. Die Richtung pendelt um geradeaus, damit sich der Pfad nie selbst kreuzt */
  single(P){const r=this.r,k9=(w,R)=>{/* Kurve um w Bogenmaß mit Radius R */const L=Math.round(Math.abs(w)*R/.72);this.seg(L,Math.sign(w)/R,-.17);return L},weg=(lo,hi)=>{const g=Math.abs(this.a)>.25?-Math.sign(this.a):r()<.5?1:-1;return g*mix(lo,hi,r())},pt=m=>{this.X.push(this.x);this.Z.push(this.z);this.A.push(this.a);this.K.push(0);this.Y.push(this.y);this.M.push(this.sl);this.x+=Math.sin(this.a);this.z+=Math.cos(this.a);const o=this.sl;this.sl=m;this.y+=(o+m)/2};
   this.sgl=1;this.hints=[[4,'Schmaler Pfad: nur Wurzeln und Steine'],[36,KEYB?'S bremst vor engen Kurven, Leertaste hebt dich über Felsen':'Stick nach unten bremst vor engen Kurven, Hop hebt dich über Felsen']];let nr=0;
@@ -170,7 +187,7 @@ class World{
  at(s){s=clamp(s,0,this.n-1.01);return s}
  lerp(A,s){s=this.at(s);const i=s|0;return mix(A[i],A[i+1],s-i)}
  y0(s){s=this.at(s);const i=s|0,t=s-i,a=this.Y[i],b=this.Y[i+1],m=this.M[i],n=this.M[i+1],q=t*t,c=q*t;return(2*c-3*q+1)*a+(c-2*q+t)*m+(3*q-2*c)*b+(c-q)*n}
- lat(s,u){const v=Math.max(0,Math.abs(u)-/* breite, glatte Landung */(this.lip?10*ss(this.lip-6,this.lip+14,s):0)),e=ss(4,17,v),k=this.lerp(this.K,s)*50,o=-u*Math.sign(k),p=this.ph;
+ lat(s,u){const v=Math.max(0,Math.abs(u)-/* breite, glatte Landung */(this.lip?10*ss(this.lip-6,this.lip+14,s):this.wd)),e=ss(4,17,v),k=this.lerp(this.K,s)*50,o=-u*Math.sign(k)-this.wd,p=this.ph;
   if(this.sgl){/* Pfad liegt etwas eingegraben, in Kehren baut sich außen eine kleine Kurve auf */const w=Math.abs(u),K=Math.min(1,Math.abs(this.lerp(this.K,s))*24),i=u*this.lerp(this.K,s);return ss(1.1,2.2,w)*.16+ss(2.4,16,w)*(1.7*Math.sin(s*.055+u*.12+p)+1.1*Math.sin(s*.1-u*.19+p*2))+Math.max(0,w-3)*.1*(1+1.3*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,w-30)*.9+(i<0?K*.75*(ss(.3,1.7,w)-ss(2.2,4,w)):0)}
   return e*(1.9*Math.sin(s*.055+u*.12+p)+1.3*Math.sin(s*.1-u*.19+p*2))+Math.max(0,v-5)*.09*(1+1.4*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,v-33)*.95+Math.min(1,Math.abs(k))*1.75*(ss(.8,4.4,o)-ss(5,7.6,o))}
  T(s,u){return this.y0(s)+this.lat(s,u)}
@@ -186,7 +203,8 @@ const TN=['Tailwhip','Barspin','Superman','No Hander','Whip','No Footer','Tablet
  /* Whip-Arten: Whip halten und den Lenk-Stick nach oben oder unten drücken */'Turndown','Racer Whip',
  /* nur mit dem Scooter */'Bri Flip','Heelwhip','Deck Grab','Rewind','Buttercup','Inward Bri','X-Up','One Hander',
  /* im Wheelie oder Manual */'Einhand-Wheelie','Freihändig','One Footer','Seat Stander','High Chair','Tank Wheelie','Side Saddle','Frog','Scrape',
-  /* nur mit dem Skateboard */'Kickflip','Heelflip','Pop Shove-it','FS Shove-it','360 Shove-it','Varial Kickflip','Varial Heelflip','360 Flip','Laser Flip','Hardflip','Inward Heelflip','Impossible','Indy','Melon','Nosegrab','Tailgrab','Stalefish','Method'],WT0=28,isWT=n=>n>=28&&n<37,/* Trick je Richtung, auf dem Scooter geht nur, was ohne Sitz möglich ist */WTM=[28,32,31,33,29,34,36,35,30],WTS=[28,30,30,29,29,30,30,30,30],TNN=TN.length,isWh=q=>q===4||q===18||q===19,/* längster Name gewinnt, Racer Whip ist nicht Whip */tnI=n=>TN.reduce((b,t,i)=>n.includes(t)&&(b<0||t.length>TN[b].length)?i:b,-1);
+  /* nur mit dem Skateboard */'Kickflip','Heelflip','Pop Shove-it','FS Shove-it','360 Shove-it','Varial Kickflip','Varial Heelflip','360 Flip','Laser Flip','Hardflip','Inward Heelflip','Impossible','Indy','Melon','Nosegrab','Tailgrab','Stalefish','Method',
+  /* Snowboard und Ski */'Mute','Japan','Crail','Seatbelt','Roast Beef','Rocket Air','Chicken Salad','Taipan','Shifty','Stiffy','Canadian Bacon','Nuclear','Safety','Truck Driver','Octograb','Spread Eagle','Daffy','Backscratcher','Iron Cross','Twister','Mule Kick','Cossack','Zudnik','Blunt'],WT0=28,isWT=n=>n>=28&&n<37,/* Trick je Richtung, auf dem Scooter geht nur, was ohne Sitz möglich ist */WTM=[28,32,31,33,29,34,36,35,30],WTS=[28,30,30,29,29,30,30,30,30],TNN=TN.length,isWh=q=>q===4||q===18||q===19,/* längster Name gewinnt, Racer Whip ist nicht Whip */tnI=n=>TN.reduce((b,t,i)=>n.includes(t)&&(b<0||t.length>TN[b].length)?i:b,-1);
 /* BT: ein Bot fährt gerade für Wischi, LND: was zuletzt gelandet wurde */let BT=null,LND=null;
 let W,B,mode='menu',cur=TR[0],time=0,score=0,got=0,crashes=0,flow=0,endT=0,T=0,ck=0;
 const IN={mn:0,set:0,x:0,y:0,h:0,dir:-1,buf:0,amt:1,cg:0,ch:0,pw:0};
@@ -249,7 +267,7 @@ const airStart=(vy,h)=>{B.ab9=B.s;B.wz1=Math.abs(B.st)>.2?-Math.sign(B.st):1;B.t
 /* Manual wie auf dem echten Bike: erst kurz mit der Brust zum Lenker und vorne einfedern, dann die Hüfte mit langen Armen nach hinten unten werfen. Oben steht das Bike auf dem Kipppunkt und will nach vorne oder hinten fallen.
    S schiebt die Hüfte weiter nach hinten, W holt sie wieder vor. Zu weit hinten holt die Hinterradbremse es zurück, wer dann noch S hält, fällt nach hinten. Beim Motorrad hebt das Gas und S bremst.
    mt Zeit seit dem Ansatz, mn Zeit in der Balance, mw Winkel, mo Drehtempo, mp Vorspannen, mb Hüfte hinten */
-const mKP=()=>(MXB?.78:BRD?.27:.5)+B.tw[36]*(MXB?.42:.3),MVOR=.17;
+const mKP=()=>(MXB?.78:BRD>1?.2:BRD?.27:.5)+B.tw[36]*(MXB?.42:.3),MVOR=.17;
 function manual(dt){const MKP=mKP(),on=IN.mn&&!B.ap&&!BT&&!B.done&&!B.fk,q=B.mw||0;if(!IN.mn)B.mz=0;let ph=0;
  if(on&&B.g&&!B.mz&&(B.mt?B.v>1.6:B.v>2.6)){B.mt=(B.mt||0)+dt;B.ma=0;ph=B.mt<MVOR?1:2;if(B.mt===dt)B.sv-=2.2}
  else if(B.mt&&(!on||B.mz||B.g||(B.ma=(B.ma||0)+dt)>.22))mEnde();
@@ -263,11 +281,11 @@ function manual(dt){const MKP=mKP(),on=IN.mn&&!B.ap&&!BT&&!B.done&&!B.fk,q=B.mw|
  const z=(k,t,s)=>B[k]=(B[k]||0)+(t-(B[k]||0))*Math.min(1,dt*s);z('mp',ph===1?1:0,ph===1?20:12);z('mb',ph===2?1:0,ph===2?16:7)}
 /* ---------- Tricks im Wheelie ----------
    Solange das Vorderrad oben ist, wählt dieselbe Richtung wie in der Luft eine andere Haltung. wl9 merkt sich die Tricks mit ihrer Zeit, wd9 die Meter, wc9 die gefahrene Drehung */
-function wTrick(dt){if(!B.wl9){B.wl9=[];B.wd9=B.wc9=0;B.wp9=B.ph}B.wd9+=B.v*dt;B.wc9+=wrap(B.ph-B.wp9);B.wp9=B.ph;const n=B.mu&&IN.h&&IN.dir>=0?(BRD?WTB:SCO?WTS:WTM)[IN.dir%9]:-1;if(n!==B.tr){B.tr=n;B.tt=0;if(n>=0){snd('whoosh');if(!B.wl9.some(q=>q[0]===n))B.wl9.push([n,0])}}
+function wTrick(dt){if(!B.wl9){B.wl9=[];B.wd9=B.wc9=0;B.wp9=B.ph}B.wd9+=B.v*dt;B.wc9+=wrap(B.ph-B.wp9);B.wp9=B.ph;const n=B.mu&&BRD<2&&IN.h&&IN.dir>=0?(BRD?WTB:SCO?WTS:WTM)[IN.dir%9]:-1;if(n!==B.tr){B.tr=n;B.tt=0;if(n>=0){snd('whoosh');if(!B.wl9.some(q=>q[0]===n))B.wl9.push([n,0])}}
  if(n>=0){B.tt+=dt;if(B.tw[n]>.6)B.wl9.find(q=>q[0]===n)[1]+=dt}
  /* Scrape: das Heck schleift über den Boden */if(B.tw[36]>.7&&B.mw>mKP()-.25){if(Math.random()<dt*40)puff(1,1.4);if(AC&&!S.mute&&mode==='play'&&(B.wk9=(B.wk9||0)-dt)<0){B.wk9=.08;noise(1500+Math.random()*500,.12,.12,900,4)}}}
 function mEnde(){const L9=(B.wl9||[]).filter(q=>q[1]>.25),c9=Math.floor(Math.abs(B.wc9||0)/TAU+.08);if(isWT(B.tr))B.tr=-1;if(B.mn>.6&&mode==='play'){const p=Math.round((CO?coFak(['Manual'],1):1)*(B.mn*22*(1+flow)*(1+L9.length*.3)+L9.reduce((a,q)=>a+12+q[1]*(q[0]===28||q[0]===30?8:15),0)+c9*30))*10,w=MXB?'Wheelie':'Manual';task('manual',B.mn);score+=p;flow=Math.min(1,flow+p/3500);kette(p);for(let i=1;i<L9.length;i++)kette(0);pop([w+' '+B.mn.toFixed(1).replace('.',',')+' s',...(c9?[(c9>1?c9+'x ':'')+'Circle']:[]),...L9.map(q=>TN[q[0]])].join(' + '));pop('+'+num(p),1);if(L9.length)LND={n:[w,...L9.map(q=>TN[q[0]])].join(' + '),p};if(B.wd9>(S.ow.wh||0)){S.ow.wh=Math.round(B.wd9)}cWhee(L9,c9,B.mn,B.wd9)}B.wl9=null;B.mt=B.mn=B.mu=B.mo=B.mq=0}
-function step(dt){T+=dt;kTick(dt);sTon();IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.cg=0}else for(const o of W.ob)if((o.t==='log'||o.t==='rock'&&Math.abs(o.u-B.u)<1.1)&&o.s>B.s&&o.s-B.s<B.v*.12+.5){release();break}}W.scan(B.s);if(W.po&&poTick())return;
+function step(dt){T+=dt;kTick(dt);sTon();snTick(dt);if(W.sn)snBox(dt);IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt;if(!B.g){if(B.air>.1)IN.cg=0}else for(const o of W.ob)if((o.t==='log'||o.t==='rock'&&Math.abs(o.u-B.u)<1.1)&&o.s>B.s&&o.s-B.s<B.v*.12+.5){release();break}}W.scan(B.s);if(W.po&&poTick())return;
  B.sv+=(-B.sq*210-B.sv*15.5)*dt;B.dw+=(((B.g&&!B.done&&!B.mt?Math.max(0,-IN.y-.3)*(B.v>1?.24:0)-Math.max(0,IN.y)*.05:0)-B.dv)*190-B.dw*17)*dt;B.dv=clamp(B.dv+B.dw*dt,-.24,.24);B.sq=clamp(B.sq+B.sv*dt,-.38,.2);B.rev*=1-Math.min(1,dt*7);
  if(B.dead){B.dead+=dt;const gy=W.H(B.s,B.u);for(const c of[B.cb,B.cr]){c.v.y-=G*dt;c.p.addScaledVector(c.v,dt);const a=W.lerp(W.A,B.s),d=(c.p.x-B.P.x)*Math.sin(a)+(c.p.z-B.P.z)*Math.cos(a),l=(c.p.x-B.P.x)*Math.cos(a)-(c.p.z-B.P.z)*Math.sin(a),f=W.H(B.s+d,B.u+l)+(c===B.cr?.05:.1);c.a+=c.r*dt;if(c.p.y<f){c.p.y=f;c.v.y=Math.abs(c.v.y)*.35;c.v.x*=.8;c.v.z*=.8;c.r*=.8}}
   if(B.dead>(B.fall?B.fall:1.6)){B.fall=0;if(W.open)return W.back();if(ckZu())return;if(!cur.len&&mode==='play')return finish();let c=8;for(const q of W.cp)if(q<B.s-1)c=q;spawn(Math.max(8,c-5),cur.mega?16:8)}return}
@@ -279,15 +297,15 @@ function step(dt){T+=dt;kTick(dt);sTon();IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt
  if(B.gr)return sGrind(dt);manual(dt);const pk9=W.open&&sIn(B.u,B.s);if(!pk9||!B.g)B.mk=null;if(B.g){/* Nach der Landung kommt das Tempo vom Absprung zurück */if(B.vr>0){const q=Math.min(B.vr,dt*5);B.v+=q;B.vr-=q}const h=H(0),m1=(h-H(-.35))/.35,m2=(H(.35)-h)/.35,/* senkrechte Kanten zählen nicht als Rampe */m=pk9?sBod(dt):Math.abs(m1)>1.6?Math.abs(m2)>1.6?0:m2:Math.abs(m2)>1.6?m1:(m1+m2)/2;
   /* Tempo-Streifen */for(const p of W.bst)if(B.s>p.s&&B.s<p.e&&!B.done){if(p.eins){/* Wer Gas gibt, wird schneller, wer bremst, bleibt langsam. Ohne beides wird es ein mittlerer Flug */const g=MXB?mxGas()>.3:IN.y>.3,z=IN.y<-.3?EVA+.6:g?EVB:20;B.v+=clamp(z-B.v,-14*dt,(B.v<EVA?17:B.s>W.lip-32?11:6)*dt)}else B.v+=clamp(p.v-B.v,-24*dt,17*dt);if(!p.an){p.an=1;setTimeout(()=>p.an=0,1500);if(mode==='play'){snd('whoosh');buzz(25)}}}
   const br=B.done?1:B.mt?0:Math.max(0,-IN.y-.3)/.7,x=Math.abs(IN.x)>.12?clamp(IN.x*[.72,1,1.35][S.set.steer],-1.2,1.2):0,dr=br>.15&&Math.abs(x)>.35&&B.v>5;B.st+=(x-B.st)*Math.min(1,dt*7.5);
-  const off=W.open?W.off(B.s,B.u):W.lip&&B.s>W.lip?ss(13,15,Math.abs(B.u)):W.sgl?ss(1.5,3.2,Math.abs(B.u)):ss(4,6.5,Math.abs(B.u));
-  /* Motocross: Schub kommt nur vom Gas, sonst bremst der Motor */const gas=MXB?mxGas():0;B.v+=(-G*m/(1+m*m)-(MXB?BS.dg:.0115)*B.v*B.v-.28-off*B.v*(MXB?BS.of:SCO===2?.05:SCO?look().yr===1?.18:.26:.16)-(MXB&&!B.done?(1-gas)*Math.min(1.6,B.v*.25):0)+(B.done?0:MXB?(m<1?1:0)*(1-Math.min(1,br*3))*Math.min(BS.ac,gas*21*BS.kr*Math.max(0,1-B.v/(BS.sp*16.5*(god('fast')?1.35:1)+flow*3))):(B.mt?0:4+Math.max(0,IN.y)*2.6+flow*2)*(1-Math.min(1,br*3))*(B.fk?.45:god('fast')?2.2:1)*Math.max(0,1-B.v/((god('fast')?25:16.5*BS.sp)+flow*3))*(W.open?IN.y>.15&&m<(pk9?.2:1)?1.55*IN.y*(SCO?/* Schub nur, solange der Fuß drückt */(SCO===2?.85:.66)*sW('san')*(B.pk?sDruck():.6):1):0:1))-br*(dr?4:8.2-off*2.5))*dt;/* In der Oberwelt darf man anhalten, dort rollt nichts von allein zurück */if(W.open){if(B.v<0||B.v<.6&&IN.y<=.15&&Math.abs(m)<.3)B.v=0}else if(B.v<(B.done||MXB?0:2))B.v=B.done||MXB?0:2;
+  const off=W.open?W.off(B.s,B.u):W.lip&&B.s>W.lip?ss(13,15,Math.abs(B.u)):W.sgl?ss(1.5,3.2,Math.abs(B.u)):ss(4+W.wd,6.5+W.wd,Math.abs(B.u));
+  /* Motocross: Schub kommt nur vom Gas, sonst bremst der Motor */const gas=MXB?mxGas():0;B.v+=(-G*m/(1+m*m)-(MXB?BS.dg:.0115)*B.v*B.v-.28-off*B.v*(MXB?BS.of:BRD>1?aufS()?.035:.12:SCO===2?.05:SCO?look().yr===1?.18:.26:.16)-(MXB&&!B.done?(1-gas)*Math.min(1.6,B.v*.25):0)+(B.done?0:MXB?(m<1?1:0)*(1-Math.min(1,br*3))*Math.min(BS.ac,gas*21*BS.kr*Math.max(0,1-B.v/(BS.sp*16.5*(god('fast')?1.35:1)+flow*3))):(B.mt?0:4+Math.max(0,IN.y)*2.6+flow*2)*(1-Math.min(1,br*3))*(B.fk?.45:god('fast')?2.2:1)*Math.max(0,1-B.v/((god('fast')?25:16.5*BS.sp)+flow*3))*(W.open?IN.y>.15&&m<(pk9?.2:1)?1.55*IN.y*(SCO?/* Schub nur, solange der Fuß drückt */(SCO===2?.85:.66)*sW('san')*(B.pk?sDruck():.6):1):0:1))-br*(dr?4:8.2-off*2.5))*dt;/* In der Oberwelt darf man anhalten, dort rollt nichts von allein zurück */if(W.open){if(B.v<0||B.v<.6&&IN.y<=.15&&Math.abs(m)<.3)B.v=0}else if(B.v<(B.done||MXB?0:2))B.v=B.done||MXB?0:2;
   let w=-B.st*BS.tu*Math.min(W.open?Math.max(.42,B.v/5):B.v/5,(14.5-off*4+Math.min(1,Math.abs(K)*50)*5)*(MXB?mAsph()?BS.gr:BS.gd:1)/Math.max(4,B.v))*(dr?1.75:1);
   if(!x&&!W.open&&(B.ap||B.done)){const tg=A-clamp(B.u*.055,-.35,.35);w+=clamp(wrap(tg-B.ph)*2.2,-1.2,1.2)+K*B.v*.75}/* Es lenkt nur der Fahrer, keine Strecke zieht ihn an. Den Trail halten nur Bots und das Ausrollen im Ziel */
   B.yaw+=w*dt;let sl=wrap(B.yaw-B.ph);if(Math.abs(sl)>.95){sl=clamp(sl,-.95,.95);B.yaw=B.ph+sl}B.ph+=sl*(dr?2.4:Math.abs(sl)>.3?5:11)*dt;if(!dr)B.yaw-=sl*3*dt;
   if(Math.abs(sl)>.28&&B.v>5){B.dr+=dt;B.v-=Math.abs(sl)*3*dt;if(Math.random()<.35)puff(1,1.2)}else if(B.dr){if(B.dr>.4){if(mode==='play')task('drift',B.dr);const p=Math.round(B.dr*20*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);pop('Drift');pop('+'+num(p),1)}B.dr=0}
   B.rol+=(clamp(w*B.v/G*.8,-.85,.85)-(pk9?Math.atan(B.mc||0):0)-B.rol)*Math.min(1,dt*9);B.pit+=wrap(Math.atan(m)-B.pit)*Math.min(1,dt*20);
   if(B.fk){B.fd+=dt;if(Math.abs(IN.y)<.3)B.fn=0;if(IN.y>.6&&!B.fn&&!B.done){/* Stick nach oben: zurückdrehen */B.fk=0;B.rev=(B.st<0?-1:1)*PI;B.v*=.95;puff(8,1.5);fakieEnd()}}
-  B.pk=!MXB&&!B.done&&!B.mt&&br<.2&&(B.fk||B.v<(SCO?SCO===2?10.5:9:IN.y>.4?15:10.5)&&(!pk9||Math.abs(m)<.2)&&(!W.open||IN.y>.15)&&Math.abs(B.st)<.6&&!IN.cg&&!W.near.some(r=>r.lip&&r.s+r.lip>B.s&&r.s-B.s<4))?1:0;if(SCO&&W.open&&IN.cg&&IN.ch<1.2&&m<-.08&&!B.done)B.v+=2.4*dt;/* im Gefälle ducken pumpt */if(B.pk)B.ped+=(B.fk?-1.2:2.5+B.v*.45)*dt;B.ws=B.fk?-1:1;B.wh+=B.ws*B.v*dt/.36;
+  B.pk=!MXB&&BRD!==2&&!B.done&&!B.mt&&br<.2&&(B.fk&&BRD<2||B.v<(BRD===3?7.5:SCO?SCO===2?10.5:9:IN.y>.4?15:10.5)&&(!pk9||Math.abs(m)<.2)&&(!W.open||IN.y>.15)&&Math.abs(B.st)<.6&&!IN.cg&&!W.near.some(r=>r.lip&&r.s+r.lip>B.s&&r.s-B.s<4))?1:0;if(SCO&&W.open&&IN.cg&&IN.ch<1.2&&m<-.08&&!B.done)B.v+=2.4*dt;/* im Gefälle ducken pumpt */if(B.pk)B.ped+=(B.fk?-1.2:2.5+B.v*.45)*dt;B.ws=B.fk?-1:1;B.wh+=B.ws*B.v*dt/.36;
   if(pk9&&sKante(m,dt)){}else if(IN.buf>0&&!B.done){IN.buf=0;airStart(B.v*m+((W.open?oKan(B.u,B.s):cur.mega&&W.near.some(r=>r.lip&&B.s>r.s+1&&B.s<r.s+r.lip+1))?1.5+IN.pw*1.3:SCO&&W.open?3.7+IN.pw*2.5:5+IN.pw*1.9)*(SCO?sW('sho'):1),1);IN.pw=0;B.y+=.03;B.pop=1;B.sv+=2.5;snd('hop')}
   else if(!(pk9&&B.qz)&&(m2-m1)/.35*B.v*B.v<-G*1.6&&B.v>3){airStart(B.v*(Math.abs(m1)>1.6?m:m1),0);B.pop=0}
  }else{B.air+=dt;B.pk=0;B.vy-=G*dt;if(B.vt)B.v+=(B.vt-B.v)*Math.min(1,dt*6);else B.v-=.0035*B.v*B.v*dt;B.wh+=B.ws*B.v*dt/.36;
@@ -314,6 +332,7 @@ function step(dt){T+=dt;kTick(dt);sTon();IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt
  for(const o of W.ob){if(o.hit||o.s<B.s-3||o.s>B.s+3)continue;const ds=Math.abs(o.s-B.s),du=Math.abs((o.u||0)-B.u);
   if(o.t==='coin'){if(ds<1.1&&du<1.3&&Math.abs((o.f??W.H(o.s,o.u)+.9)-B.y-.8)<1.6){o.hit=1;if(o.mesh)o.mesh.visible=false;got++;score+=10;if(mode==='play')task('coin',1);snd('coin')}}
   else if(o.t==='ring'){if(Math.abs(B.s-o.s)<.8&&Math.hypot(du,B.y+.9-o.f)<o.r){o.hit=1;if(mode==='play'){const p=Math.round(100*(1+flow))*5;score+=p;got+=5;flow=Math.min(1,flow+.12);pop('Feuerring');pop('+'+num(p)+' und 5 Ritzel',1);snd('coin');puff(20,4,1)}}}
+  else if(o.t==='tor'){if(ds<.8||B.s>o.s){const ok=du<o.w-.05&&ds<1.6,st=Math.abs(du-o.w)<.32&&B.y-W.T(o.s,o.u)<1.2;if(st&&!o.st){o.st=1;const m=o.pf&&o.pf[(B.u-o.u)>0?0:1];if(m){m.rotation.x=.75;setTimeout(()=>m.rotation.x=.2,260)}if(mode==='play'){snd('stein');buzz(20)}}if(ok||B.s>o.s+.9){o.hit=1;W.tk9=ok?(W.tk9||0)+1:0;if(ok&&mode==='play'){const p=Math.round(40*Math.min(8,W.tk9)*(1+flow)/10)*10;score+=p;flow=Math.min(1,flow+.04);snd('coin');pop('Tor '+W.tk9,1);pop('+'+num(p),1);if(o.k===o.n-1&&W.tk9>=o.n){score+=1000;pop('Alle Tore! +1.000')}}else if(!ok&&mode==='play')pop('Tor verpasst',1)}}}
   else if(B.safe<0&&!B.done){const up=B.y-W.T(o.s,o.u||0);if(o.t==='log'?ds<.45&&du<3.6&&up<.42:o.t==='rock'?ds<.75&&du<.85&&up<.6:o.r&&Math.hypot(ds,du)<o.r&&up<o.h){/* Die Motocross rollt über Stämme und Steine drüber */if(MXB&&(o.t==='log'||o.t==='rock')&&B.v>3){o.hit=1;B.sv-=3.4;B.v*=.9;cam.dv+=1.2;if(B.g)airStart(1.6,0);else B.vy=Math.max(B.vy,1.2);if(mode==='play'){snd('land',5);buzz(30)}continue}return crash()}}}
  if(cur.len&&B.s>W.fin&&!B.done){B.done=1;IN.x=IN.y=IN.h=0;if(mode==='play'){snd('win');pop('Ziel!');puff(50,6,1)}}
  if(B.done){endT+=dt;if(endT>2.2){if(mode==='play')finish();else begin(cur)}}

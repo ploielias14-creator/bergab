@@ -77,7 +77,7 @@ function settings(from){if(from===1)sBack=1;else if(mode==='menu')sBack=0;const 
  ['Bild',()=>sg('cam','Kamera',['Nah','Normal','Weit','Helm'])+sg('fov','Sichtfeld',['Eng','Normal','Weit'])+sg('shk','Wackeln',['Aus','Wenig','Normal'])+sw('tlt','Kamera neigt sich','Legt sich mit in die Kurve')+sg('gfx','Grafik',GF.map(g=>g.n),gq)+(OFW?sw('pot','Potato-Modus','Ganz einfache Grafik in Wheelie-Stadt und Oberwelt, läuft flüssiger'):'')+sw('fx','Effekte','Leuchten, Sonnenstrahlen, Tempo-Unschärfe und Dreck')+(OFW?sg('tz','Tageszeit in der Oberwelt',['Auto','Tag','Abend','Nacht']):'')+sg('col','Farben',['Sanft','Normal','Kräftig','Grau'])+sg('bri','Helligkeit',['Dunkel','Normal','Hell'])],
  ['Ton',()=>sw('snd','Ton','',!S.mute)+sg('vs','Geräusche',V4)+sg('vw','Wind und Reifen',V4)+sg('ms','Musik',['Aus',...STA.map(t=>t.n)],FN.ms)+sg('vm','Musik-Lautstärke',['Leise','Normal','Laut'])],
  ['Anzeige',()=>sw('ht','Punkte und Zeit')+sw('ta','Tacho','Tempo in km/h')+sw('hp','Strecke und Flow')+sw('hn','Trickname in der Luft','Zeigt auch den grünen Haken')+sw('hl','Tricks am Knopf')+sw('hh','Tipps auf der Strecke')+sw('fps','Bilder pro Sekunde')],
- ['Scooter, Board',()=>sEin(sg)]];
+ ['Scooter und Co',()=>sEin(sg)]];
  card(`<h2>Einstellungen</h2><div class="seg tb5">${T5.map((t,i)=>`<button data-q="${i}" class="${i===sTab?'sel':''}">${t[0]}</button>`).join('')}</div>`+T5[sTab][1](),[['Fertig',sEnd],['Auf Standard',()=>{Object.assign(S.set,SD);save();applySet();settings()}]]);$('over').scrollTop=y;
  $('card').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{sTab=+b.dataset.q;settings()});
  $('card').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>b.dataset.y==='s'?sichern():tour(0));

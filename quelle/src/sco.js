@@ -2,8 +2,8 @@
    Street: langes, breites Deck mit eckigem Ende (Boxed Ends), 110er Rollen, hoher T-Lenker, steiler Steuerkopf (83,5 Grad).
    Dirt: 200er Luftreifen mit Stollen, schmaleres Deck, Rohrgabel, breiter Riser-Lenker mit dreifacher Klemme.
    Er hat keinen Antrieb: W stößt mit dem hinteren Fuß an. Alles in Weltmaßen: y 0 ist der Boden, z zeigt nach vorne */
-/* SCO: 0 kein Scooter, 1 Street, 2 Dirt, 3 Skateboard. BRD ist nur beim Skateboard gesetzt */
-let SCO=0,BRD=0,DKY=.105;const isS=m=>m===7||m===8||m===9;
+/* SCO: 0 kein Scooter, 1 Street, 2 Dirt, 3 Skateboard, 4 Snowboard, 5 Ski. BRD: 1 Skateboard, 2 Snowboard, 3 Ski, sonst 0 */
+let SCO=0,BRD=0,DKY=.105;const isS=m=>m>=7;
 MKL[7]={n:'Street-Scooter',c:'#0fa3a3',el:1,cc:['','','']};MKL[8]={n:'Dirt-Scooter',c:'#c2571a',el:1,cc:['','','']};
 /* Teile zum Umbauen in der Werkstatt, sie stecken wie alle anderen im Aussehen */
 SL.zd={n:'Deck',o:[['Serie'],['Kurz',60],['Breit',90]]};SL.zl={n:'Lenker',o:[['Serie'],['Y-Bar',50],['Oversize',80]]};SL.zr={n:'Kern der Rollen',o:[['Speichen'],['Vollkern',50],['Stern',70]]};SL.zg={n:'Griptape',o:[['Streifen'],['Schwarz'],['Schriftzug',20],['Bunt',40]]};SL.zp={n:'Pegs',o:[['Ohne'],['Vorn und hinten',40]]};
@@ -13,7 +13,7 @@ Object.assign(MXI,{zd:['ausgewogen','dreht schneller, verzeiht weniger','steht s
 const SCM=[0,1,20,3,21,5,15,26,22, 23,24,2,25,6,7,9,16,27];
 /* Einstellungen für den Scooter: Stufen und ihre Faktoren. ssp Spins und Flips, swh Whips, sho Sprunghöhe, san Anstoßen, sle Lenkung, sgr Fangbereich der Grinds, sla Landung */
 const SCW={ssp:[1.15,1.6,2.1],swh:[1,1.45,1.9],sho:[.8,1,1.25],san:[.75,1,1.4],sle:[.8,1,1.3],sgr:[.7,1,1.6],sla:[.85,1,1.2]},sW=k=>SCW[k][S.set[k]??1];
-const sEin=sg=>sg('ssp','Spins und Flips',['Normal','Schnell','Extrem'])+sg('swh','Whips und Board-Flips',['Normal','Schnell','Extrem'])+sg('sho','Sprunghöhe',['Niedrig','Normal','Hoch'])+sg('san','Anstoßen',['Sanft','Normal','Stark'])+sg('sle','Lenkung',['Ruhig','Normal','Flink'])+sg('sgr','Grinds treffen',['Schwer','Normal','Leicht'])+sg('sla','Landungen',['Streng','Normal','Locker'])+'<p>Gilt für beide Scooter und das Skateboard</p>';
+const sEin=sg=>sg('ssp','Spins und Flips',['Normal','Schnell','Extrem'])+sg('swh','Whips und Board-Flips',['Normal','Schnell','Extrem'])+sg('sho','Sprunghöhe',['Niedrig','Normal','Hoch'])+sg('san','Anstoßen',['Sanft','Normal','Stark'])+sg('sle','Lenkung',['Ruhig','Normal','Flink'])+sg('sgr','Grinds treffen',['Schwer','Normal','Leicht'])+sg('sla','Landungen',['Streng','Normal','Locker'])+'<p>Gilt für beide Scooter, Skateboard, Snowboard und Ski</p>';
 function buildScooter(K){BOL={};MSP=null;mFrei();const D=SCO===2,cc=k=>COL[K[k]][1],c1=cc('fc'),c2=K.f2===K.fc?'#ffffff':cc('f2'),bc=cc('gc'),wc=cc('wc'),tc=cc('tc'),gc=cc('sc'),mt='#c8cfd6',dk='#1b1d22',gt='#16171a',r=D?.1:.0625,both=f=>[-1,1].flatMap(f),zd=K.zd|0,zl=K.zl|0,zr=K.zr|0,zg=K.zg|0,pg=K.zp|0;
  const q9=(zr===1?1.05:1)*(D?1:1);BS={get sp(){return(W&&W.open?D?.84:.68:D?.98:.95)*q9},get tu(){return(D?1.22:1.35)*(zl===1?1.07:1)*sW('sle')},sn:(D?1.04:1.12)*[1,1.07,.96][zd]*(zr===2?1.04:1),get ld(){return(D?1.16:1.08)*[1,.96,1.06][zd]*(zl===2?1.04:1)*sW('sla')}};WY=r;SWL=1;
  const ha=(D?80:83.5)*PI/180,cs=Math.cos(ha),sn=Math.sin(ha),pz=y=>HD[2]-(y-HD[1])*cs/sn,zh=D?-.335:zd===1?-.18:-.2;DKY=D?.128:.105;AX.set(0,sn,-cs);const A=[0,r,pz(r)],Rr=[0,r,zh];
