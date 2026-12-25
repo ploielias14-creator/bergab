@@ -8,6 +8,8 @@
 
 **Haus:** Küche, Schlafzimmer, Kleiderschrank und eine Werkstatt, in der das Bike am Montageständer hängt. Dort drehst du Schrauben mit dem Mausrad oder dem Finger raus und rein, tauschst Teile und spielst für jedes Teil ein eigenes Minispiel. Die Garage im Menü ist für schnelle Farben und Schriftzüge.
 
+**Nur am Computer:** Oberwelt, Wheelie-Stadt und Skatepark. Am Handy sind sie gesperrt.
+
 **Tasten am Computer:** W A S D fahren und drehen, Leertaste Hop, Pfeile Tricks, Q dazu neun weitere Tricks, H Handy, G Ragdoll, C Kamera, P Pause.
 
 Die fertige App liegt im Hauptordner, der bearbeitbare Code in `quelle/`.
