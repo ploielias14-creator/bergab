@@ -60,6 +60,7 @@ const MB=mod(new THREE.MeshStandardMaterial({vertexColors:true,envMapIntensity:.
  if(vC.y>.5){float s=fwidth(vC.w);diffuseColor.rgb*=1.-.38*(1.-smoothstep(.0012,.0012+s,abs(vC.w+.017)));vec4 t=texture2D(uN,vP.xy*3.1+vP.z*2.3),k=texture2D(uN,vec2(atan(vP.x,vP.z)*.5,vP.y*1.7+vP.x*.8));fold=(k.r*.7+t.g*.18);diffuseColor.rgb*=.86+.2*k.r+.08*t.g;if(!gl_FrontFacing)diffuseColor.rgb*=.3;}
  hB=fold*(.006+.016*vC.x);`,n:'if(vC.y>.5)normal=bmp(normal,-vViewPosition,hB*(1.-smoothstep(9.,26.,length(vViewPosition))));'});
 {const f=MB.onBeforeCompile;MB.uni={uJ:{value:null},uS:{value:new THREE.Color},uW:{value:new THREE.Vector4}};MB.onBeforeCompile=s=>{f(s);Object.assign(s.uniforms,MB.uni);s.vertexShader=s.vertexShader.replace('#include <skinning_vertex>','#include <skinning_vertex>\ntransformed+=uW.xyz*aC.x*aC.x;');s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=vR.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vR.y;')}}
+rimM(MB);
 /* Alles zu einem Netz: Haut, Hose, Trikot, dazu Hände, Schuhe und Schoner fest an ihrem Knochen */
 function skinMesh(K,rigid,cols){const N=bodyNet(K.jf,K.ho),p=[],n=[],c=[],ro=[],si=[],sw=[],ac=[],i1=[],i2=[];let o=0;
  for(const q of N.parts){const k=col(cols[q.kind]),m=q.p.length/3;for(let i=0;i<q.p.length;i++){p.push(q.p[i]);n.push(q.n[i])}for(let i=0;i<m;i++){c.push(k.r,k.g,k.b);ro.push(q.kind==='skin'?.62:.86,0)}for(let i=0;i<m*4;i++){si.push(q.si[i]);sw.push(q.sw[i]);ac.push(q.ac[i])}

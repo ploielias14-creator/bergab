@@ -17,13 +17,13 @@ i=s.rindex('</style>')
 s=s[:i]+'''
 /* Platz für Kameraausschnitt und Home-Balken */
 #hud{inset:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) auto max(14px,env(safe-area-inset-left))}
-#hint{top:calc(max(12px,env(safe-area-inset-top)) + 74px)}
+@media(orientation:landscape){#hint,#toast{top:calc(max(12px,env(safe-area-inset-top)) + 60px)}}
 #zl,#zr{top:calc(max(12px,env(safe-area-inset-top)) + 68px)}
 #st{margin-left:env(safe-area-inset-left);margin-bottom:env(safe-area-inset-bottom)}#tb{margin-right:env(safe-area-inset-right);margin-bottom:env(safe-area-inset-bottom)}
 #st[style*="top"]{margin:0}
 .scr{padding:max(20px,4vh,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 #bar{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left))}#mini{top:calc(max(12px,env(safe-area-inset-top)) + 58px);left:max(12px,env(safe-area-inset-left))}#panel{padding-right:max(12px,env(safe-area-inset-right))}
-#inst{background:var(--k);color:#fff;border-radius:14px;padding:12px 16px;font-size:19px}
+#inst{background:#14212cf2;color:#fff;border-radius:14px;padding:12px 16px;font-size:19px}
 '''+s[i:]
 r('<div id="post"></div>','<div id="inst" hidden>Als App installieren: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.</div>\n<div id="post"></div>')
 i=s.rindex('</script>')
