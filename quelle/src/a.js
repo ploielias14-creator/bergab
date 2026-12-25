@@ -31,14 +31,16 @@ TR.push({n:'Downhill',l:'steil',c:'#00a894',th:'nebel',seed:133,d:.8,len:1500,t:
 TR.push({n:'Big Air Line',l:'crazy',c:'#ff5a1f',th:'berg',seed:77,d:.9,len:1600,t:102,p:22000,mega:'rthunwHblfgz'});
 /* Mega-Jump-Map: a Table, b Bus-Gap, c Step-up, d Zug-Gap, e Kliff, f Hochhaus, g Dreier-Kombi, z Finale. < und > sind Kurven dazwischen */
 TR.push({n:'Mega-Jump-Map',l:'riesig',c:'#d8a614',th:'cany',seed:205,d:.9,len:2100,t:118,p:45000,mega:'ab<cd>egf<z',giga:1});
-TH.sprung={...TH.sommer};
+TH.sprung={...TH.sommer};TH.forst={top:'#5f93a8',hor:'#dbe6cf',sun:'#fff2c8',amb:.62,dir:.78,g:['#4c6b34','#3d5a2c','#6b7f3e'],trail:['#6e4a30','#5c3c27'],m:['#5d7f80','#7c9c94','#eef4ea'],pine:['#2a6038','#1e4a2c'],rock:'#858880',tuft:'#6f9a44',dust:'#8a6a4c'};
 /* Der Riesensprung: nur ein einziger Sprung, 3 bis 7 Sekunden Flug. Das Tempo bestimmt der Fahrer, die Landung ist über 150 m lang */
 TR.push({n:'Der Riesensprung',l:'ein Sprung',c:'#8a3ffc',th:'sprung',seed:311,d:.9,len:560,t:40,p:6000,mega:'1',giga:1,eins:1});
-const EVA=13,EVB=28,ORD=[0,1,4,2,5,7,6,8,9,10,3];
+/* Singleline: schmaler Pfad durch dichten Wald, nur Wurzeln und Steine. w Wurzelteppich, s Steinfeld, t Wurzeltreppe, f große Felsen am Rand, k Kehre */
+TR.push({n:'Singleline',l:'technisch',c:'#5b7f2b',th:'forst',seed:419,d:.7,len:1300,t:112,p:3000,sgl:'wkswtfkwstkfwskttwfkswtkfs'});
+const EVA=13,EVB=28,ORD=[0,1,4,2,5,11,7,6,8,9,10,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
 try{const n=localStorage.getItem('bergab3d'),o=n||localStorage.getItem('bergab1');if(o){const p=JSON.parse(o);if(!n)p.best={};S=Object.assign(S,p)}}catch(e){}
-const SD={pot:0,steer:1,rot:1,cam:1,flip:0,ghost:1,slo:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0,ta:1,/* Scooter */ssp:1,swh:1,sho:1,san:1,sle:1,sgr:1,sla:1};S.set=Object.assign({god:0,nc:0,moon:0,fast:0,mx:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
+const SD={pot:0,steer:1,rot:1,cam:1,flip:0,ghost:1,clp:1,fov:1,shk:2,tlt:1,col:1,bri:1,bts:1,bta:1,inv:0,vib:1,vs:2,vw:2,vm:1,fx:1,tz:0,ht:1,hp:1,hn:1,hl:1,hh:1,fps:0,ta:1,/* Scooter */ssp:1,swh:1,sho:1,san:1,sle:1,sgr:1,sla:1};S.set=Object.assign({god:0,nc:0,moon:0,fast:0,mx:0},SD,S.set);const god=k=>S.set.god&&(!k||S.set[k]);
 /* God Mode nur mit Code, hier steht nur seine Prüfsumme */
 const sum1=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of'bergab:'+t.trim().toUpperCase()){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}for(let i=0;i<5000;i++){a=Math.imul(a^b>>>15,2246822507);b=Math.imul(b^a>>>13,3266489909)}return(a>>>0).toString(36)+(b>>>0).toString(36)},GC='14g8sq61bh0d4l';if(!S.gc)S.set.god=0;
 if(!S.v8){S.v8=1;for(const l of[S.look,S.glook])if(l&&l.xt===0)l.xt=1}
@@ -60,6 +62,7 @@ class World{
    if(k>='0'&&k<='2'){this.seg(10,0,-.4);this.jump('big',.7,+k)}
    this.seg(6,0,-.3)}}
   else if(t.park){this.hints=[[4,KEYB?'Leertaste vor der Kante halten: mehr Pop':'Hop vor der Kante halten: mehr Pop'],[40,'Große Sprünge: Zeit für Flips und Corks']];t.park.forEach((z,i)=>{this.cp.push(this.n);if(i&&i%3===0){const g=Math.abs(this.a)>.3?-Math.sign(this.a):i%2?1:-1;const n=this.n;this.seg(46,g/58,-.26);this.ob.push({t:'arrow',s:n+17,u:-g*8.5,g})}this.seg(22+z*5,0,-.42);this.jump('big',.6,z);this.seg(6,0,-.2)})}
+  else if(t.sgl)this.single(t.sgl);
   else if(t.mega){for(const k of t.mega)t.giga?this.giga(k):this.mega(k);
    /* Fahnen an jeder Kante, weiße Linien auf der Landung zeigen das Ziel, Zuschauer an den dicksten Sprüngen */
    for(const q of this.ramps)if(q.to){const L=q.s+q.lip,l=this.ramps.find(r=>r!==q&&!r.fin&&q.to>r.s&&q.to<r.e)||q;if(!q.fin)this.dec.push({t:'flags',s:L-.4,u:(q.wf?q.wf(q.lip):q.w)+.9,y:this.H(L-.1,0,1)});if(!q.fin||!q.u)this.dec.push({t:'mark',kn:1,s:q.to-9,u:l.u||0,w:l.w-.5,wf:l.wf&&(x=>l.wf(x-l.s)-.4)});if(!t.giga&&(q.whale||q===this.ramps[this.ramps.length-2]))for(const g of[-1,1])for(let i=0;i<9;i++)this.dec.push({t:'fan',s:q.s+(q.whale?6:-14)+i*3.6+(i*7%3)*.6,u:g*(8.3+(i*5%4)*.7),k:i+(g+1)*5,g})}}
@@ -106,6 +109,17 @@ class World{
   this.po={s:this.n+2,u:-9.2};this.dec.push({t:'portal',...this.po});for(const x of[4,9,14,19,24])for(const u of[-3,0,3])this.ob.push({t:'coin',s:lip+XE+TL+x*2,u,f:null});
   const e=S.ej;this.hints=[[4,'Nur ein Sprung: Je schneller du bist, desto weiter fliegst du'],[46,MXB?'Vollgas: ganz weit. Bremsen: kürzer':KEYB?'W halten: ganz weit. S bremst für einen kurzen Flug':'Stick nach oben: ganz weit. Nach unten: kürzer'],...(e?[[92,'Dein Rekord: '+e[0]+' Meter']]:[]),[Math.round(lip+XE+TL*.5),'Rechts neben dem Ziel: Portal nach oben']];
   for(const g of[-1,1])for(let j=0;j<10;j++)this.dec.push({t:'fan',s:lip-16+j*2.6+(j*7%3)*.6,u:g*(16+(j*5%4)*.7),k:j+(g+1)*5,g})}
+ /* Schmaler Waldpfad. Die Richtung pendelt um geradeaus, damit sich der Pfad nie selbst kreuzt */
+ single(P){const r=this.r,k9=(w,R)=>{/* Kurve um w Bogenmaß mit Radius R */const L=Math.round(Math.abs(w)*R/.72);this.seg(L,Math.sign(w)/R,-.17);return L},weg=(lo,hi)=>{const g=Math.abs(this.a)>.25?-Math.sign(this.a):r()<.5?1:-1;return g*mix(lo,hi,r())},pt=m=>{this.X.push(this.x);this.Z.push(this.z);this.A.push(this.a);this.K.push(0);this.Y.push(this.y);this.M.push(this.sl);this.x+=Math.sin(this.a);this.z+=Math.cos(this.a);const o=this.sl;this.sl=m;this.y+=(o+m)/2};
+  this.sgl=1;this.hints=[[4,'Schmaler Pfad: nur Wurzeln und Steine'],[36,KEYB?'S bremst vor engen Kurven, Leertaste hebt dich über Felsen':'Stick nach unten bremst vor engen Kurven, Hop hebt dich über Felsen']];let nr=0;
+  const wf=(s,e)=>this.rg.push({s,e,w:1,l:()=>0}),sf=(s,e)=>{const p=r()*TAU,l=x=>.55*Math.sin(p+x*.2);this.rg.push({s,e,w:0,f:.38,l});this.coins(s+4,4,q=>l(4+q*9.6))};
+  while(this.n<this.t.len-26){const k=P[nr++%P.length],n=this.n;this.cp.push(n);
+   if(k==='w'){k9(weg(.35,.6),mix(30,44,r()));wf(n+3,this.n+2);this.seg(8,0,-.24)}
+   if(k==='s'){this.seg(10,0,-.2);const a=this.n;k9(weg(.3,.5),mix(38,52,r()));sf(a,this.n)}
+   if(k==='t'){/* Stufen, an jeder Kante liegen dicke Wurzeln */this.seg(12,0,-.2);const a=this.n;for(let i=0;i<4;i++){pt(-.08);this.dec.push({t:'wz',s:this.n-.2,k:this.n});for(const m of[-.42,-.4,-.14,-.08,-.08,-.1,-.1,-.12])pt(m)}wf(a-2,this.n);this.seg(10,0,-.2)}
+   if(k==='f'){this.seg(14,0,-.18);let z=r()<.5?1:-1;for(let i=0;i<3;i++){this.ob.push({t:'rock',s:this.n,u:z*mix(.95,1.2,r()),k:r()});z=-z;this.seg(19,(r()-.5)*.012,-.18)}}
+   if(k==='k'){const w=weg(.9,1.25);k9(w,mix(15,20,r()));this.seg(9,0,-.2);wf(this.n-8,this.n+3)}
+   this.seg(7,0,-.18)}}
  /* Riesensprünge: Die Weite kommt aus der Flugbahn bei v m/s, damit die Landung dort steht, wo man ankommt */
  mega(k){const F={t:['Table: zum Reinkommen',10,.74,13,3.2,20],h:['Hip: in der Luft zur Seite',11,.88,12.6,3.6,22],u:['Step-up: hoch hinauf',12,1.02,12.2,5.6,20],n:['Step-down: tief hinunter',10,.62,13.4,1.6,24],b:['Boner Log: gerade drauf und Pop',13,.7,11.6,3.4,22],l:['Log Gap: über die Stämme',11,.9,12.6,3.8,22],g:['Roadgap: über die Straße',12,.95,12.6,4.2,24],z:['Finale: 110 Fuß, alles geben!',14,.98,13.2,5,26]},g=k==='H'?-1:1;if(k==='H')k='h';
   this.cp.push(this.n);const hn=s=>this.hints.push([this.n+2,s]);
@@ -157,11 +171,12 @@ class World{
  lerp(A,s){s=this.at(s);const i=s|0;return mix(A[i],A[i+1],s-i)}
  y0(s){s=this.at(s);const i=s|0,t=s-i,a=this.Y[i],b=this.Y[i+1],m=this.M[i],n=this.M[i+1],q=t*t,c=q*t;return(2*c-3*q+1)*a+(c-2*q+t)*m+(3*q-2*c)*b+(c-q)*n}
  lat(s,u){const v=Math.max(0,Math.abs(u)-/* breite, glatte Landung */(this.lip?10*ss(this.lip-6,this.lip+14,s):0)),e=ss(4,17,v),k=this.lerp(this.K,s)*50,o=-u*Math.sign(k),p=this.ph;
+  if(this.sgl){/* Pfad liegt etwas eingegraben, in Kehren baut sich außen eine kleine Kurve auf */const w=Math.abs(u),K=Math.min(1,Math.abs(this.lerp(this.K,s))*24),i=u*this.lerp(this.K,s);return ss(1.1,2.2,w)*.16+ss(2.4,16,w)*(1.7*Math.sin(s*.055+u*.12+p)+1.1*Math.sin(s*.1-u*.19+p*2))+Math.max(0,w-3)*.1*(1+1.3*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,w-30)*.9+(i<0?K*.75*(ss(.3,1.7,w)-ss(2.2,4,w)):0)}
   return e*(1.9*Math.sin(s*.055+u*.12+p)+1.3*Math.sin(s*.1-u*.19+p*2))+Math.max(0,v-5)*.09*(1+1.4*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,v-33)*.95+Math.min(1,Math.abs(k))*1.75*(ss(.8,4.4,o)-ss(5,7.6,o))}
  T(s,u){return this.y0(s)+this.lat(s,u)}
  scan(s){this.near=this.ramps.filter(r=>r.e>s-14&&r.s<s+45)}
  H(s,u,all){for(const r of all?this.ramps:this.near)if(s>=r.s&&s<=r.e&&Math.abs(u-(r.u||0))<(r.wf?r.wf(s-r.s):r.w)){const y=this.y0(s)+r.p(s-r.s);/* Unter offenen Holzbauten kann man durchfahren */if(!all&&r.open&&B&&B.un===r)continue;return Math.max(y,this.T(s,u))}let y=this.T(s,u);/* Erdhügel haben schräge Flanken */for(const r of all?this.ramps:this.near)if(r.dirt&&s>=r.s&&s<=r.e){const d=Math.abs(u-(r.u||0))-r.w;if(d<8)y=Math.max(y,this.y0(s)+r.p(s-r.s)-d*1.15)}return y}
- pos(s,u,o){const a=this.lerp(this.A,s);o.x=this.lerp(this.X,s)+u*Math.cos(a);o.z=this.lerp(this.Z,s)-u*Math.sin(a);return o}
+ pos(s,u,o){if(this.sgl){/* Innen in engen Kehren zusammenrücken, damit sich der Waldboden nicht überschlägt */const k=this.lerp(this.K,s),c=k*u;if(c>.6)u=(.6+.32*(1-Math.exp((.6-c)/.32)))/k}const a=this.lerp(this.A,s);o.x=this.lerp(this.X,s)+u*Math.cos(a);o.z=this.lerp(this.Z,s)-u*Math.sin(a);return o}
 }
 
 /* ---------- Physik ---------- */
@@ -264,7 +279,7 @@ function step(dt){T+=dt;kTick(dt);sTon();IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt
  if(B.gr)return sGrind(dt);manual(dt);const pk9=W.open&&sIn(B.u,B.s);if(!pk9||!B.g)B.mk=null;if(B.g){/* Nach der Landung kommt das Tempo vom Absprung zurück */if(B.vr>0){const q=Math.min(B.vr,dt*5);B.v+=q;B.vr-=q}const h=H(0),m1=(h-H(-.35))/.35,m2=(H(.35)-h)/.35,/* senkrechte Kanten zählen nicht als Rampe */m=pk9?sBod(dt):Math.abs(m1)>1.6?Math.abs(m2)>1.6?0:m2:Math.abs(m2)>1.6?m1:(m1+m2)/2;
   /* Tempo-Streifen */for(const p of W.bst)if(B.s>p.s&&B.s<p.e&&!B.done){if(p.eins){/* Wer Gas gibt, wird schneller, wer bremst, bleibt langsam. Ohne beides wird es ein mittlerer Flug */const g=MXB?mxGas()>.3:IN.y>.3,z=IN.y<-.3?EVA+.6:g?EVB:20;B.v+=clamp(z-B.v,-14*dt,(B.v<EVA?17:B.s>W.lip-32?11:6)*dt)}else B.v+=clamp(p.v-B.v,-24*dt,17*dt);if(!p.an){p.an=1;setTimeout(()=>p.an=0,1500);if(mode==='play'){snd('whoosh');buzz(25)}}}
   const br=B.done?1:B.mt?0:Math.max(0,-IN.y-.3)/.7,x=Math.abs(IN.x)>.12?clamp(IN.x*[.72,1,1.35][S.set.steer],-1.2,1.2):0,dr=br>.15&&Math.abs(x)>.35&&B.v>5;B.st+=(x-B.st)*Math.min(1,dt*7.5);
-  const off=W.open?W.off(B.s,B.u):W.lip&&B.s>W.lip?ss(13,15,Math.abs(B.u)):ss(4,6.5,Math.abs(B.u));
+  const off=W.open?W.off(B.s,B.u):W.lip&&B.s>W.lip?ss(13,15,Math.abs(B.u)):W.sgl?ss(1.5,3.2,Math.abs(B.u)):ss(4,6.5,Math.abs(B.u));
   /* Motocross: Schub kommt nur vom Gas, sonst bremst der Motor */const gas=MXB?mxGas():0;B.v+=(-G*m/(1+m*m)-(MXB?BS.dg:.0115)*B.v*B.v-.28-off*B.v*(MXB?BS.of:SCO===2?.05:SCO?look().yr===1?.18:.26:.16)-(MXB&&!B.done?(1-gas)*Math.min(1.6,B.v*.25):0)+(B.done?0:MXB?(m<1?1:0)*(1-Math.min(1,br*3))*Math.min(BS.ac,gas*21*BS.kr*Math.max(0,1-B.v/(BS.sp*16.5*(god('fast')?1.35:1)+flow*3))):(B.mt?0:4+Math.max(0,IN.y)*2.6+flow*2)*(1-Math.min(1,br*3))*(B.fk?.45:god('fast')?2.2:1)*Math.max(0,1-B.v/((god('fast')?25:16.5*BS.sp)+flow*3))*(W.open?IN.y>.15&&m<(pk9?.2:1)?1.55*IN.y*(SCO?/* Schub nur, solange der Fuß drückt */(SCO===2?.85:.66)*sW('san')*(B.pk?sDruck():.6):1):0:1))-br*(dr?4:8.2-off*2.5))*dt;/* In der Oberwelt darf man anhalten, dort rollt nichts von allein zurück */if(W.open){if(B.v<0||B.v<.6&&IN.y<=.15&&Math.abs(m)<.3)B.v=0}else if(B.v<(B.done||MXB?0:2))B.v=B.done||MXB?0:2;
   let w=-B.st*BS.tu*Math.min(W.open?Math.max(.42,B.v/5):B.v/5,(14.5-off*4+Math.min(1,Math.abs(K)*50)*5)*(MXB?mAsph()?BS.gr:BS.gd:1)/Math.max(4,B.v))*(dr?1.75:1);
   if(!x&&!W.open&&(B.ap||B.done)){const tg=A-clamp(B.u*.055,-.35,.35);w+=clamp(wrap(tg-B.ph)*2.2,-1.2,1.2)+K*B.v*.75}/* Es lenkt nur der Fahrer, keine Strecke zieht ihn an. Den Trail halten nur Bots und das Ausrollen im Ziel */
@@ -287,7 +302,7 @@ function step(dt){T+=dt;kTick(dt);sTon();IN.buf-=dt;if(IN.cg&&!B.dead){IN.ch+=dt
   if(wh)B.wp+=(clamp(wrap(tg-B.pit)*7,-6,6)-B.wp)*Math.min(1,dt*12);else if(ay&&!B.lay)B.wp+=(-Math.sign(iy)*Math.min(1,.45+Math.abs(iy)*.6)*5.3*rs-B.wp)*Math.min(1,dt*3.8*rs);else turn('wp',wrap(tg-B.pit),Math.abs(B.fl),dt);
   B.yaw+=B.wy*dt;B.sp+=B.wy*dt;B.pit+=B.wp*dt;B.fl+=B.wp*dt;B.rol+=(clamp(-B.wy*.045,-.3,.3)-B.rol)*Math.min(1,dt*4);B.st*=1-dt*6;
   if(IN.h&&B.air>.1){B.hold+=dt;let q=IN.dir>=0?IN.dir:B.hold>.2?8+IN.set*9:-1;if(SCO)q=q<0?q:sMap()[q];else if(q===4)q=B.wq||4;/* im Flug zwischen den Whips wechseln */if(isWh(q)&&isWh(B.tr)&&q!==B.tr){B.tr=q;B.tn[B.tn.length-1][0]=q}if(q>=0)B.am=Math.max(B.am||0,IN.amt);if(q>=0&&(B.tr<0||B.tr===q)){if(B.tr<0){snd('whoosh');B.tr=q;B.tt=0;/* Whip zu der Seite, in die man den Absprung fährt */if(isWh(q)&&B.tw[4]+B.tw[18]+B.tw[19]<.15)B.wz=Math.abs(sx)>.4?-Math.sign(sx):B.wz1||1;B.tn.push([q,0]);/* die ersten drei Male kurz erklären */if(q===4&&mode==='play'&&!(S.wt>2)){S.wt=(S.wt||0)+1;toast(KEYB?'Whip: dazu W Turndown, S Racer Whip':'Whip: dazu links ↑ Turndown, ↓ Racer Whip')}}B.tt+=dt;B.tp=Math.min(1,B.tp+dt*6);if(B.tp>.6)B.tn[B.tn.length-1][1]+=dt}else if(B.tr!==q)down(dt)}else{B.hold=0;down(dt)}}
- /* Steinfeld und Wurzeln rütteln, außer auf der freien Linie */B.rf=0;if(B.g&&!B.done)for(const z of W.rg)if(B.s>z.s&&B.s<z.e&&Math.abs(B.u)<3.6&&(z.w||Math.abs(B.u-z.l(B.s-z.s))>.75)){B.rf=1;const q=B.s*(z.w?.55:.9)|0;if(q!==B.rq){B.rq=q;const j=.5+.5*Math.sin(q*127.1);B.sv-=(.9+j*1.5)*(q&1?-.8:1);cam.dv+=(j-.5)*1.1;if(mode==='play'){buzz(8);snd('stein')}}B.v-=(z.w?.8:1.9)*Math.max(0,B.v-7)*.16*dt*2}
+ /* Steinfeld und Wurzeln rütteln, außer auf der freien Linie */B.rf=0;if(B.g&&!B.done)for(const z of W.rg)if(B.s>z.s&&B.s<z.e&&Math.abs(B.u)<(z.f||W.sgl?1.9:3.6)&&(z.w||Math.abs(B.u-z.l(B.s-z.s))>(z.f||.75))){B.rf=1;const q=B.s*(z.w?.55:.9)|0;if(q!==B.rq){B.rq=q;const j=.5+.5*Math.sin(q*127.1);B.sv-=(.9+j*1.5)*(q&1?-.8:1);cam.dv+=(j-.5)*1.1;if(mode==='play'){buzz(8);snd('stein')}}B.v-=(z.w?.8:1.9)*Math.max(0,B.v-7)*.16*dt*2}
  if(B.g){B.tp=Math.max(0,B.tp-dt*8);B.la*=1-Math.min(1,dt*10);B.lv=B.lay=0;/* Pumpen: bergab ducken bringt Tempo */if(IN.cg&&W.M[B.s|0]<-.1&&IN.ch<1.2)B.v+=1.3*dt}
  /* Bewegung entlang der Strecke */
  const e=wrap(B.ph-A),os=B.s,ou=B.u,oh=W.H(os,ou);B.s+=B.v*Math.cos(e)/(1-K*B.u)*dt;B.u+=B.v*Math.sin(e)*dt;if(W.open){W.bump(os,ou);if(B.dead)return}let h=W.H(B.s,B.u);

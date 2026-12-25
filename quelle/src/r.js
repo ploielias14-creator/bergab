@@ -7,7 +7,7 @@ const RWO={'matsch.max':{t:[1,10]},'resi.rollt':{st:[31,-809,2.6]},gondelgustl:{
 /* Fuß am Boden, und dasselbe mit einer Hand oben */
 const rSteh={b:[0,0,-.1,.02,0,0],h:[.1,1.04,-.34],s:[.05,1.5,0],t:[.1,-.05],e:[.05,.35,0],f:[null,[.36,.1,-.12]]};
 function rMach(b,i){rBau=1;rMx=b.mx||0;TRY=b.l;MB.uni.uJ.value=null;buildBiker();rBau=0;const M=MP.sk.material=MB.clone(),U={uJ:{value:MB.uni.uJ.value},uS:{value:MB.uni.uS.value.clone()},uW:{value:new THREE.Vector4(0,0,0,.4)}};MB.uni.uJ.value=null;M.customProgramCacheKey=MB.customProgramCacheKey;M.extensions={derivatives:true};M.onBeforeCompile=s=>{MB.onBeforeCompile(s);Object.assign(s.uniforms,U)};
- const r={b,dky:DKY,ax:AX.clone(),sk:MP.sk,U,N:[],P:{},w:{fahrt:1},x:0,y:0,z:0,l:0,u:0,v:0,vy:0,air:0,wh:0,k:i},src=[root,bk,frm,bar,crank,wf,wr,sw,wrw,wfw,man,...man.children.filter(c=>c!==MP.sk)],
+ const r={b,dky:DKY,ax:AX.clone(),sk:MP.sk,U,N:[],P:{},w:{fahrt:1},x:0,y:0,z:0,l:0,u:0,v:0,vy:0,air:0,wh:0,k:i},src=[root,bk,frm,bar,crank,wf,wr,sw,wrw,wfw,man,...man.children.filter(c=>c!==MP.sk),...HGR],
  nimm=(n,f)=>{spawn(-790,9);B.safe=0;B.rol=0;joint.on=0;rdT.on=0;joint.pl=joint.tk=joint.ex=joint.lk=0;joint.pd=0;f();pose(0);r.P[n]={q:src.map(o=>[o.position.clone(),o.quaternion.clone()]),m:Float32Array.from(MP.sk.skeleton.boneMatrices.subarray(0,NBN*16))};for(const k of[0,10])r.P[n].q[k][0].sub(B.P)};
  nimm('fahrt',()=>{});nimm('tief',()=>{joint.pl=1});nimm('luft',()=>{B.g=0;B.air=.35});b.tr.slice(0,isS(b.mx)?3:2).forEach((t,j)=>nimm('trick'+j,()=>{B.g=0;B.air=.4;B.wl=1;if(t===1)B.ba=-2.4;if(SKF[t]){B.skc=t;B.skp=PI;}B.tw[t]=B.tl2[t]=1}));
  if(b.cy){const wh=(n,k)=>{nimm(n,()=>{mxW=k===36?1.2:.76;B.mw=mxW;B.mb=1;if(k)B.tw[k]=B.tl2[k]=1});mxW=0};wh('whe');b.wt.forEach((k,j)=>wh('whe'+(j+1),k))}
