@@ -274,6 +274,12 @@ body #hud{inset:10px var(--sr) auto var(--sl)}#hud #mid{margin:0 216px 0 0;min-w
 .flip #pad #tb i:nth-of-type(n){left:92px;right:auto}.flip #pad #tb i:nth-of-type(1){top:-94px}.flip #pad #tb i:nth-of-type(2){top:-72px}.flip #pad #tb i:nth-of-type(4){top:-50px}.flip #pad #tb i:nth-of-type(3){left:0;right:0}
 .flip #hud #ta{left:calc(var(--sl) + 98px);top:8px;transform:scale(.74)}.flip #hud #mid{margin-left:88px}
 #oa{left:calc(50% - 50px);bottom:var(--sb);min-height:54px;padding:4px 20px;font-size:21px;line-height:1.05;white-space:normal;max-width:calc(100% - 420px);text-wrap:balance}.flip #oa{left:calc(50% + 50px)}}
+/* Handy: Trickname nach der Landung klein und kurz, damit die Strecke frei bleibt */
+@media(pointer:coarse),(max-width:699px),(max-height:560px){
+#pops b{font-size:22px;line-height:1.08;-webkit-text-stroke-width:4px;max-width:min(300px,78vw);text-wrap:balance;animation:pk 1.3s both}#pops b.s{font-size:18px}#live{font-size:20px}}
+@media(orientation:landscape) and (max-height:560px){#pops{top:88px}#pops b{font-size:20px}#pops b.s{font-size:17px}}
+@media(orientation:portrait) and (max-width:699px){#pops{top:calc(192px + env(safe-area-inset-top,0px))}body:has(#pops b) #hint{visibility:hidden}}
+@keyframes pk{0%{transform:translateY(8px);opacity:0}10%{transform:none;opacity:1}78%{opacity:1}100%{opacity:0}}
 
 /* Platz für Kameraausschnitt und Home-Balken */
 #hud{inset:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) auto max(14px,env(safe-area-inset-left))}
