@@ -8,9 +8,9 @@ function potFarb(g){const a=g.attributes;if(a.color||!a.aZ)return;const n=a.posi
 function potWelt(){potN=OG.children.length;OG.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.mP||Array.isArray(o.material))return;const m=o.material;if(!m.isMeshPhongMaterial||m.transparent)return;let p=o.parent;while(p&&p!==OG){if(p.bot9)return;p=p.parent}if(m===MGo)potFarb(o.geometry);o.mP=m;o.material=potMat(o)})}
 /* Andere Fahrer als Klötzchen-Figur, folgt der Neigung des Bikes und steigt damit auch in den Wheelie */
 const potKl=new THREE.MeshLambertMaterial({vertexColors:true});
-function potFig(b){const l=b.l,F=(k,d)=>(COL[l[k]]||COL[d])[1],mo=b.mx&&!isS(b.mx),sc=isS(b.mx),r=sc?.07:mo?.33:.35,w=sc?.33:mo?.7:.6,h=sc?.12:mo?.88:.86,L=[],dk='#1b1d22',f=F('fc',7),t=F('jc',0),P=(g,c,p,q)=>L.push([g,c,p,q||[0,0,0]]);
+function potFig(b){const l=b.l,F=(k,d)=>(COL[l[k]]||COL[d])[1],mo=b.mx&&!isS(b.mx),sc=isS(b.mx),r=b.mx===9?.035:sc?.07:mo?.33:.35,w=b.mx===9?.2:sc?.33:mo?.7:.6,h=sc?.12:mo?.88:.86,L=[],dk='#1b1d22',f=F('fc',7),t=F('jc',0),P=(g,c,p,q)=>L.push([g,c,p,q||[0,0,0]]);
  for(const z of[-w,w])P(cyl(r,r,mo?.14:.07,9),dk,[0,r,z],[0,0,PI/2]);
- if(sc){P(box(.15,.05,.62),f,[0,.12,0]);P(box(.05,.85,.05),f,[0,.5,.33],[-.12,0,0]);P(box(.55,.05,.05),dk,[0,.93,.28])}
+ if(b.mx===9)P(box(.2,.03,.8),f,[0,.1,0]);else if(sc){P(box(.15,.05,.62),f,[0,.12,0]);P(box(.05,.85,.05),f,[0,.5,.33],[-.12,0,0]);P(box(.55,.05,.05),dk,[0,.93,.28])}
  else{P(box(mo?.24:.08,mo?.34:.12,mo?.75:.8),f,[0,mo?.66:.6,0]);P(box(.2,.08,mo?.7:.28),dk,[0,h,-.28]);P(box(.07,.75,.07),dk,[0,.68,w-.08],[-.35,0,0]);P(box(.72,.05,.05),dk,[0,1.06,.42])}
  const y=sc?.17:mo?.62:.4,H=sc?.95:1.02;for(const s of[-1,1]){P(box(.15,H-y,.17),'#2b2f36',[s*.14,(H+y)/2,-.08],[sc?0:-.18,0,0]);P(box(.1,.1,.55),t,[s*.27,H+.3,.18],[.5,0,0])}
  P(box(.4,.56,.26),t,[0,H+.24,-.08],[.35,0,0]);P(box(.28,.3,.32),F('hc',10),[0,H+.68,.08]);P(box(.24,.1,.05),dk,[0,H+.68,.25]);
