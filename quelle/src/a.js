@@ -39,8 +39,8 @@ TR.push({n:'Singleline',l:'technisch',c:'#5b7f2b',th:'forst',seed:419,d:.7,len:1
 /* Schnee: wd macht die Bahn breiter, sn heißt Schnee. c Carving-Kurven, g Riesenslalom, r Wellen, 0 bis 2 Kicker, d Wechte, h Schuss, b Box */
 Object.assign(TH,{glet:{top:'#1766bd',hor:'#d3e6f6',sun:'#fff3da',amb:.62,dir:.8,g:['#dbe6f5','#c3d3ea','#eef5ff'],trail:['#eef4fc','#d5e1f2'],m:['#5f82aa','#93b0cf','#ffffff'],pine:['#2c6a4c','#1f4f39'],rock:'#77828f',tuft:'#e6f0ff',dust:'#ffffff',sn:1},
  spark:{top:'#33408f',hor:'#ffbf9c',sun:'#ffcfa0',amb:.6,dir:.8,g:['#cfd2ec','#b3b8dc','#efe6f2'],trail:['#e6e2f2','#cbc9e4'],m:['#6a6aa0','#a08fb8','#ffe6da'],pine:['#275a52','#1c4340'],rock:'#77758c',tuft:'#eadff2',dust:'#fff4ee',sn:1}});
-TR.push({n:'Gletscherpiste',l:'breit',c:'#2b9fd8',th:'glet',seed:523,d:.5,len:1700,t:128,p:12000,snow:'cgr0hcdg1crcgh2',wd:5,sn:1});
-TR.push({n:'Snowpark',l:'Kicker',c:'#7a5cff',th:'spark',seed:541,d:.6,len:1450,t:112,p:18000,snow:'0br1b12bcr0b212',wd:4,sn:1});
+TR.push({n:'Gletscherpiste',l:'Ski, Board',c:'#2b9fd8',th:'glet',seed:523,d:.5,len:1700,t:128,p:12000,snow:'cgr0hcdg1crcgh2',wd:5,sn:1});
+TR.push({n:'Snowpark',l:'Ski, Board',c:'#7a5cff',th:'spark',seed:541,d:.6,len:1450,t:112,p:18000,snow:'0br1b12bcr0b212',wd:4,sn:1});
 const EVA=13,EVB=28,ORD=[0,12,13,1,4,2,5,11,7,6,8,9,10,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
