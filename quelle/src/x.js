@@ -59,7 +59,7 @@ const pT=(p,s)=>s.replace('{t}',p.nm||(p.fl?p.fl<0?'Backflip':'Frontflip':TN[p.t
 
 /* ---------- Bühne: Bot fährt in der echten Spielwelt, das Bild landet im Handy ---------- */
 const btGo=q=>{for(const o of W.ob){o.hit=0;if(o.mesh)o.mesh.visible=true}reset();const R=W.ramps[q.r];spawn(R.s-34,11);flow=.4;score=crashes=endT=0;cam.yaw=B.ph;cam.y=B.y;cam.k=cam.q=cam.z=0;LND=null;B.safe=0};
-function btIn(q){bot();const R=W.ramps[q.r],lip=R.s+R.lip;if(B.g){if(!B.bj&&B.s<lip&&lip-B.s<B.v*.06){hop(q.pop);B.bj=1}return}if(!B.bj||B.air<.1||B.ld)return;B.at=B.at||B.air+B.tl;
+function btIn(q){bot();const R=W.ramps[q.r];if(!R)return;const lip=R.s+R.lip;if(B.g){if(!B.bj&&B.s<lip&&lip-B.s<B.v*.06){hop(q.pop);B.bj=1}return}if(!B.bj||B.air<.1||B.ld)return;B.at=B.at||B.air+B.tl;
  if(q.fl||q.sp){if(!B.rl){if(q.fl)IN.y=q.fl*(S.set.inv?-1:1);else IN.x=q.sp;if(!q.f&&aimed()&&Math.max(Math.abs(B.fl),Math.abs(B.sp))>3.9){B.rl=1;IN.x=IN.y=0}}}
  if(q.f&&!(q.fl||q.sp)||B.tl>.5){IN.h=1;IN.amt=1;IN.dir=q.tr[q.tr.length>1&&B.air/B.at>.42?1:0];if(SCO)IN.dir=sMap().indexOf(IN.dir)}}
 /* Erst unsichtbar vorfahren: nur Clips, die so enden wie geplant */

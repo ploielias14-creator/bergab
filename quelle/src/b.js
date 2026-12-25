@@ -530,9 +530,9 @@ function chunk(c){const g=new THREE.Group(),s0=c*CH,p=[],nn=[],aT=[],ix=[],r=rnd
    for(let u=-40;u<40;u++){for(let a=-4;a<4;a++)Q(d.s+a,d.s+a+1,u,u+1,.2,'#8b9098');for(const a of[-3.7,3.5])Q(d.s+a,d.s+a+.2,u,u+1,.225,'#ffffff');if(u%4<0?u%4>-3:u%4<2)Q(d.s-.12,d.s+.12,u,u+1,.225,'#ffffff')}
    const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G2.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));G2.setAttribute('color',new THREE.Float32BufferAttribute(cc,3));const m=mesh(G2,MRd,0);own(m);
    /* Bus und Kleinwagen parken unter dem Sprung */const car=(u,s,G3)=>{const c1=mesh(merge(G3));W.pos(s,u,pv);c1.position.set(pv.x,W.T(s,u)+.1,pv.z);c1.rotation.y=W.lerp(W.A,d.s);own(c1)},wh4=(x,z,r=.34)=>[-1,1].flatMap(a=>[-1,1].map(b=>[cyl(r,r,.26,14),'#17150f',[a*x,r,b*z],[PI/2,0,0]]));
-   car(2.6,d.s-1.9,[[box(4.4,1.1,1.9),'#e8481c',[0,.95,0]],[box(4.3,.75,1.8),'#fffaf0',[0,1.8,0]],[box(4.34,.5,1.6),'#2b3f4d',[0,1.8,0]],[box(3.6,.5,1.84),'#2b3f4d',[0,1.8,0]],...wh4(1.4,.85)]);
-   car(-3.4,d.s+1.9,[[box(3.6,.65,1.65),'#ffd21f',[0,.65,0]],[box(1.9,.6,1.5),'#2b3f4d',[.1,1.25,0]],[box(1.7,.1,1.4),'#ffd21f',[.1,1.58,0]],...wh4(1.15,.75,.3)])}}
- for(const q of W.ramps)if(q.s>=s0&&q.s<s0+CH){for(const[G1,M1]of rampG(q)){const m=mesh(G1,M1);g.userData.own.push(G1);g.add(m)}}
+   if(!d.sn){car(2.6,d.s-1.9,[[box(4.4,1.1,1.9),'#e8481c',[0,.95,0]],[box(4.3,.75,1.8),'#fffaf0',[0,1.8,0]],[box(4.34,.5,1.6),'#2b3f4d',[0,1.8,0]],[box(3.6,.5,1.84),'#2b3f4d',[0,1.8,0]],...wh4(1.4,.85)]);
+   car(-3.4,d.s+1.9,[[box(3.6,.65,1.65),'#ffd21f',[0,.65,0]],[box(1.9,.6,1.5),'#2b3f4d',[.1,1.25,0]],[box(1.7,.1,1.4),'#ffd21f',[.1,1.58,0]],...wh4(1.15,.75,.3)])}}}
+ for(const q of W.ramps)if(q.s>=s0&&q.s<s0+CH){for(const[G1,M1]of q.rail?railG(q):rampG(q)){const m=mesh(G1,M1);g.userData.own.push(G1);g.add(m)}}
  if(W.fin>=s0&&W.fin<s0+CH){gate(g,W.fin)}if(c===0&&!W.sgl)gate(g,20,0);if(!cur.map&&!W.sgl)rand9(g,c);if(W.sn)lift9(g,c);
  SC.add(g);chunks.set(c,g)}
 const ringG=merge([[new THREE.TorusGeometry(4.6,.2,8,48),'#ff7a1f'],...Array.from({length:26},(_,i)=>{const a=i/26*TAU,r=4.75+(i*7%3)*.12;return[new THREE.ConeGeometry(.26,1+(i*5%4)*.18,6),i%2?'#ffd21f':'#ff4a1a',[Math.cos(a)*r,Math.sin(a)*r+.35,0]]})]),ringM=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false});
