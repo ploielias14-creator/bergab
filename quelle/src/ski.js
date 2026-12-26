@@ -10,7 +10,7 @@ Object.assign(MXI,{ud:['ausgewogen','läuft ruhig, dreht langsamer','dreht schne
 const SNM=[55,53,51,56,50,58,52,59,49, 57,66,60,61,62,65,63,64,54],SIM=[67,56,51,68,55,78,52,53,70, 74,76,71,69,73,75,72,77,63];
 const SNN=['→ Mute','← Melon','↑ Nosegrab','↓ Tailgrab'],SNP=['→ Crail','← Taipan','↑ Rocket Air','↓ Shifty'],SIN=['→ Safety','← Mute','↑ Nosegrab','↓ Tailgrab'],SIP=['→ Twister','← Iron Cross','↑ Daffy','↓ Backscratcher'];
 /* Knopf-Beschriftung je Sportart: vier Richtungen und das Halten */
-const pdN=()=>BRD===2?[IN.set?SNP:SNN,IN.set?'Method':'Indy']:BRD===3?[IN.set?SIP:SIN,IN.set?'Shifty':'Spread<br>Eagle']:SCO?[[2,4,6,0].map((d,i)=>'↑←↓→'[i]+' '+TN[sMap()[d+IN.set*9]]),BRD?IN.set?'Method':'Indy':IN.set?'One<br>Hander':'Deck<br>Grab']:null;
+const pdN=()=>BRD===2?[IN.set?SNP:SNN,IN.set?'Method':'Indy']:BRD===3?[IN.set?SIP:SIN,IN.set?'Shifty':'Spread<br>Eagle']:SCO?[[2,4,6,0].map((d,i)=>'↑←↓→'[i]+' '+TN[sMap()[d+IN.set*9]]),BRD?IN.set?'Method':'Indy':IN.set?'Air-<br>walk':'Deck<br>Grab']:null;
 const aufS=()=>!!(TM&&(TM.sn||TM.night));
 /* Haltungen, Felder wie bei PTB. Griffe: 2 Punkt am Brett, 3 rechter Ski, 4 linker Ski [Teil, quer, hoch, längs] */
 const PTsn={},PTsi={};{const o={b:[0,0,0,0,0,0],t:[0,0],e:[0,0,0]},E=.128;

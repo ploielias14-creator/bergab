@@ -10,7 +10,7 @@ SL.zd={n:'Deck',o:[['Serie'],['Kurz',60],['Breit',90]]};SL.zl={n:'Lenker',o:[['S
 Object.assign(DEF,{zd:0,zl:0,zr:0,zg:0,zp:0});
 Object.assign(MXI,{zd:['ausgewogen','dreht schneller, verzeiht weniger','steht stabil, dreht langsamer'],zl:['ausgewogen','wendiger','ruhig bei Landungen'],zr:['leicht','rollt schneller','dreht schneller'],zg:['mit Streifen in der Zweitfarbe','schlicht','mit deinem Schriftzug','zwei Farbflächen'],zp:['leichter','fängt Rails früher und rutscht länger']});
 /* Trick je Eingabe, erst neun Richtungen, dann neun mit Q oder dem Plus-Knopf */
-const SCM=[0,1,20,3,21,5,15,26,22, 23,24,2,25,6,7,9,16,27];
+const SCM=[0,1,20,21,79,81,80,23,22, 85,24,83,84,25,86,82,87,88];
 /* Einstellungen für den Scooter: Stufen und ihre Faktoren. ssp Spins und Flips, swh Whips, sho Sprunghöhe, san Anstoßen, sle Lenkung, sgr Fangbereich der Grinds, sla Landung */
 const SCW={ssp:[1.15,1.6,2.1],swh:[1,1.45,1.9],sho:[.8,1,1.25],san:[.75,1,1.4],sle:[.8,1,1.3],sgr:[.7,1,1.6],sla:[.85,1,1.2]},sW=k=>SCW[k][S.set[k]??1];
 const sEin=sg=>sg('ssp','Spins und Flips',['Normal','Schnell','Extrem'])+sg('swh','Whips und Board-Flips',['Normal','Schnell','Extrem'])+sg('sho','Sprunghöhe',['Niedrig','Normal','Hoch'])+sg('san','Anstoßen',['Sanft','Normal','Stark'])+sg('sle','Lenkung',['Ruhig','Normal','Flink'])+sg('sgr','Grinds treffen',['Schwer','Normal','Leicht'])+sg('sla','Landungen',['Streng','Normal','Locker'])+'<p>Gilt für beide Scooter, Skateboard, Snowboard und Ski</p>';
@@ -65,20 +65,36 @@ const PTS={0:{b:[-.05,0,0,0,.02,.03],h:[0,1.2,-.1],s:[0,1.53,.08],t:[-.2,0],e:[.
  22:{b:[-.3,.1,-.18,0,.44,-.02],h:[.05,1.05,-.2],s:[-.08,1.38,.06],t:[-.3,-.12],e:[.2,.2,0],g:[[0,0,0,0],null],r:[.15,.14],o:-.4},
  26:{b:[-.2,0,0,0,.22,-.02],h:[0,1.1,-.14],s:[0,1.56,.05],t:[0,0],e:[.2,0,0],c:2.9},
  27:{b:[-.2,.1,-.1,0,.18,0],h:[.03,1.14,-.12],s:[.02,1.58,.03],t:[-.35,-.06],e:[.05,-.35,0],m:[[-.8,1.78,-.12],null],o:.3}};
-PTS[23]=PTS[24]=PTS[0];PTS[25]=PTS[20];
+PTS[23]=PTS[24]=PTS[84]=PTS[85]=PTS[0];PTS[25]=PTS[86]=PTS[20];
+/* Fingerwhip: Füße vom Deck, eine Hand schlägt es herum. Kickless: Füße hoch, das Deck kommt nur aus den Handgelenken */
+Object.assign(PTS,{79:{b:[-.1,0,.1,0,.1,.04],h:[.03,1.06,-.32],s:[-.08,1.3,.1],t:[-.3,.24],e:[.5,-.2,0],f:[[-.5,.72,-.06],[.5,.7,.08]],m:[[-.2,.42,-.12],null]},
+ 80:{b:[-.14,.12,-.12,0,.08,.04],h:[-.03,1.24,-.14],s:[.02,1.55,.06],t:[.22,-.05],e:[.4,.12,0],f:[[-.16,.62,-.04],[.17,.6,.1]]},
+ 81:{b:[0,0,0,0,.04,.04],h:[-.12,1.12,-.16],s:[-.06,1.52,.02],t:[-.2,.12],e:[.1,.4,0],f:[[-.2,.48,-.08],[.08,.46,.08]]},
+ 83:{b:[0,0,0,0,.02,0],h:[0,1.08,-.24],s:[0,1.5,-.06],t:[0,0],e:[-.2,0,0],f:[[-.15,.46,-.14],[.15,.44,-.02]]},
+ 88:{b:[-.22,0,0,0,.2,-.02],h:[0,1.22,-.14],s:[0,1.58,.06],t:[-.12,0],e:[.1,0,0],f:[[-.16,.62,-.74],[.18,.66,.62]],arc:[[-.1,.12,0],[.1,.15,0]]}});PTS[82]=PTS[87]=PTS[81];
 /* Wheelie-Tricks. Alle Punkte gelten für die waagerechte Maschine und kippen mit ihr um das Hinterrad */
 {const z=[0,0,0,0,0,0],o={b:z,t:[0,0],e:[0,0,0]},W9={28:{...o,h:[0,1.08,-.55],s:[.03,1.5,-.08],t:[-.35,-.06],e:[0,-.25,0],m:[[-.78,1.9,-.2],null]},29:{...o,h:[0,1.04,-.52],s:[0,1.55,-.26],m:[[-.86,1.84,-.2],[.86,1.84,-.2]]},30:{...o,h:[-.04,1.06,-.52],s:[-.03,1.5,-.05],f:[null,[.78,.86,.12]],arc:[null,[.1,.15,.1]]},
   31:{...o,h:[0,1.66,-.6],s:[0,1.98,-.18],f:[[0,-.07,.04,-.06],[0,.07,.04,-.06]],arc:[[-.24,.1,-.05],[.24,.1,-.05]]},32:{...o,h:[0,1.16,-.14],s:[0,1.66,-.32],e:[.1,0,0],f:[[-.17,1.12,.66],[.17,1.12,.66]],arc:[[-.3,.5,.05],[.3,.5,.05]]},33:{...o,h:[0,1.16,-.12],s:[0,1.64,-.26],f:[[-.66,1.02,.42],[.66,1.02,.42]],arc:[[-.1,.3,.1],[.1,.3,.1]]},
   34:{...o,h:[.14,1.05,-.5],s:[.06,1.5,-.12],t:[.35,0],e:[0,-.3,0],f:[[.4,.62,-.22],[.52,.7,.1]],arc:[[.1,.75,-.5],[.1,.15,0]]},35:{...o,h:[0,1.5,-.36],s:[0,1.8,.04],f:[[0,-.1,.12,.36],[0,.1,.12,.36]],arc:[[-.22,.1,.1],[.22,.1,.1]]},36:{...o,h:[0,.98,-.7],s:[0,1.42,-.2],e:[-.25,0,0]}};
  for(const k in W9)PTS[k]=k==='28'?{...PTS[27],b:z,o:0}:k==='29'?{...PTS[3],b:z}:k==='30'?{b:z,h:[.03,1.14,-.12],s:[.02,1.56,.03],t:[0,0],e:[0,0,0],f:[null,[.6,.75,.2]]}:PTS[26];PTS.W9=W9}
-for(let i=20;i<37;i++){PT[i]=PTS[i];HL[i]=[.32,0,0,.03,.03]}for(const k in PTS.W9)PT[k]=PTS.W9[k];
+for(let i=20;i<37;i++){PT[i]=PTS[i];HL[i]=[.32,0,0,.03,.03]}for(let i=79;i<89;i++)HL[i]=[.3,0,0,.04,.04];for(const k in PTS.W9)PT[k]=PTS.W9[k];
 /* Der hintere Fuß stößt sich ab: aufsetzen, nach hinten drücken, im Bogen wieder nach vorn */
 const sFuss=(v,k)=>{const p=((B.ped%TAU)+TAU)%TAU/TAU,a=p<.45?p/.45:0,t=p<.45?0:(p-.45)/.55;v.lerp(V(-.2,p<.45?.055:.055+Math.sin(t*PI)*.2,p<.45?mix(.3,-.5,a):mix(-.5,.3,t*t*(3-2*t))),k)};
-/* Bri Flip: der ganze Scooter schwingt an den Händen einmal seitlich über den Kopf */
-function sBri(){const f=((B.ra%TAU)+TAU)%TAU,k=ss(0,.9,f)*ss(TAU,TAU-.9,f);if(f<.002||f>TAU-.002)return 0;const l=v0.set(0,HD[1]+GRP[1],HD[2]+GRP[2]),P=l.clone().applyQuaternion(bk.quaternion).add(bk.position);P.y+=k*.36;P.z+=k*.1;bk.rotation.z+=B.ra;bk.position.copy(P).sub(l.clone().applyQuaternion(bk.quaternion));return k}
+/* Welche Achse ein Trick dreht: w Deck um die Lenkachse, b Lenker, r der ganze Scooter seitlich an den Händen, f der ganze Scooter über den Lenker nach vorn */
+const STX={0:'w',21:'w',24:'w',79:'w',85:'w',1:'b',20:'r',25:'r',83:'r',86:'r',81:'f',82:'f',87:'f'},SPIN9=[0,20,21,23,24,25,79,80,81,82,83,84,85,86,87],KLZ=.8,sSpin=a=>clamp(SPIN9.reduce((s,n)=>s+a(n),0),0,1);
+/* Tempo je Achse. Bar to Whip dreht erst den Lenker, dann das Deck, beim Buttercup laufen beide gegeneinander, beim Pot Flip kommen drei Heelwhips auf einen Bri Flip */
+function sDreh(n,t,d){if(n===83)B.um=1;else if(Math.abs(B.ra-Math.round(B.ra/TAU)*TAU)<.03||n>=0&&STX[n]==='r')B.um=0;
+ /* Kickless: aus den Handgelenken halb hinausschicken und wieder zurückziehen */if(n===80){const x=(t/KLZ)%1;[B.wa,B.wv]=spr(B.wa,B.wv,B.w0*TAU-2.9*Math.sin(PI*Math.min(1,x*1.12)),24,.9,d)}
+ return[...(n===80?[]:[['wa','wv',({0:10.5,79:t<.2?0:12,21:-10.5,23:t<.42?11:-11,84:t<.42?-11:11,24:10.5,85:t<.5?0:11.5,86:-16.5,87:9.2})[n]||0]]),['ba','bv',n===1?-13:n===24?-10.5:n===85&&t<.5?-13:0],['ra','rk',({20:10,25:-10,83:9,86:5.5})[n]||0],['fa','fv',({81:9.5,82:-9.5,87:9.2})[n]||0]]}
+/* Der ganze Scooter schwingt an der Hand einmal herum. Bri Flip: seitlich über den Kopf. Umbrella: quer vor dem Körper im Kreis. Front und Back Scoot: neben dem Körper über den Lenker */
+const sbM=x=>((x%TAU)+TAU)%TAU,sbE=(f,a)=>ss(0,a,f)*ss(TAU,TAU-a,f),sbQ=new THREE.Quaternion,sbZ=new V3(0,0,1),sbX=new V3(1,0,0);
+function sBri(){const f=sbM(B.ra),r=sbM(B.fa),n=x=>x<.002||x>TAU-.002;if(n(f)&&n(r))return 0;const l=v0.set(0,HD[1]+GRP[1],HD[2]+GRP[2]),P=l.clone().applyQuaternion(bk.quaternion).add(bk.position);let k=0;
+ if(!n(f)){if(B.um){k=sbE(f,1.1);P.y+=k*.42;P.z+=k*.42;bk.quaternion.premultiply(sbQ.setFromAxisAngle(UP,k*PI/2)).premultiply(sbQ.setFromAxisAngle(sbZ,B.ra))}else{k=sbE(f,.9);P.y+=k*.36;P.z+=k*.1;bk.rotation.z+=B.ra}}
+ if(!n(r)){const e=sbE(r,.7);P.x+=e*.56;P.y+=e*.24;P.z+=e*.2;bk.quaternion.multiply(sbQ.setFromAxisAngle(sbX,B.fa));k=Math.max(k,e)}
+ bk.position.copy(P).sub(l.clone().applyQuaternion(bk.quaternion));return k}
 
 /* Beim Whip: Beine anziehen, solange das Deck außen herum schwingt, und strecken, wenn es wieder unter den Füßen ankommt */
-const sZieh=()=>{const p=Math.abs(wrap(B.wa))+Math.abs(wrap(B.ra));return B.g?0:Math.sin(Math.min(PI,p)/2)**2};
+const sZieh=()=>{const p=Math.abs(wrap(B.wa))+Math.abs(wrap(B.ra));return B.g?0:Math.max(Math.sin(Math.min(PI,p)/2)**2,sbE(sbM(B.fa),.45))};
 /* ---------- Combo ----------
    Tricks, Grinds, Manuals und Quarter-Airs direkt hintereinander zählen zusammen. Wer länger als anderthalb Sekunden nur rollt oder stürzt, beendet sie */
 const KT={n:0,p:0,t:0};

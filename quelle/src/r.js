@@ -62,7 +62,7 @@ function rFahrt(dt){if(!RI.length)return;const cx=CA.position.x,cz=CA.position.z
   else if(r.cw){n=r.po;w=r.pw}
   else if(r.air){const q=r.air/r.tf;if(r.tf>.62&&!r.fz&&q>.12&&q<.78&&r.tn>=0){n='trick'+Math.min(r.tn,r.b.tr.length-1,r.P.trick2?2:1);w=ss(.4,1,r.tf)}else{n='luft';w=1}}
   else{let a=r.gr?.7:0;if(!r.skt)for(const f of OTR[r.t].f){const q=f.s+f.L-r.l;if(q>0&&q<8)a=ss(8,3,q)}w=Math.max(a,r.ld*.9);n='tief'}
-  /* echte Drehung für Whip und Heelwhip, der Lenker dreht beim Barspin nicht mit */r.dr=r.fl9=0;if(r.air&&n[0]==='t'){const t=r.b.tr[+n[5]],q=s5((r.air/r.tf-.16)/.58);r.fl9=SKF[t]?t:0;r.fq9=TAU*q;if(t===0||t===21)r.dr=(t?-1:1)*TAU*q}
+  /* echte Drehung für Whip und Heelwhip, der Lenker dreht beim Barspin nicht mit */r.dr=r.fl9=0;if(r.air&&n[0]==='t'){const t=r.b.tr[+n[5]],q=s5((r.air/r.tf-.16)/.58);r.fl9=SKF[t]?t:0;r.fq9=TAU*q;if(t===0||t===21||t===79)r.dr=(t===21?-1:1)*TAU*q;if(t===80)r.dr=-2.9*Math.sin(PI*q)}
   rGew(r,n,w,k);potO?potR(r):rSatz(r);
   if(r.skt){p=r.pi;ro=0}else if(r.cw){p=0;ro=r.ro9||0}else if(!r.fix){const e=.7,s=Math.sin(r.a),c=Math.cos(r.a);p=r.air?Math.atan2(r.vy,Math.max(5,r.v))*.8:Math.atan((oY(r.x+s*e,r.z+c*e)-oY(r.x-s*e,r.z-c*e))/(2*e));const t=OTR[r.t],i=Math.min(t.m,r.l/t.ds|0);ro=r.air||st?0:clamp(t.K[i]*r.v*r.v/9.81*.8,-(r.b.mx===5?.95:.6),r.b.mx===5?.95:.6)}
   r.pn=dt?(r.pn||0)+(p-(r.pn||0))*Math.min(1,dt*14):p;r.rn=(r.rn||0)+(ro-(r.rn||0))*Math.min(1,dt*7);G.position.set(r.x,r.y,r.z);G.rotation.set(-r.pn,r.a,-r.rn,'YXZ');r.J.rotation.x=r.fz&&r.air?r.fz*TAU*s5(clamp((r.air/r.tf-.06)/.84,0,1)):0;
