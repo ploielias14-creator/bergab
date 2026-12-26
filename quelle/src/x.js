@@ -77,7 +77,7 @@ function btFrame(raw){const b=BT;if(b.want&&b.want!==b.sec&&performance.now()>b.
  mode='play';S.set.cam=1;pt=true;CA.aspect=w/h;R.setViewport(0,0,w,h);R.setScissor(0,0,w,h);R.setScissorTest(true);draw(raw);S.set.cam=c;mode=m;const s=R.domElement;v.getContext('2d').drawImage(s,0,s.height-H2,W2,H2,0,0,W2,H2)}
 /* Vier Kameras: Verfolger, Drohne von der Seite, Drohne von vorn, Filmer am Rand */
 function btCam(F){const p=BT.p,c=p.cam;if(!c)return;const a=W.lerp(W.A,B.dead?B.s:B.s),sx=Math.cos(a)*p.sd,sz=-Math.sin(a)*p.sd,fx=Math.sin(a),fz=Math.cos(a);let f=56;
- const R=W.ramps[p.q.r],lip=R.s+R.lip,ly=W.H(lip-.1,0);
+ const R=W.ramps[p.q.r];if(!R)return;const lip=R.s+R.lip,ly=W.H(lip-.1,0);
  if(c===3){/* auf Höhe der Kante, neben der Flugbahn, so verdeckt keine Rampe den Fahrer */const s=R.to?mix(lip,R.to,.6):lip+9;W.pos(s,p.sd*6.5,CA.position);CA.position.y=Math.max(W.H(s,p.sd*6.5)+1.5,ly+1);CA.position.y=Math.max(CA.position.y,hAt(CA.position)+.8);const d=CA.position.distanceTo(F);f=clamp(2*Math.atan(3/d)*180/PI,14,66)}
  else{const[u,g,y]=c===1?[5.2,-.6,1]:[2.6,4.8,1.1];CA.position.set(F.x+sx*u+fx*g,F.y+y,F.z+sz*u+fz*g);/* über die Kante schauen, solange er noch die Rampe hochfährt */const k=ss(lip-15,lip-6,B.s)*(1-ss(lip+3,lip+14,B.s));if(c===2)CA.position.y=Math.max(CA.position.y,mix(CA.position.y,ly+1.9,k));CA.position.y=Math.max(CA.position.y,hAt(CA.position)+.6)}
  CA.fov=f;CA.lookAt(F.x,F.y+(B.dead?.2:.95),F.z)}
