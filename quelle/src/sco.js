@@ -81,11 +81,13 @@ for(let i=20;i<37;i++){PT[i]=PTS[i];HL[i]=[.32,0,0,.03,.03]}for(let i=79;i<89;i+
 /* Der hintere Fuß stößt sich ab: aufsetzen, nach hinten drücken, im Bogen wieder nach vorn */
 const sFuss=(v,k)=>{const p=((B.ped%TAU)+TAU)%TAU/TAU,a=p<.45?p/.45:0,t=p<.45?0:(p-.45)/.55;v.lerp(V(-.2,p<.45?.055:.055+Math.sin(t*PI)*.2,p<.45?mix(.3,-.5,a):mix(-.5,.3,t*t*(3-2*t))),k)};
 /* Welche Achse ein Trick dreht: w Deck um die Lenkachse, b Lenker, r der ganze Scooter seitlich an den Händen, f der ganze Scooter über den Lenker nach vorn */
-const STX={0:'w',21:'w',24:'w',79:'w',85:'w',1:'b',20:'r',25:'r',83:'r',86:'r',81:'f',82:'f',87:'f'},SPIN9=[0,20,21,23,24,25,79,80,81,82,83,84,85,86,87],KLZ=.8,sSpin=a=>clamp(SPIN9.reduce((s,n)=>s+a(n),0),0,1);
-/* Tempo je Achse. Bar to Whip dreht erst den Lenker, dann das Deck, beim Buttercup laufen beide gegeneinander, beim Pot Flip kommen drei Heelwhips auf einen Bri Flip */
+/* Wer den Buttercup zu früh loslässt, hat nur den ersten Teil gemacht */
+const tnName=i=>i!==24?TN[i]:Math.abs(B.wa/TAU-B.w0)>1.5?TN[24]:Math.abs(B.ra/TAU-B.r9)>.5?'Tailwhip + Bri Flip':TN[0];
+const STX={0:'w',21:'w',79:'w',85:'w',1:'b',20:'r',25:'r',83:'r',86:'r',81:'f',82:'f',87:'f'},SPIN9=[0,20,21,23,24,25,79,80,81,82,83,84,85,86,87],KLZ=.8,sSpin=a=>clamp(SPIN9.reduce((s,n)=>s+a(n),0),0,1);
+/* Tempo je Achse. Bar to Whip dreht erst den Lenker, dann das Deck, beim Buttercup kommen Tailwhip, Bri Flip und noch ein Tailwhip nacheinander, beim Pot Flip kommen drei Heelwhips auf einen Bri Flip */
 function sDreh(n,t,d){if(n===83)B.um=1;else if(Math.abs(B.ra-Math.round(B.ra/TAU)*TAU)<.03||n>=0&&STX[n]==='r')B.um=0;
  /* Kickless: aus den Handgelenken halb hinausschicken und wieder zurückziehen */if(n===80){const x=(t/KLZ)%1;[B.wa,B.wv]=spr(B.wa,B.wv,B.w0*TAU-2.9*Math.sin(PI*Math.min(1,x*1.12)),24,.9,d)}
- return[...(n===80?[]:[['wa','wv',({0:10.5,79:t<.2?0:12,21:-10.5,23:t<.42?11:-11,84:t<.42?-11:11,24:10.5,85:t<.5?0:11.5,86:-16.5,87:9.2})[n]||0]]),['ba','bv',n===1?-13:n===24?-10.5:n===85&&t<.5?-13:0],['ra','rk',({20:10,25:-10,83:9,86:5.5})[n]||0],['fa','fv',({81:9.5,82:-9.5,87:9.2})[n]||0]]}
+ return[...(n===80?[]:[['wa','wv',({0:10.5,79:t<.2?0:12,21:-10.5,23:t<.42?11:-11,84:t<.42?-11:11,24:t<.46||t>.94&&t<1.42?14:0,85:t<.5?0:11.5,86:-16.5,87:9.2})[n]||0]]),['ba','bv',n===1?-13:n===85&&t<.5?-13:0],['ra','rk',({20:10,24:t>=.46&&t<=.94?13:0,25:-10,83:9,86:5.5})[n]||0],['fa','fv',({81:9.5,82:-9.5,87:9.2})[n]||0]]}
 /* Der ganze Scooter schwingt an der Hand einmal herum. Bri Flip: seitlich über den Kopf. Umbrella: quer vor dem Körper im Kreis. Front und Back Scoot: neben dem Körper über den Lenker */
 const sbM=x=>((x%TAU)+TAU)%TAU,sbE=(f,a)=>ss(0,a,f)*ss(TAU,TAU-a,f),sbQ=new THREE.Quaternion,sbZ=new V3(0,0,1),sbX=new V3(1,0,0);
 function sBri(){const f=sbM(B.ra),r=sbM(B.fa),n=x=>x<.002||x>TAU-.002;if(n(f)&&n(r))return 0;const l=v0.set(0,HD[1]+GRP[1],HD[2]+GRP[2]),P=l.clone().applyQuaternion(bk.quaternion).add(bk.position);let k=0;
