@@ -56,8 +56,9 @@ if(S.day!==TR[5].day){S.day=TR[5].day;delete S.best[5]}
 const save=()=>{try{localStorage.setItem('bergab3d',JSON.stringify(S))}catch(e){}};
 
 /* ---------- Strecke: Mittellinie in Metern, u = Abstand nach links ---------- */
+/* nSd: Startzahl der Endlos-Strecke, wenn man bei einem Freund mitfährt */let nSd=0;
 class World{
- constructor(t){this.t=t;this.wd=t.wd||0;this.sn=t.sn?1:0;this.r=rnd(t.seed||Date.now()&1e6);this.ph=this.r()*50;this.X=[];this.Z=[];this.A=[];this.K=[];this.Y=[];this.M=[];this.ramps=[];this.ob=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.bst=[];
+ constructor(t){this.t=t;this.wd=t.wd||0;this.sn=t.sn?1:0;this.r=rnd(this.sd=t.seed||nSd||Date.now()&1e6);nSd=0;this.ph=this.r()*50;this.X=[];this.Z=[];this.A=[];this.K=[];this.Y=[];this.M=[];this.ramps=[];this.ob=[];this.hints=[];this.cp=[];this.rg=[];this.dec=[];this.bst=[];
   this.x=this.z=this.a=this.y=0;this.sl=-.12;this.last='';this.near=[];
   this.seg(30,0,-.2);
   if(t===TR[0]){this.hints=KEYB?[[4,'A und D lenken, S bremst'],[34,'Baumstamm! Leertaste für Hop'],[74,'W A S D: Flip oder Spin. Bei Grün loslassen'],[54,'Leertaste halten, an der Kante loslassen: Pop'],[128,'In der Luft Pfeiltaste halten: Trick, mit Q dazu noch neun mehr']]:[[4,'Linker Daumen: lenken, nach unten bremsen'],[34,'Baumstamm! Rechts tippen für Hop'],[74,'Links ziehen: Flip oder Spin. Bei Grün loslassen'],[54,'Rechts halten, an der Kante loslassen: Pop'],[128,'In der Luft rechts wischen und halten: Trick, vom Plus-Knopf aus noch neun mehr']];
