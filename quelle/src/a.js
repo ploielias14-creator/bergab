@@ -235,7 +235,7 @@ function begin(t,s){ckX=0;REC=[];skN=0;if(W)clearWorld();W=t.open?new OWorld:new
    0 Bike, 1 Motocross, 2 Pit Bike, 3 Stark, 4 Surron, 5 MotoGP, 6 Reiseenduro, 7 Street-Scooter, 8 Dirt-Scooter, 9 Skateboard, 10 Snowboard, 11 Ski */
 const HPW=[[5,1.9,.5,.4],[2.7,1.7,.65,.2],[3.1,1.8,.55,.24],[2.9,1.8,.6,.2],[3.5,1.9,.55,.28],[1.2,.7,.8,.05],[1.9,1.2,.75,.1],[4,2.1,.4,.2],[3.7,1.9,.45,.18],[3.6,2,.35,0],[3.4,1.7,.4,0],[3.1,1.6,.4,0]],
 
- /* Enduro, Hardtail, BMX, Downhill, Dirtbike, Trailbike: leichte Räder kommen höher, schwere weniger hoch */HPF=[1,1.03,1.1,.9,1.08,1.04],hpW=()=>HPW[mxTy()]||HPW[0],
+ /* Enduro, Hardtail, BMX, Downhill, Dirtbike, Trailbike: leichte Räder kommen höher, schwere weniger hoch */HPF=[1,1.03,1.1,.9,1.08,1.04,1.03],hpW=()=>HPW[mxTy()]||HPW[0],
  /* Im Stand bekommt man ein Bike oder Motorrad kaum hoch, dafür braucht es etwas Fahrt */
  hpV=p=>{const w=hpW();return(w[0]+p*w[1])*(mxTy()?1:HPF[look().fr]||1)*(SCO?sW('sho'):mix(.72,1,clamp(B.v/3,0,1)))},
  /* Neigung beim Hop: erst kommt das Vorderrad, dann zieht man das Hinterrad nach */
