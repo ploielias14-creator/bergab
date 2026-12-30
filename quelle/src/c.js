@@ -58,7 +58,7 @@ function rsKam(){/* Kamera und Körper neu aufsetzen, dort können kaputte Werte
 function rsWelt(n){const ok=rsOk(),q=oLast&&oLast.every(Number.isFinite)?oLast:null;B.fall=0;if(n===1&&ok)try{W.back();if(rsOk())return}catch(e){}
  cAus();oRun=null;mR=null;const z=ok&&n===2&&cIn(B.u,B.s)?[CTX-146,CTZ+3,PI/2]:ok&&n===2&&sIn(B.u,B.s)?[SPX-22,SPZ+5.1,PI/2]:n===1&&q?q:[-16,-790,.5];oAt(...z);oLast=z;B.safe=1.2}
 /* Auf der Strecke: letzter Kontrollpunkt, beim zweiten Mal von vorn */
-function rsBahn(n){if(CO&&!B.dead)crashes++;if(n>1&&!CO||!cur.len||!rsOk())return play(cur);let c=8;for(const q of W.cp)if(q<B.s-1)c=q;spawn(Math.max(8,c-5),cur.mega?16:8)}
+function rsBahn(n){if(CO&&!B.dead)crashes++;if(n>1&&!CO||!cur.len||!rsOk())return play(cur);let c=8;for(const q of W.cp)if(q<B.s-1)c=q;spawn(Math.max(8,c-5),cur.hs?11:cur.mega?16:8)}
 function neu(){if(phOn)phone(false);if(FO){FO=null;$('fo').hidden=true;phResume()}
  if(mode==='haus'||mode==='hkarte'||mode==='wasch'||mode==='malen')return haus();if(mode==='gondel')oAus();if(mode==='end')return CO||$('hud').hidden===false?0:play(cur);if(mode==='pause'){$('over').hidden=true;$('pad').hidden=$('hud').hidden=false;mode='play';audio()}
  if(mode!=='play')return;if(B.done)return finish();const t=performance.now();const ck=ckDa()&&!CD;rsN=t-rsT<(ck?1300:4000)?rsN+1:1;rsT=t;reset();flow=0;$('pops').replaceChildren();

@@ -2,7 +2,7 @@
    Jeder Spieler hat einen festen Code. Wer den Code eines anderen eingibt, schickt eine Anfrage. Erst wenn der andere annimmt, sehen sich beide.
    Die Geräte reden direkt miteinander, ein öffentlicher Vermittler (PeerJS) stellt nur den Kontakt her. In der privaten Version auf claude.ai läuft es über den Raum der Seite.
    Jede Freundschaft hat ein gemeinsames Geheimnis. Beide beweisen beim Verbinden, dass sie es kennen, ohne es zu verraten */
-const NV=1,NAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',NPR='slopestorm-',nZu=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>NAB[b%31]).join(''),
+const NV=2,NAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',NPR='slopestorm-',nZu=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>NAB[b%31]).join(''),
  nId=s=>{s=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');return s.length===8&&[...s].every(c=>NAB.includes(c))?s:''},nCo=i=>i.slice(0,4)+'-'+i.slice(4),
  nNa=s=>String(s??'').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14),nTk=t=>typeof t==='string'&&/^[A-Z0-9]{24}$/.test(t);
 /* SHA-256, denn crypto.subtle fehlt auf manchen Seiten */

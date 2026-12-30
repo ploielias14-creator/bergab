@@ -1828,4 +1828,21 @@ Zug-Gap|Train Gap
 Drei am Stück|Three in a row
 , neue Bestzeit|, new best time
 , Bestzeit {}|, best time {}
+Hot Shots Leogang|Hot Shots Leogang
+Hot Shots, Leogang: 3,3 km und 352 Höhenmeter|Hot Shots, Leogang: 3.3 km and 352 m of descent
+Drop am Einstieg|Drop to start with
+Wellen: drücken oder springen|Rollers: pump or jump them
+Großer Table|Big table
+Step-down: es geht tief hinunter|Step-down: it drops a long way
+Der Hip: in der Luft zur Seite|The hip: sideways in the air
+Große Anlieger: hoch hineinfahren|Big berms: ride in high
+Wallride: außen an der Holzwand hoch|Wallride: up the wooden wall on the outside
+Northshore: über die Holzbrücke|North shore: over the wooden bridge
+Gleich kommt der Flow Link|The Flow Link is just ahead
+BERGSTATION|TOP STATION
+MITTELSTATION|MID STATION
+1.762 m|1,762 m
+L03 schwarz|L03 black
+zur Mittelstation|to the mid station
+Wallride {} s|Wallride {} s
 `;
