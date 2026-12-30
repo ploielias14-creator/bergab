@@ -46,7 +46,7 @@ Object.assign(TH,{lawi:{top:'#2c5cab',hor:'#ffd9ae',sun:'#ffd69a',amb:.6,dir:.85
 TR.push({n:'Lawinenhang',l:'Ski, Board',c:'#e8481c',th:'lawi',seed:577,d:.7,len:1750,t:98,p:14000,snow:'hdcf1mhcR2fcmh1',wd:4.5,sn:1,law:1});
 /* Hot Shots, Bikepark Leogang: 3.300 m lang, 352 Höhenmeter, 2,5 m breit, von der Bergstation der Asitzbahn bis zum Flow Link. Der Bau steht in hot.js */
 TH.leo={top:'#2a80cf',hor:'#d6e6ec',sun:'#fff1cf',amb:.62,dir:.8,g:['#5f8f42','#4b7737','#86aa52'],trail:['#a07a56','#856245'],m:['#7f878d','#a9adab','#efeae0'],pine:['#2c6a40','#1f5032'],rock:'#a3a49e',tuft:'#7fb04c',dust:'#c09a72',cow:1,st:1};
-TR.push({n:'Hot Shots Leogang',l:'Jumpline',c:'#17150f',th:'leo',seed:613,d:.85,len:3300,t:285,p:40000,mega:'-',hs:'DotSthoSTfWtNSttnSWoTStnfSTotSnTWtSTot',ofs:.0365});
+TR.push({n:'Hot Shots Leogang',l:'Jumpline',c:'#17150f',th:'leo',seed:613,d:.85,len:3300,t:285,p:40000,mega:'-',hs:'DotSthoSTfWtNSttnSWoTStnfSTotSnTWtSTot',ofs:.0353});
 const EVA=13,EVB=28,ORD=[0,15,12,14,13,1,4,2,5,11,7,6,8,9,10,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
