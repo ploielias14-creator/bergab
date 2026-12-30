@@ -29,7 +29,7 @@ function nHoer(c,o){if(c.zu||!o||typeof o!=='object'||Array.isArray(o))return;/*
   if(o.v!==NV){if((f||a)&&!c.v9){c.v9=1;nWa.set(i,{alt:1,z:Date.now()+6e4,n:9});nInfo(c.n+' hat eine andere Spielversion. Ladet beide die neueste')}return nVer(c)}
   if(f){f.n=c.n;save();nBe(c,f.t)}else if(a){a.n=c.n;save();nSend(c,{k:'an',t:a.t});nBe(c,a.t);nUi()}return}
  if(!c.hi)return;
- if(o.k==='be'){const f=nF(i),a=d.o.find(q=>q.i===i),q=f||a;if(!q){if(!d.r.some(r=>r.i===i))nSend(c,{k:'un'});return}if(typeof o.h!=='string'||o.h!==nSha(q.t+'|'+c.z+'|'+i))return;if(!f){nWeg(d.o,i);d.f.push({i,n:c.n,t:a.t});save();nInfo(c.n+' hat deine Anfrage angenommen!');snd('win')}if(!c.ok)nLive(c);return}
+ if(o.k==='be'){const f=nF(i),a=d.o.find(q=>q.i===i),q=f||a;if(!q){if(!d.r.some(r=>r.i===i))nSend(c,{k:'un'});return}if(typeof o.h!=='string'||o.h!==nSha(q.t+'|'+c.z+'|'+i))return;if(!f){nWeg(d.o,i);d.f.push({i,n:c.n,t:a.t});save();nInfo(c.n+' hat deine Anfrage angenommen!');snd('win')}if(d.r.some(r=>r.i===i)){nWeg(d.r,i);save();nUi()}if(!c.ok)nLive(c);return}
  if(o.k==='an'){if(!nTk(o.t))return;const f=nF(i),a=d.o.find(q=>q.i===i);if(f&&f.t===o.t)return nBe(c,f.t);
   if(a){/* Beide haben sich gleichzeitig gefragt, dann sind sie Freunde. Es gilt das Geheimnis vom kleineren Code */const t=d.i<i?a.t:o.t;nWeg(d.o,i);nWeg(d.r,i);d.f.push({i,n:c.n,t});save();nBe(c,t);return nUi()}
   const r=d.r.find(q=>q.i===i);if(r){r.t=o.t;r.n=c.n}else{if(d.r.length>=20)return;d.r.push({i,n:c.n,t:o.t});nBanner(c.n+' möchte dein Freund sein',[['Annehmen',()=>nJa(i)],['Später',()=>{}]]);snd('coin')}save();return nUi()}
@@ -145,7 +145,7 @@ let nIt=0;function nInfo(s){const e=$('ni');e.textContent=s;e.hidden=false;clear
 let nBt=0;function nBanner(t,A,ms=14000){const e=$('nb');clearTimeout(nBt);if(!t){e.hidden=true;return}e.innerHTML=`<b></b><div>${A.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join('')}</div>`;e.firstChild.textContent=t;e.hidden=false;nBn=A;nBt=setTimeout(()=>e.hidden=true,ms)}
 $('nb').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;e.stopPropagation();$('nb').hidden=true;nBn[+b.dataset.i][1]()});
 const nLage=()=>({geht:'Verbinde …',da:'Du bist online',doppelt:'Mit diesem Code ist schon jemand online. Ist das Spiel noch in einem anderen Fenster offen?',netz:'Kein Kontakt zum Vermittler. Ich versuche es weiter',nie:'Dieser Browser kann keinen Mehrspieler'}[NZ]||'Du bist offline');
-const nRow=(n,s,A,k='')=>`<div class="nfr ${k}"><span><b>${esc(n)}</b><small>${esc(s)}</small></span><div>${A.map(([d,t,c])=>`<button data-n="${d}"${c?` class="${c}"`:''}>${t}</button>`).join('')}</div></div>`;
+const nRow=(n,s,A,k='')=>`<div class="nfr ${k}"><span><b translate="no">${esc(n)}</b><small>${esc(s)}</small></span><div>${A.map(([d,t,c])=>`<button data-n="${d}"${c?` class="${c}"`:''}>${t}</button>`).join('')}</div></div>`;
 let nZurueck=null,nFr='';
 function nListe(){const d=nS(),on=nOn();let h='';if(d.r.length)h+='<h3>Anfragen an dich</h3>'+d.r.map(q=>nRow(q.n,nCo(q.i),[['ja:'+q.i,'Annehmen','j'],['ne:'+q.i,'Ablehnen'],['bl:'+q.i,'Blockieren']])).join('');
  h+='<h3>Freunde</h3>'+(d.f.length?d.f.map(q=>{const c=NL.get(q.i),w=nWa.get(q.i)||{};if(nFr===q.i)return nRow(q.n,'Freundschaft wirklich beenden?',[['en:'+q.i,'Beenden','x'],['zu:','Behalten']]);const A=[];if(c&&c.st){if(c.st.w)A.push(['mi:'+q.i,'Mitfahren','j']);if(nZurueck&&nWelt()&&c.st.w!==nWelt())A.push(['ei:'+q.i,'Einladen'])}A.push(['fr:'+q.i,'Entfernen']);

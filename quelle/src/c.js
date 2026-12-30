@@ -85,7 +85,7 @@ function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,_r=0;let
  draw(mode==='pause'||mode==='end'?0:dt);if(mode==='play')clipCap(dt)}
 applySet();
 const hot=window.claude?.hot;
-function start(d){menu();const t0=d&&d.v3&&(d.m>=0&&S.maps[d.m]?mapTrack(S.maps[d.m]):TR[d.i]);if(t0?.len){play(t0,d.s);time=d.time;score=d.score;got=d.got;crashes=d.crashes;pause()}else if(tuNeu())tuFrag();nStart();requestAnimationFrame(frame)}
+function start(d){menu();const t0=d&&d.v3&&(d.m>=0&&S.maps[d.m]?mapTrack(S.maps[d.m]):TR[d.i]);if(t0?.len){play(t0,d.s);time=d.time;score=d.score;got=d.got;crashes=d.crashes;pause()}else if(!LGw)spFrag(()=>tuNeu()?tuFrag():menu());else if(tuNeu())tuFrag();nStart();requestAnimationFrame(frame)}
 hot?.snapshot?.(()=>mode==='play'||mode==='pause'?{v3:1,i:TR.indexOf(cur),m:S.maps.indexOf(cur.map),s:Math.max(8,[...W.cp].filter(c=>c<=B.s).pop()||0),time,score,got,crashes}:{});
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 </script></body></html>
