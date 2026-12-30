@@ -1845,4 +1845,158 @@ MITTELSTATION|MID STATION
 L03 schwarz|L03 black
 zur Mittelstation|to the mid station
 Wallride {} s|Wallride {} s
+Steindrop am Einstieg|Rock drop to start with
+Sharkfins: außen in die Flosse fahren und rausspringen|Sharkfins: ride into the fin on the outside and jump out
+Anleitung|Guide
+Steuerung, Tricks und Übungen|Controls, tricks and practice
+Mehr|More
+Tricks|Tricks
+Springen|Jumping
+Üben|Practice
+Übung|Practice
+Übung beenden|End practice
+Zur Anleitung|Back to the guide
+Geschafft! Genau so. Willst du gleich noch etwas üben?|You did it! Just like that. Want to practice something else?
+Tippe die Leertaste. Danach einmal länger halten und an der Kante loslassen.|Tap the space bar. Then hold it longer once and let go at the edge.
+Tippe rechts auf den Knopf. Danach einmal länger halten und an der Kante loslassen.|Tap the button on the right. Then hold it longer once and let go at the edge.
+Spring ab und halte eine Pfeiltaste. Vor der Landung loslassen.|Jump and hold an arrow key. Let go before you land.
+Spring ab, wische rechts und halte. Vor der Landung loslassen.|Jump, swipe on the right and hold. Let go before you land.
+Spring über einen großen Sprung und halte in der Luft S. Sobald der Name grün wird: loslassen.|Hit a big jump and hold S in the air. Let go as soon as the name turns green.
+Spring über einen großen Sprung und zieh in der Luft links nach unten. Sobald der Name grün wird: loslassen.|Hit a big jump and pull down on the left in the air. Let go as soon as the name turns green.
+Halte in der Luft A oder D. Bei 180, 360 oder 540 wird der Name grün: loslassen.|Hold A or D in the air. At 180, 360 or 540 the name turns green: let go.
+Zieh in der Luft links zur Seite. Bei 180, 360 oder 540 wird der Name grün: loslassen.|Pull sideways on the left in the air. At 180, 360 or 540 the name turns green: let go.
+Spring ab und halte Pfeil links. Das Heck kommt herum. Loslassen, dann dreht es zurück.|Jump and hold the left arrow. The rear swings around. Let go and it comes back.
+Spring ab, wische rechts nach links und halte. Das Heck kommt herum. Loslassen, dann dreht es zurück.|Jump, swipe left on the right side and hold. The rear swings around. Let go and it comes back.
+Spring ab und halte E. Beine strecken, kreuzen, loslassen.|Jump and hold E. Stretch your legs, cross them, let go.
+Spring ab und halte rechts, ohne zu wischen. Beine strecken, kreuzen, loslassen.|Jump and hold on the right without swiping. Stretch your legs, cross them, let go.
+Halte Shift. Bleib eine Sekunde auf dem Hinterrad.|Hold Shift. Stay on the rear wheel for one second.
+Halte den Manual-Knopf. Bleib eine Sekunde auf dem Hinterrad.|Hold the Manual button. Stay on the rear wheel for one second.
+Halte S und dazu A oder D. Das Hinterrad rutscht weg.|Hold S together with A or D. The rear wheel slides out.
+Zieh links schräg nach unten. Das Hinterrad rutscht weg.|Pull diagonally down on the left. The rear wheel slides out.
+A nach links, D nach rechts|A goes left, D goes right
+Links mit dem Daumen ziehen|Drag with your left thumb
+S halten|Hold S
+Links nach unten ziehen|Pull down on the left
+Treten oder Gas geben|Pedal or open the throttle
+Gas geben|Throttle
+Links nach oben, bei Motorrädern und in der Oberwelt|Push up on the left, on motorcycles and in the overworld
+Bremsen und gleichzeitig lenken|Brake and steer at the same time
+Auf dem Hinterrad rollen. S hebt das Vorderrad, W senkt es|Roll on the rear wheel. S lifts the front wheel, W lowers it
+Auf dem Hinterrad rollen. Links nach unten hebt das Vorderrad, nach oben senkt es|Roll on the rear wheel. Pulling down on the left lifts the front wheel, pushing up lowers it
+Stecken geblieben? Zweimal drücken startet ganz von vorn|Stuck? Press twice to start all over
+Setzt einen Punkt, an dem du nach einem Sturz weiterfährst|Sets a spot where you carry on after a crash
+Perspektive|Camera view
+Nah, normal, weit oder aus dem Helm|Close, normal, far or from the helmet
+Der Kamera-Knopf oben: nah, normal, weit oder aus dem Helm|The camera button at the top: close, normal, far or from the helmet
+Hop und Pop|Hop and pop
+Leertaste|Space
+Tippen ist ein Hop. Halten und an der Kante loslassen gibt viel mehr Höhe|A tap is a hop. Holding and letting go at the edge gives you much more height
+In der Luft halten, bis der Name grün ist|Hold in the air until the name is green
+In der Luft zur Seite halten|Hold sideways in the air
+Flip nach hinten und Drehung zusammen|Backflip and spin together
+Flach in der Luft drehen|Spin flat in the air
+Die wichtigste Regel: Sobald der Name grün wird und ✓ zeigt, loslassen. Dann landest du gerade.|The most important rule: let go as soon as the name turns green and shows ✓. Then you land straight.
+Bike und Motorrad|Bike and motorcycle
+In der Luft halten, vor der Landung loslassen. Zwei Pfeile zusammen sind schräg.|Hold in the air, let go before you land. Two arrows together go diagonal.
+In der Luft rechts wischen und halten, vor der Landung loslassen. Weiter wischen gibt mehr Style.|Swipe on the right in the air and hold, let go before you land. Swiping further gives more style.
+Dein erster Trick|Your first trick
+Fang mit Superman oder Tabletop an|Start with a Superman or a Tabletop
+In der Luft halten|Hold in the air
+Beine nach hinten strecken|Stretch your legs out behind you
+Das Heck schwenkt zur Seite|The rear swings out to the side
+Das Bike dreht sich einmal unter dir|The bike spins once underneath you
+Das Bike flach neben dich legen|Lay the bike flat beside you
+Der Lenker dreht sich einmal|The handlebar spins once
+Beide Hände weg vom Lenker|Both hands off the bar
+Beide Füße zur Seite|Both feet out to the sides
+Ein Bein über das Oberrohr|One leg over the top tube
+Eine Hand am Sattel, die Beine gestreckt und gekreuzt|One hand on the seat, legs stretched and crossed
+Ein Bein hinter dem Bike auf die andere Seite|One leg behind the bike to the other side
+Ans Vorderrad greifen|Grab the front tire
+Gestreckt fliegen, eine Hand am Sattel|Fly stretched out, one hand on the seat
+Auf dem Sattel stehen|Stand on the seat
+Lenker quer, eine Hand am Sattel|Bar turned sideways, one hand on the seat
+Lenker verdrehen, ein Fuß weg|Cross the bar up, one foot off
+Das Bike kopfüber neben dich drehen|Turn the bike upside down beside you
+Beide Beine auf eine Seite|Both legs to one side
+Nach hinten an den Sattel greifen|Reach back to the seat
+Whip halten und das Vorderrad nach unten eindrehen|Hold a whip and turn the front wheel down
+Whip halten und das Bike flach drücken|Hold a whip and push the bike flat
+Sauber landen|Land clean
+Beide Räder zugleich und gerade in Fahrtrichtung|Both wheels together and straight ahead
+Kombinieren|Combine
+Flip, Drehung und Trick in einem Sprung zählen zusammen|A flip, a spin and a trick in one jump add up
+Jeder saubere Trick füllt den Flow-Balken. Voller Balken heißt mehr Punkte|Every clean trick fills the flow bar. A full bar means more points
+Abwechseln|Mix it up
+Immer derselbe Trick bringt im Contest weniger|The same trick over and over scores less in a contest
+Bei Hot Shots außen an der Holzwand hochfahren|Ride up the wooden wall on the outside at Hot Shots
+Bei Hot Shots außen in die Flosse fahren und über die Spitze springen|Ride into the fin on the outside at Hot Shots and jump off the tip
+Drei je Strecke: ohne Sturz, unter der Zeit, genug Punkte|Three per track: no crash, under the time, enough points
+Viral gehen|Going viral
+Lande gute Tricks, öffne Wischi am Handy und poste den Clip mit der höchsten Viral-Chance|Land good tricks, open Wischi on the phone and post the clip with the best viral chance
+Schick deinen Code oder eine Einladung. Ihr fahrt zusammen, macht Rennen und vergleicht Bestzeiten|Send your code or an invitation. You ride together, race and compare best times
+Teile tauschen, Farben wählen und dein Bike bemalen|Swap parts, pick colors and paint your bike
+Gibt es für Fahrten, Aufgaben, Karriere und Wischi. Damit kaufst du Teile und Bikes|You get them for runs, tasks, career and Wischi. Use them to buy parts and bikes
+Schlafen, kochen, Bike waschen und Geschichten vom Trail|Sleep, cook, wash your bike and stories from the trail
+Drei Läufe im Jibpark mit Jury|Three runs in the jib park with judges
+Alles offen. Mit M suchst du auf der Karte ein Ziel aus|Everything is open. Press M to pick a destination on the map
+{} Mio.|{}M
+Viral|Viral
+VIRAL!|VIRAL!
+Viral-Chance {} %|Viral chance {}%
+{} Aufrufe|{} views
+Trick des Tages: {}|Trick of the day: {}
+Trick des Tages: {}. Er bringt am meisten.|Trick of the day: {}. It helps the most.
+Den Trick hattest du gerade erst. Mach mal was Neues.|You just did that trick. Try something new.
+Häng noch einen Flip oder eine Drehung dran.|Add a flip or a spin.
+Höher springen, länger halten: Mehr Punkte helfen.|Jump higher, hold longer: more points help.
+Besser wird es kaum. Raus damit!|It hardly gets better. Post it!
+Clips mit diesem Trick gehen viel leichter viral.|Clips with this trick go viral much more easily.
+Schon {}-mal viral gegangen|Went viral {} times
+Gepostet. Schau, ob er abhebt!|Posted. See if it takes off!
+Dein Clip nimmt Fahrt auf …|Your clip is picking up speed …
+Dein Clip geht viral! +300 Ritzel|Your clip is going viral! +300 sprockets
+hat deinen Clip geteilt: „Schaut euch das an!“|shared your clip: “Look at this!”
+teilt deinen Clip mit allen: „Der geht gerade viral!“|shares your clip with everyone: “This is going viral!”
+schreibt: „Du bist auf Platz 1 in Für dich.“|writes: “You are number 1 in For You.”
+Wegen dem Clip habe ich mir Wischi geholt|I got Wischi because of this clip
+Das schaut gerade der ganze Lift|The whole lift is watching this
+Zum zehnten Mal geschaut|Watched it for the tenth time
+Wer ist das bitte?|Who is this?
+Ich war schon vor der Million da|I was here before the million
+Meine Oma hat mir das geschickt|My grandma sent me this
+Das gehört ins Fernsehen|This belongs on TV
+Bitte ein Autogramm|Autograph please
+{} des Jahres|{} of the year
+Der Algorithmus hat mal recht|The algorithm is right for once
+{} Sterne|{} stars
+Bestzeiten|Best times
+echter Spieler|real player
+noch keine Zeit|no time yet
+Platz 1. Alle schauen zu dir hoch.|Rank 1. Everyone looks up to you.
+Platz {} von {} unter deinen Freunden.|Rank {} of {} among your friends.
+Hier stehen deine Freunde, sobald ihr einmal zusammen online wart.|Your friends appear here once you have been online together.
+Freunde einladen|Invite friends
+Einladung teilen|Share invitation
+Fahr mit mir Slopestorm! Mein Freundescode: {}|Ride Slopestorm with me! My friend code: {}
+Einladung kopiert! Schick sie jetzt deinem Freund|Invitation copied! Now send it to your friend
+Der Code aus der Einladung ist eingetragen. Tippe auf Anfragen|The code from the invitation is filled in. Tap Request
+Profil|Profile
+Zu|Close
+viral|viral
+zusammen|together
+Sobald ihr beide online seid, siehst du hier Sterne und Bestzeiten.|As soon as you are both online, you will see stars and best times here.
+Du führst mit {} zu {}|You lead {} to {}
+Du liegst {} zu {} zurück|You trail {} to {}
+Gleichstand, {} zu {}|Tied, {} to {}
+★ Favorit|★ Favorite
+Kein Favorit mehr|Remove favorite
+Alle einladen|Invite all
+zuletzt {}|last seen {}
+Gesendet: {}|Sent: {}
+Bestzeiten unter Freunden|Best times among friends
+{} war auf {} schneller als du: {}|{} was faster than you on {}: {}
+Tippe auf „Einladung teilen“ und schick sie einem Freund.|Tap “Share invitation” and send it to a friend.
+Dein Freund gibt deinen Code ein und tippt auf „Anfragen“.|Your friend enters your code and taps “Request”.
+Du nimmst an. Danach seht ihr euch auf jeder Strecke.|You accept. After that you see each other on every track.
 `;

@@ -45,8 +45,8 @@ TR.push({n:'Snowpark',l:'Ski, Board',c:'#7a5cff',th:'spark',seed:541,d:.6,len:14
 Object.assign(TH,{lawi:{top:'#2c5cab',hor:'#ffd9ae',sun:'#ffd69a',amb:.6,dir:.85,g:['#d6def2','#b4c2e2','#fff0e0'],trail:['#ebeefa','#cad5ee'],m:['#5d6f9e','#ad93ae','#ffdcc0'],pine:['#28604a','#1b4538'],rock:'#6d7280',tuft:'#e6ecff',dust:'#ffffff',sn:1}});
 TR.push({n:'Lawinenhang',l:'Ski, Board',c:'#e8481c',th:'lawi',seed:577,d:.7,len:1750,t:98,p:14000,snow:'hdcf1mhcR2fcmh1',wd:4.5,sn:1,law:1});
 /* Hot Shots, Bikepark Leogang: 3.300 m lang, 352 Höhenmeter, 2,5 m breit, von der Bergstation der Asitzbahn bis zum Flow Link. Der Bau steht in hot.js */
-TH.leo={top:'#2a80cf',hor:'#d6e6ec',sun:'#fff1cf',amb:.62,dir:.8,g:['#5f8f42','#4b7737','#86aa52'],trail:['#a07a56','#856245'],m:['#7f878d','#a9adab','#efeae0'],pine:['#2c6a40','#1f5032'],rock:'#a3a49e',tuft:'#7fb04c',dust:'#c09a72',cow:1,st:1};
-TR.push({n:'Hot Shots Leogang',l:'Jumpline',c:'#17150f',th:'leo',seed:613,d:.85,len:3300,t:285,p:40000,mega:'-',hs:'DotSthoSTfWtNSttnSWoTStnfSTotSnTWtSTot',ofs:.0353});
+TH.leo={top:'#2f7fc8',hor:'#cfdde0',sun:'#fff0cc',amb:.62,dir:.8,g:['#5d8238','#40602b','#86a44a'],trail:['#a3937f','#857666'],m:['#5f676e','#8f9396','#c4c1b8'],pine:['#33603a','#1b3f28'],rock:'#96928a',tuft:'#7fa844',dust:'#b5a895',cow:1,st:1};
+TR.push({n:'Hot Shots Leogang',l:'Jumpline',c:'#17150f',th:'leo',seed:613,d:.85,len:3300,t:285,p:40000,mega:'-',hs:'DotSthoSTfWtNSttnSWoTStnfSTotSnTWtSTot',ofs:.0342});
 const EVA=13,EVB=28,ORD=[0,15,12,14,13,1,4,2,5,11,7,6,8,9,10,3];
 const BK=[{n:'Fuchs',c:'#e8481c',j:'#1769d1',p:0},{n:'Gams',c:'#0fa3a3',j:'#ffd21f',p:60},{n:'Adler',c:'#f4c20d',j:'#d9281e',p:180},{n:'Yeti',c:'#f3f6fa',j:'#7b2fbf',p:400}];
 let S={coins:0,own:[0],bike:0,best:{},mute:false,items:[],look:{},glook:{},maps:[],set:{}};
@@ -203,10 +203,10 @@ class World{
  lat(s,u){const v=Math.max(0,Math.abs(u)-/* breite, glatte Landung */(this.lip?10*ss(this.lip-6,this.lip+14,s):this.wd)),e=ss(4,17,v),k=this.lerp(this.K,s)*50,o=-u*Math.sign(k)-this.wd,p=this.ph;
   if(this.sgl){/* Pfad liegt etwas eingegraben, in Kehren baut sich außen eine kleine Kurve auf */const w=Math.abs(u),K=Math.min(1,Math.abs(this.lerp(this.K,s))*24),i=u*this.lerp(this.K,s);return ss(1.1,2.2,w)*.16+ss(2.4,16,w)*(1.7*Math.sin(s*.055+u*.12+p)+1.1*Math.sin(s*.1-u*.19+p*2))+Math.max(0,w-3)*.1*(1+1.3*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,w-30)*.9+(i<0?K*.75*(ss(.3,1.7,w)-ss(2.2,4,w)):0)}
   let bu=0;if(this.bk)for(const q of this.bk)if(s>q.s&&s<q.e){/* Buckel im Schachbrett */const w=Math.abs(u);bu=.27*ss(0,7,s-q.s)*ss(0,7,q.e-s)*ss(9,6.5,w)*(1+Math.cos((s-q.s)*TAU/9.4)*Math.cos(u*TAU/4.8))}
-  return bu+e*(1.9*Math.sin(s*.055+u*.12+p)+1.3*Math.sin(s*.1-u*.19+p*2))+Math.max(0,v-5)*.09*(1+1.4*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,v-33)*.95+Math.min(1,Math.abs(k))*(this.hs?2.3*this.wrF(s)*(ss(.4,4,o)-ss(4.8,7.6,o)):1.75*(ss(.8,4.4,o)-ss(5,7.6,o)))}
+  return(this.hs?this.hang(s,u):0)+bu+e*(1.9*Math.sin(s*.055+u*.12+p)+1.3*Math.sin(s*.1-u*.19+p*2))+Math.max(0,v-5)*.09*(1+1.4*Math.sin(s*.013+p+(u>0?0:2.4)))-Math.max(0,v-33)*.95+Math.min(1,Math.abs(k))*(this.hs?2.3*this.wrF(s)*(ss(.4,4,o)-ss(4.8,7.6,o)):1.75*(ss(.8,4.4,o)-ss(5,7.6,o)))}
  T(s,u){return this.y0(s)+this.lat(s,u)}
  scan(s){this.near=this.ramps.filter(r=>r.e>s-14&&r.s<s+45)}
- H(s,u,all){for(const r of all?this.ramps:this.near)if(s>=r.s&&s<=r.e&&Math.abs(u-(r.u||0))<(r.wf?r.wf(s-r.s):r.w)){const y=this.y0(s)+r.p(s-r.s);return Math.max(y,this.T(s,u))}let y=this.T(s,u);if(this.wr)y=Math.max(y,this.wrH(s,u));/* Erdhügel haben schräge Flanken */for(const r of all?this.ramps:this.near)if(r.dirt&&s>=r.s&&s<=r.e){const d=Math.abs(u-(r.u||0))-r.w;if(d<8)y=Math.max(y,this.y0(s)+r.p(s-r.s)-d*1.15)}return y}
+ H(s,u,all){for(const r of all?this.ramps:this.near)if(s>=r.s&&s<=r.e&&Math.abs(u-(r.u||0))<(r.wf?r.wf(s-r.s):r.w)){const y=this.y0(s)+r.p(s-r.s);return Math.max(y,this.T(s,u))}let y=this.T(s,u);if(this.wr)y=Math.max(y,this.wrH(s,u),this.sfH(s,u));/* Erdhügel haben schräge Flanken */for(const r of all?this.ramps:this.near)if(r.dirt&&s>=r.s&&s<=r.e){const d=Math.abs(u-(r.u||0))-r.w;if(d<8)y=Math.max(y,this.y0(s)+r.p(s-r.s)-d*1.15)}return y}
  pos(s,u,o){if(this.sgl){/* Innen in engen Kehren zusammenrücken, damit sich der Waldboden nicht überschlägt */const k=this.lerp(this.K,s),c=k*u;if(c>.6)u=(.6+.32*(1-Math.exp((.6-c)/.32)))/k}const a=this.lerp(this.A,s);o.x=this.lerp(this.X,s)+u*Math.cos(a);o.z=this.lerp(this.Z,s)-u*Math.sin(a);return o}
 }
 
