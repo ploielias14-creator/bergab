@@ -37,8 +37,8 @@ const BGR=['Kurven','Sprünge','Slopestyle','Holz','Natur','Wellen','Extras'],BA
  sb:['Step-on Box',2,'M2 24Q7 24 9 15M15 24V9H31V24M37 24Q41 18 46 24M10 10Q13 5 17 7','On-Off: auf die Holzkiste hinauf und am Ende wieder herunter.',0,1200],
  ca:['Hütten-Gap',2,'M14 24V9L24 3 36 9V24ZM21 24V16H28V24M2 24Q7 24 9 14','Cabin: Sprung auf das Dach einer Hütte und am anderen Ende hinunter.',0,1400],
  rc:['Achterbahn',2,'M2 22Q8 8 14 16T26 14 38 14 46 20M10 24V16M22 24V17M34 24V15','Rollercoaster: eine Holzbahn mit Wellen und Kurven.',0,500],
- pi:['Halfpipe',2,'M4 5V9Q4 24 24 24T44 9V5M1 5H7M41 5H47','Rinne mit hohen Wänden auf beiden Seiten.',0,500],
- qp:['Quarterpipe',2,'M4 24H20Q38 24 40 5H46','Eine hohe Wand auf einer Seite: seitlich hoch, abspringen und wieder hinein.',1,500],
+ pi:['Halfpipe',2,'M4 5V9Q4 24 24 24T44 9V5M1 5H7M41 5H47','Zur Seite die Wand hoch lenken. Oben hebst du ab, drehst um und landest wieder in der Wand.',0,500],
+ qp:['Quarterpipe',2,'M4 24H20Q38 24 40 5H46','Eine hohe Wand auf einer Seite. Lenk hinauf, oben hebst du ab, drehst um und landest wieder in der Wand.',1,500],
  bx:['Boxen',2,'M4 12H40L44 16H8ZM10 16V24M40 16V24','Drei Boxen nebeneinander: flach, hoch und breit.',0,300],
  ra:['Rails',2,'M4 12H20L30 17H44M10 12V24M38 17V24','Drei Rohre: Doppelrohr, Regenbogen und Knickrail.',0,400],
  n:['Holzsteg',3,'M2 24 12 10H36L46 24M18 10V24M30 10V24','North Shore: gerade Brücke aus Holz.',0,150],
@@ -117,7 +117,7 @@ Object.assign(World.prototype,{
    case'sf':{const w=-g*.42;this.seg(16,0,-.24);this.bieg(w,44,-.15);this.seg(4,0,-.1);const L=[10,11,12][z],h=[2.1,2.7,3.1][z],s=this.n-L-1;this.sf.push({s,L,g,h});B9('bf',s-14,s+L+8,{f:.25});const T9=s+L;this.nz.push({a:s-7,b:s+L+1,u:g*4.7});this.coins(T9-5,5,g*2.7,x=>this.y0(T9-5+x)+(x<5?this.sfP(this.sf[this.sf.length-1],L-5+x,2.2):h-.1+(x-5)*.25)+1);
     this.seg(26,0,-.17);const f=h/2.7;R.push({s:T9+1.5,e:T9+22,w:2.9,u:g*1.4,dirt:1,p:x=>1.05*f*(x<8?ss(0,8,x):.5+.5*Math.cos(PI*clamp((x-8.5)/12,0,1)))});break}
    case'wr':{const w=-g*[.52,.72,.95][z];this.seg(12,0,-.2);const s=this.n,L=this.bieg(w,40,-.14);this.wr.push({s:s+3,e:s+L-3,g,o:2});B9('bf',s-6,s+L+6,{f:0});this.coins(s+L*.36,5,g*3.6,x=>this.y0(s+L*.36+x)+2.5);this.seg(6,0,-.16);break}
-   case'pi':case'qp':{const L=[40,58,78][z];this.seg(L+12,0,-.24);B9('pi',n+3,n+L+9,{h:[2.2,2.9,3.6][z],g:k==='qp'?g:0});for(const g9 of k==='qp'?[g]:[-1,1])this.dec.push({t:'coping',s:n+14,L:L-16,u:g9*6.7});break}
+   case'pi':case'qp':{const L=[56,76,96][z];this.seg(L+12,0,-.2);B9('pi',n+3,n+L+9,{h:[2.2,2.9,3.6][z],g:k==='qp'?g:0});for(const g9 of k==='qp'?[g]:[-1,1])this.dec.push({t:'coping',s:n+14,L:L-16,u:g9*6.7});break}
    case'bx':case'ra':{const f=[.7,1,1.35][z],ra=k==='ra';this.bx9=1;this.seg(16,0,-.24);const s=this.n;this.seg(Math.round(30*f)+16,0,-.17);
     for(const[u,L,q]of ra?[[-3.2,26*f,{rail:.075,dop:.14,c:['#2f9ae0'],p:x=>.55*ss(0,4,x)}],[0,24*f,{rail:.1,c:['#ffc21a'],p:x=>ss(0,4,x)*(.4+.75*Math.sin(PI*clamp((x-3)/(21*f),0,1)))}],[3.2,30*f,{rail:.1,c:['#e0322a'],p:x=>ss(0,4,x)*(1-.5*ss(12*f,18*f,x))}]]
      :[[-3.2,20*f,{w:.62,c:['#2f9ae0','#2f9ae0','#e9edf2'],p:x=>.5*ss(0,3,x)}],[0,22*f,{w:.55,c:['#ffd21f','#ffd21f','#e9edf2'],p:x=>.85*ss(0,4,x)}],[3.2,20*f,{w:.95,c:['#ff7a3c','#ff7a3c','#e9edf2'],p:x=>.4*ss(0,3,x)}]])R.push({s,e:s+L,w:.5,u,wood:1,box:1,...q});break}
@@ -166,8 +166,39 @@ Object.assign(World.prototype,{
 /* Wippe: 0 wartet, 1 nach vorn gekippt */
 const wiK=(s,L)=>B?ss(L*.5+.2,L*.5+2.4,B.s-s):0;
 /* Im Bach bremst und spritzt es, am Schräghang zieht es nach unten */
-function bauTick(dt){if(!B.g||B.dead)return;for(const q of W.bz)if(B.s>q.s&&B.s<q.e){if(q.t==='gr'&&q.d<1&&B.y<W.y0(B.s)-.2){B.v-=Math.max(0,B.v-5)*.9*dt;if(!q.an){q.an=1;setTimeout(()=>q.an=0,1200);if(mode==='play'){snd('land',4);puff(14,4)}}}
+function bauTick(dt){if(!B.g||B.dead)return;for(const q of W.bz)if(B.s>q.s&&B.s<q.e){if(q.t==='pi'&&!q.tp&&mode==='play'&&!B.ap){q.tp=1;if((S.pip||0)<4){S.pip=(S.pip||0)+1;toast(q.g?(q.g>0?'Quarterpipe: links die Wand hoch, oben drehst du von selbst um':'Quarterpipe: rechts die Wand hoch, oben drehst du von selbst um'):'Halfpipe: zur Seite die Wand hoch, oben drehst du von selbst um')}}if(q.t==='gr'&&q.d<1&&B.y<W.y0(B.s)-.2){B.v-=Math.max(0,B.v-5)*.9*dt;if(!q.an){q.an=1;setTimeout(()=>q.an=0,1200);if(mode==='play'){snd('land',4);puff(14,4)}}}
   if(q.t==='oc'&&!B.ap){const w=q.g*.16*dt;B.ph+=w;B.yaw+=w}}}
+/* ---------- Halfpipe und Quarterpipe ----------
+   Flach bis 2,4 m neben der Mitte, dann die Wand, Kante bei 6,6 m. Quer zieht nur die Schwerkraft, längs läuft der Schwung weiter */
+const PIK=6.6,piE=(q,s)=>ss(0,9,s-q.s)*ss(0,9,q.e-s),piMu=(q,s,w)=>w<2.4||w>PIK+.6?0:piE(q,s)*q.h*2*(Math.min(w,PIK)-2.4)/17.64;
+const piIn=()=>{const w=Math.abs(B.u);for(const q of W.bz)if(q.t==='pi'&&B.s>q.s&&B.s<q.e&&w<PIK+.6&&(!q.g||B.u*q.g>0||w<2.4))return q;return null};
+/* Neigung quer zum Fahrer, damit sich das Fahrzeug an die Wand legt */
+const piQuer=q=>{const g=Math.sign(B.u)||1;return piMu(q,B.s,Math.abs(B.u))*g*Math.cos(wrap(B.ph-W.lerp(W.A,B.s)))};
+/* Boden der Pipe. Gibt wahr zurück, wenn man an der Kante abhebt */
+function piKante(q,m,dt){const A=W.lerp(W.A,B.s),g=Math.sign(B.u)||1,w=Math.abs(B.u),e=wrap(B.ph-A),E=piE(q,B.s),mu=piMu(q,B.s,w);let vs=B.v*Math.cos(e),o=B.v*Math.sin(e)*g;const auf=o>0;
+ /* Bergauf kostet weniger, als es bergab bringt: das ist der Pump in der Wand */
+ if(mu>.02){o-=G*mu/(1+mu*mu)*(auf?.5:.62)*dt;o=clamp(o,-7.5,8.5);const e2=Math.atan2(o*g,vs),d=wrap(e2-e);B.ph+=d;B.yaw+=d;B.v=Math.hypot(vs,o)}
+ if(B.ap)return false;let hp=IN.buf>0;/* Sprung in der Wand: erst an der Kante abheben */if(hp&&w>3.2&&o>.8&&PIK-w>.5&&E>.5){B.qb=1+IN.pw;IN.buf=0;hp=false}
+ const kt=w+Math.max(0,o)*dt>=PIK-.06&&o>0,hv=B.qb||hp?(1.1+(B.qb?B.qb-1:IN.pw)*1.3)*hpV(0)/5:0;
+ if(o<=.5&&w<5&&!(B.qb&&w>3.2)){B.qb=0;if(!kt)return false}
+ if(!kt&&!(hp&&w>4.6&&E>.5)&&!(B.qb&&(o<1.6||PIK-w<.5)))return false;
+ /* Am Anfang und am Ende sind die Wände niedrig, da dreht man nur um */
+ let vy=clamp(Math.min(o*clamp(mu,.8,1.2)*.78,3.2+q.h)+hv,2.6,8);const Tm=(q.e-6-B.s)/Math.max(vs,3);vy=Math.min(vy,Tm*G/2);B.qb=0;IN.buf=0;
+ if(E<.5||vy<1.6||W.near.some(r=>B.s<r.e&&B.s+vs*1.6>r.s)){if(kt){B.u=g*Math.min(w,PIK-.06);const d=wrap(Math.atan2(-g*1.2,vs)-Math.atan2(o*g,vs));B.ph+=d;B.yaw+=d}return false}
+ const T1=2*vy/G+.06,qA=Math.atan(m),mL=Math.max(.6,E*q.h*2*(PIK-.5-2.4)/17.64),oL=clamp(vy*.8/mL,2.2,6);airStart(vy,0);IN.pw=0;B.vt=B.vr=0;B.u=g*Math.min(w,PIK-.04);
+ const v2=Math.hypot(vs,oL);B.ph=A+Math.atan2(-g*oL,vs);let r=wrap(B.ph-B.yaw);if(B.tk&&Math.abs(r)>PI/2)r=wrap(r+PI);B.v=B.vq=v2;const W9=W.lerp(W.M,B.s);
+ Object.assign(B,{qa:3,qr:r,qq:r,qT:T1*.8,wy:0,wp:0,pop:1,qA,qp:{q,vs,vu:-g*clamp(.5/T1,.3,.7),v:v2,qB:Math.atan((W9*vs-mL*oL)/v2),y:B.y}});if(hv){B.sv+=2.5;snd('hop')}else snd('whoosh');return true}
+/* In der Luft dreht man halb um, die Nase folgt erst der Wand hinauf und dann hinunter */
+function piPit(dt){const p=clamp((B.air-(B.qp.a0||0))/B.qT,0,1),r=p<1?B.qq*(1-s5(p)):0;B.yaw+=B.qr-r;B.qr=r;return Math.cos(B.yaw-(B.ph-r))*mix(B.qA,B.qp.qB,s5(p))}
+/* Wer aus der Mitte über die Kante hinaus springt, dreht genauso um und landet in der Wand */
+const piWand=()=>{const q=piIn();return!B.ap&&!B.done&&q&&piMu(q,B.s,Math.abs(B.u))>.12};
+function piFang(){const w=Math.abs(B.u);if(w<PIK-.35||w>PIK+.5)return;const q=piIn(),A=W.lerp(W.A,B.s),g=Math.sign(B.u)||1,e=wrap(B.ph-A),o=B.v*Math.sin(e)*g;if(!q||o<.3||piE(q,B.s)<.5||B.y>W.H(B.s,B.u)+4)return;
+ const vs=B.v*Math.cos(e),d=Math.max(.05,B.y-W.H(B.s,B.u)),t=(B.vy+Math.sqrt(B.vy*B.vy+2*G*d))/G+.05,mL=Math.max(.6,piE(q,B.s)*q.h*.39),oL=2.6,v2=Math.hypot(vs,oL),fk=Math.abs(wrap(B.yaw+B.qr-B.ph))>PI/2;if(B.s+vs*t>q.e-3)return;
+ B.ph=A+Math.atan2(-g*oL,vs);let r=wrap(B.ph-A-e);if(fk&&Math.abs(r)>PI/2)r=wrap(r+PI);B.v=B.vq=v2;B.vt=B.vr=0;B.wy=0;
+ Object.assign(B,{qa:3,qr:r,qq:r,qT:t*.85,qA:clamp(B.tg||0,-1,1),qp:{q,vs,vu:-g*Math.max(.4,(w-PIK+.55)/t),v:v2,a0:B.air,qB:Math.atan((W.lerp(W.M,B.s)*vs-mL*oL)/v2)}})}
+/* Landen in der Wand: Aus Fallen wird Fahren, deshalb ist es weich */
+function piLand(h){const P=B.qa===3?B.qp:null,a=B.air,e=wrap(B.ph-W.lerp(W.A,B.s)),c=Math.cos(e),n=Math.sin(e),m=(W.H(B.s+c*.15,B.u+n*.15)-W.H(B.s-c*.15,B.u-n*.15))/.3,v=P?P.v:clamp((B.v+m*B.vy)/(1+m*m),2,16);B.v=v;B.vy=Math.max(B.vy,m*v-(P?2.4:6));land(h,m);B.qa=0;B.qr=0;if(B.dead)return;B.v=v;if(!P)return;
+ if(a>.5&&mode==='play'){const p=Math.round(a*14*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);kette(p);const t=(a*a*G/8).toFixed(1).replace('.',',')+' m';pop((P.q.g?'Quarter-Air ':'Halfpipe-Air ')+t);pop('+'+num(p),1)}}
 /* Bäume, Gras und Büsche halten Abstand von Wänden, Gräben und Engstellen */
 function bauFrei(s,u){const w=Math.abs(u);if(W.li&&w>W.engU(s,u)-2)return false;if(W.wr.some(q=>s>q.s-4&&s<q.e+4&&u*q.g>0&&w<11)||W.sf.some(q=>s>q.s-4&&s<q.s+q.L+20&&u*q.g>0&&w<11))return false;return!W.bz.some(q=>s>q.s-1&&s<q.e+1&&(q.t==='gr'||q.t==='pi'&&(!q.g||u*q.g>0)&&w<14||q.t==='bf'&&q.f>1&&w<11||q.t==='ri'&&w<9))}
 const btG=()=>merge([[cyl(.15,.24,5.4,9),'#6f5038',[0,2.3,0]],[cone(1.7,3.4,9),TM.pine[1],[0,5.6,0]],[cone(1.3,2.9,9),TM.pine[0],[0,7.1,0]],[cone(.8,2.2,9),TM.pine[0],[0,8.6,0]]]);

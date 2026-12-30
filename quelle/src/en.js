@@ -2071,9 +2071,9 @@ Cabin: Sprung auf das Dach einer Hütte und am anderen Ende hinunter.|Jump onto 
 Achterbahn|Roller coaster
 Rollercoaster: eine Holzbahn mit Wellen und Kurven.|A wooden track with waves and turns.
 Halfpipe|Half-pipe
-Rinne mit hohen Wänden auf beiden Seiten.|A trough with high walls on both sides.
+
 Quarterpipe|Quarter pipe
-Eine hohe Wand auf einer Seite: seitlich hoch, abspringen und wieder hinein.|A high wall on one side: ride up, pop out and drop back in.
+
 Boxen|Boxes
 Drei Boxen nebeneinander: flach, hoch und breit.|Three boxes side by side: low, high and wide.
 Rails|Rails
@@ -2156,4 +2156,11 @@ Stark|Strong
 Normal|Normal
 Map-Builder|Map builder
 Unter „Bauen“ im Menü machst du deine Strecke aus 69 Teilen: Sprünge, Sharkfins, Holz, Fels und mehr|Under “Build” in the menu you make your own track from 69 parts: jumps, shark fins, wood, rock and more
+Quarterpipe: links die Wand hoch, oben drehst du von selbst um|Quarter pipe: ride up the wall on the left, you turn around at the top by yourself
+Quarterpipe: rechts die Wand hoch, oben drehst du von selbst um|Quarter pipe: ride up the wall on the right, you turn around at the top by yourself
+Halfpipe: zur Seite die Wand hoch, oben drehst du von selbst um|Half-pipe: steer up the wall, you turn around at the top by yourself
+Zur Seite die Wand hoch lenken. Oben hebst du ab, drehst um und landest wieder in der Wand.|Steer up the side wall. At the top you take off, turn around and land back on the wall.
+Eine hohe Wand auf einer Seite. Lenk hinauf, oben hebst du ab, drehst um und landest wieder in der Wand.|A high wall on one side. Steer up, take off at the top, turn around and land back on the wall.
+Halfpipe-Air {} m|Half-pipe air {} m
+Quarter-Air {} m|Quarter air {} m
 `;
