@@ -42,16 +42,16 @@ Object.assign(World.prototype,{
  wrE:(q,s)=>ss(0,9,s-q.s)*ss(0,9,q.e-s),
  wrF(s){if(this.wr)for(const q of this.wr)if(s>q.s-6&&s<q.e+6)return 1-ss(-6,3,s-q.s)*ss(-6,3,q.e-s);return 1},
  wrP:(d,z)=>2.7*z*(clamp(d,0,2.5)/2.5)**1.6,
- wrH(s,u){for(const q of this.wr)if(s>q.s&&s<q.e){const d=u*q.g-1.5;return d>0&&d<2.65?this.y0(s)+this.wrP(d,this.wrE(q,s)):-1e9}return-1e9}});
+ wrH(s,u){for(const q of this.wr)if(s>q.s&&s<q.e){const d=u*q.g-(q.o||1.5);return d>0&&d<2.65?this.y0(s)+this.wrP(d,this.wrE(q,s)):-1e9}return-1e9}});
 /* Querneigung an Holzwand und Sharkfin: positiv heißt, links geht es hinauf */
 const hotQ=(s,u)=>Math.max(W.wrH(s,u),W.sfH(s,u))-W.y0(s),
 hotAn=()=>{const q=[...W.wr,...W.sf].find(q=>B.s>q.s&&B.s<(q.e||q.s+q.L));if(!q||hotQ(B.s,B.u)<.02)return null;const a=hotQ(B.s,B.u+.15),b=hotQ(B.s,B.u-.15),m=(Math.max(a,0)-Math.max(b,0))/.3;return m*q.g>0&&Math.abs(m)<2.4?[q,m]:null},
 hotRol=()=>{const a=hotAn();return a?-.62*Math.atan(a[1]):0};
 function hotTick(dt){const a=B.g&&!B.dead&&hotAn(),q=a&&a[0];/* Die steile Wand drückt das Rad um die Kurve, so wie echt: ohne Lenken trägt sie einen unten herum, wer nach außen lenkt, kommt höher. Das ist nur an Holzwand und Sharkfin so */
  if(a&&!B.ap){const w=-Math.sign(a[1])*Math.min(1.5,.62*G0*Math.abs(a[1])/Math.max(5,B.v))*(q.L?.8:1)*dt;B.ph+=w;B.yaw+=w}
- if(a&&q.e&&B.u*q.g>2.6&&W.wrE(q,B.s)>.5)B.wt9=(B.wt9||0)+dt;else if(B.wt9){if(B.wt9>.3&&mode==='play'&&!B.dead){const p=Math.round(B.wt9*22*(1+flow))*10+100;score+=p;flow=Math.min(1,flow+p/3500);kette(p);pop('Wallride '+B.wt9.toFixed(1).replace('.',',')+' s');pop('+'+num(p),1)}B.wt9=0}
+ if(a&&q.e&&B.u*q.g>(q.o||1.5)+1.1&&W.wrE(q,B.s)>.5)B.wt9=(B.wt9||0)+dt;else if(B.wt9){if(B.wt9>.3&&mode==='play'&&!B.dead){const p=Math.round(B.wt9*22*(1+flow))*10+100;score+=p;flow=Math.min(1,flow+p/3500);kette(p);pop('Wallride '+B.wt9.toFixed(1).replace('.',',')+' s');pop('+'+num(p),1)}B.wt9=0}
  /* aus der Flosse gesprungen */if(B.g)B.sf9=a&&q.L&&B.s>q.s+q.L-1.6&&hotQ(B.s,B.u)>.7?1:0;else if(B.sf9&&B.air>.12){B.sf9=0;if(mode==='play'){const p=Math.round(30*(1+flow))*10;score+=p;flow=Math.min(1,flow+.1);pop('Sharkfin!');pop('+'+num(p),1)}}
- if(mode!=='sim')hotLicht()}
+ if(mode!=='sim'&&W.hs)hotLicht()}
 /* Im Wald ist es dunkler und der Dunst grüner als oben auf der Alm */
 const hoA=new THREE.Color,hoB=col('#2f3f30'),hoC=['#41592c','#2d4320','#5c7434'].map(c=>col(c));
 function hotLicht(){if(!TM||!TM.st)return;const k=ss(210,420,B.s)*(1-ss(W.fin-70,W.fin+10,B.s)*.8);SC.fog.color.copy(hoA.copy(col(TM.hor)).lerp(hoB,k*.86));if(!S.set.pot){SC.fog.near=mix(50,14,k);SC.fog.far=mix(250,165,k)}['#5d8238','#40602b','#86a44a'].forEach((c,i)=>UN['g'+i].value.copy(col(c)).lerp(hoC[i],k*.75));hemi.intensity=mix(.72,.6,k);fill.intensity=mix(.42,.32,k)}
@@ -76,15 +76,15 @@ function hotHaus(g,s,u,txt,sub){const L=[[box(13,9,24),'#b9b4a8',[0,-3.6,0]],[bo
  for(const[t,h,w,z,c]of[[txt,1.5,9.5,8.3,'#c9241b'],[sub,.9,6.5,9.9,'#14212c']]){const q=oSign(t,c,w,h);q.position.set(6.4,z-.3,0);q.rotation.y=PI/2;m.add(q);g.userData.own.push(q.geometry)}}
 function hotBau(g,c,inst){hotG();const s0=c*CH,s1=s0+CH,own=m=>{g.userData.own.push(m.geometry);g.add(m);return m},r=rnd(c*83+9),
   netz=()=>{const p=[],k=[];return{p,k,Q(a,b,e,f,h){const C=col(h);for(const v of[a,b,e,a,e,f]){p.push(...v);k.push(C.r,C.g,C.b)}},ab(w=1){const m=own(new THREE.Mesh(geo(p,k),MRd));m.geometry.computeVertexNormals();m.castShadow=m.receiveShadow=true;m.userData.weich=w;return m}}},X9=(s,u,y)=>{W.pos(s,u,pv);return[pv.x,y,pv.z]};
- /* Waldhintergrund und Heidelbeeren */if(s0>=240&&s0<W.fin+40){inst(stmG,GF[gq].g>.4?64:36,()=>[s0+r()*CH,(r()<.5?-1:1)*(29+r()*34),2.2+r()*1.3,0],0,MT,K=>{const q=.7+r()*.5;return K.setRGB(q,q,q)});}
+ /* Waldhintergrund und Heidelbeeren */if(W.hs){if(s0>=240&&s0<W.fin+40){inst(stmG,GF[gq].g>.4?64:36,()=>[s0+r()*CH,(r()<.5?-1:1)*(29+r()*34),2.2+r()*1.3,0],0,MT,K=>{const q=.7+r()*.5;return K.setRGB(q,q,q)});}
  if(s0>=80)inst(heiG,Math.round(150*Math.max(.35,GF[gq].g)),()=>{const s=s0+r()*CH,u=(r()<.5?-1:1)*(2.3+Math.pow(r(),1.6)*15);return[s,u,W.lerp(W.K,s)*u<-.02&&Math.abs(u)<5.4||W.ramps.some(q=>s>q.s-1&&s<q.e+1&&Math.abs(u-(q.u||0))<q.w+1.2)||W.sf.some(q=>s>q.s-3&&s<q.s+q.L+1&&u*q.g>0&&u*q.g<4.6)||W.wr.some(q=>s>q.s-1&&s<q.e+1&&u*q.g>0&&u*q.g<5)?.001:.8+r()*1.1,r()*TAU+.01]},0,MGr,K=>{const q=.75+r()*.45;return K.setRGB(q,q,q)});
  /* dunkler Waldrand ganz hinten, damit zwischen den Stämmen kein heller Dunst steht */if(s0>=240&&s0<W.fin){const z=netz();for(const g9 of[-1,1]){const E=[];for(let i=0;i<=20;i++){const s=Math.min(W.n-2,s0+i*2),K=W.lerp(W.K,s),u=g9*(K*g9>0?Math.min(57,.7/K*g9):57),y=W.T(s,u);E.push([X9(s,u,y-14),X9(s,u,y+(i%2?16:9)+h2(s0+i,g9)*4)])}for(let i=0;i<20;i++){const[a,t]=E[i],[b,q]=E[i+1];g9>0?z.Q(a,b,q,t,'#1b2c20'):z.Q(b,a,t,q,'#1b2c20')}}z.ab().castShadow=false}
- /* Kies und Steine am Rand */inst(pebG,46,()=>[s0+r()*CH,(r()<.5?-1:1)*(1.15+r()*r()*1.5),.12+r()*r()*.5,r()*TAU+.01],0);
+ /* Kies und Steine am Rand */inst(pebG,46,()=>[s0+r()*CH,(r()<.5?-1:1)*(1.15+r()*r()*1.5),.12+r()*r()*.5,r()*TAU+.01],0)}
  /* Wallrides: verwitterte, senkrechte Bretter, oben ungleich lang, davor Drahtgeflecht */
- for(const q of W.wr)if(q.s>=s0&&q.s<s1){const z=netz(),P=(s,d,o=0)=>X9(s,q.g*(d+1.5),W.y0(s)+W.wrP(d,W.wrE(q,s))+o),W2=.27,n=Math.round((q.e-q.s)/W2),kk=['#a79a84','#8f8371','#b8ab93','#9c8d76','#857a6a'];
+ for(const q of W.wr)if(q.s>=s0&&q.s<s1){const z=netz(),O=q.o||1.5,P=(s,d,o=0)=>X9(s,q.g*(d+O),W.y0(s)+W.wrP(d,W.wrE(q,s))+o),W2=.27,n=Math.round((q.e-q.s)/W2),kk=['#a79a84','#8f8371','#b8ab93','#9c8d76','#857a6a'];
   for(let i=0;i<n;i++){const a=q.s+i*W2,b=a+W2*.94;if(W.wrE(q,a+.13)<.05)continue;const h=kk[r()*5|0];for(let j=0;j<7;j++)z.Q(P(a,j*2.62/7,.04),P(b,j*2.62/7,.04),P(b,(j+1)*2.62/7,.04),P(a,(j+1)*2.62/7,.04),h);
    /* überstehendes Ende */const v=.05+r()*.3,A=P(a,2.62,.04),C=P(b,2.62,.04),D=P(b,2.62+v*.35,.04+v),E=P(a,2.62+v*.35,.04+v);z.Q(A,C,D,E,h);z.Q(E,D,C,A,'#6f6455');
-   if(i%9===4){const u=q.g*4.15,gy=W.T(a,u)-.4,t=P(a,2.6)[1];if(t-gy>.6){for(const[x,y]of[[.1,0],[0,.1]])z.Q(X9(a-x,u-y,gy),X9(a+x,u+y,gy),X9(a+x,u+y,t),X9(a-x,u-y,t),'#6f5a45');const v2=q.g*5.7,w=W.T(a,v2)-.3;z.Q(X9(a-.09,v2,w),X9(a+.09,v2,w),X9(a+.09,u,t-.3),X9(a-.09,u,t-.3),'#7a6650')}}}
+   if(i%9===4){const u=q.g*(O+2.65),gy=W.T(a,u)-.4,t=P(a,2.6)[1];if(t-gy>.6){for(const[x,y]of[[.1,0],[0,.1]])z.Q(X9(a-x,u-y,gy),X9(a+x,u+y,gy),X9(a+x,u+y,t),X9(a-x,u-y,t),'#6f5a45');const v2=q.g*(O+4.2),w=W.T(a,v2)-.3;z.Q(X9(a-.09,v2,w),X9(a+.09,v2,w),X9(a+.09,u,t-.3),X9(a-.09,u,t-.3),'#7a6650')}}}
   /* Geflecht: feine dunkle Linien */for(let i=0;i<n;i+=2){const a=q.s+i*W2;if(W.wrE(q,a)<.1)continue;for(let j=1;j<6;j++)z.Q(P(a,j*.4,.055),P(a+W2*2,j*.4,.055),P(a+W2*2,j*.4+.018,.055),P(a,j*.4+.018,.055),'#5d564c')}z.ab()}
  /* Sharkfins aus Erde: Fahrfläche, bewachsene Rückseite und die steile Abrisskante */
  for(const q of W.sf)if(q.s>=s0&&q.s<s1){const p=[],t=[],ix=[],D=[-.35,0,.35,.7,1.05,1.4,1.75,2.1,2.4,2.7,2.85,3,3.6,4.3,5.2,6.2],nx=22,nd=D.length;for(let i=0;i<=nx;i++)for(const d of D){const s=q.s+q.L*i/nx-(i===nx?.001:0),u=q.g*(d+.5),y=Math.max(W.T(s,u)-.1,d>0?W.y0(s)+W.sfP(q,q.L*i/nx,d):-1e9);p.push(...X9(s,u,y+(d>0&&d<3.1?.035:0)));t.push(d<3?0:d-1.3,d<3?1.6:1.4)}
@@ -96,6 +96,7 @@ function hotBau(g,c,inst){hotG();const s0=c*CH,s1=s0+CH,own=m=>{g.userData.own.p
   if(!p.length)continue;const G=new THREE.BufferGeometry;G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.computeVertexNormals();own(new THREE.Mesh(G,nzM));own(mesh(merge(P)))}
  /* Steindrop: Felsplatten an der Kante */for(const d of W.dec)if(d.t==='fels'&&d.s>=s0&&d.s<s1){const y=W.y0(d.s-.2)+d.h,L=[];for(let i=0;i<6;i++){const g2=new THREE.IcosahedronGeometry(1,1),P=g2.attributes.position;for(let j=0;j<P.count;j++){const x=P.getX(j),v=P.getY(j),w=P.getZ(j),f=.8+.3*n2(x*2.3+i*5+9,w*2.1+v*2+9);P.setXYZ(j,x*f*.62,Math.min(.5,v*f)*.95,w*f*.85)}L.push([flat(g2),['#a89c8e','#94897d','#b5a393'][i%3],[-2.1+i*.84,-.46-(i%2)*.05,-.42+(i%3)*.12],[0,i*1.3,0]])}
   const m=own(mesh(merge(L)));m.position.set(...X9(d.s,0,y));m.rotation.y=W.lerp(W.A,d.s);m.userData.weich=1}
+ if(!W.hs)return;
  /* Startbogen aus Stämmen mit Holztafel, unten derselbe als Ziel */for(const[s,t]of[[20,'HOT SHOTS'],[W.fin,'ZIEL']])if(s>=s0&&s<s1){const m=own(mesh(merge([...[-2.5,2.5].map(x=>[cyl(.15,.18,5.6,12),'#b98a56',[x,1.9,0]]),[cyl(.14,.15,6,12),'#c4965f',[0,4.55,0],[0,0,PI/2]],[cyl(.12,.13,5.4,12),'#b98a56',[0,3.75,0],[0,0,PI/2]],[box(2.5,1.15,.12),'#8f8371',[0,4.12,0]]]))),q=oSign(t,'#5a4a3a',2.35,.95);m.position.set(...X9(s,0,W.T(s,0)));m.rotation.y=W.lerp(W.A,s);q.position.set(0,4.12,-.08);q.rotation.y=PI;m.add(q);g.userData.own.push(q.geometry)}
  if(c===0){hotHaus(g,26,-25,'BERGSTATION','1.762 m');/* Tafel am Einstieg */hotTaf(g,15,4.6,'HOT SHOTS','L03 schwarz')}
  if(W.fin+18>=s0&&W.fin+18<s1)hotHaus(g,W.fin+18,-25,'MITTELSTATION','ASITZ');

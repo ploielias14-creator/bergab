@@ -1999,4 +1999,161 @@ Bestzeiten unter Freunden|Best times among friends
 Tippe auf „Einladung teilen“ und schick sie einem Freund.|Tap “Share invitation” and send it to a friend.
 Dein Freund gibt deinen Code ein und tippt auf „Anfragen“.|Your friend enters your code and taps “Request”.
 Du nimmst an. Danach seht ihr euch auf jeder Strecke.|You accept. After that you see each other on every track.
+Kurven|Turns
+Sprünge|Jumps
+Slopestyle|Slopestyle
+Holz|Wood
+Natur|Nature
+Extras|Extras
+Ein gerades Stück zum Rollen und Zielen.|A straight bit to roll and line up.
+Eine normale Linkskurve.|A normal left turn.
+Eine normale Rechtskurve.|A normal right turn.
+Anlieger|Berm
+Berm: Die Kurve ist außen hoch aufgeschüttet, so trägt sie dich mit vollem Tempo herum.|The outside of the turn is built up high, so it carries you round at full speed.
+S-Kurven|S-turns
+Mehrere Kurven direkt hintereinander, immer abwechselnd.|Several turns in a row, always alternating.
+Kehre|Switchback
+Switchback: Die Strecke dreht um 180 Grad und läuft zurück. Vorher bremsen.|The track turns 180 degrees and runs back. Brake before it.
+Flache Kurve|Flat corner
+Kurve ohne Rand. Nichts hält dich, wenn du zu schnell bist.|A turn without a bank. Nothing holds you if you are too fast.
+Schräghang|Off-camber
+Off-Camber: Der Weg hängt zur Seite und zieht dich nach unten.|The trail leans to the side and pulls you downhill.
+Bergab, macht schnell.|Downhill, makes you fast.
+Kurz bergauf, dann wieder hinunter.|A short climb, then down again.
+Table|Table
+Tabletop: Sprung mit flachem Dach. Zu kurz ist nicht schlimm, du landest oben.|Tabletop: a jump with a flat top. Coming up short is fine, you land on top.
+Double|Double
+Absprung und Landung mit Loch dazwischen, auch Gap genannt.|Takeoff and landing with a hole in between, also called a gap.
+Big Air|Big air
+Großer Sprung mit viel Zeit für Tricks.|A big jump with lots of time for tricks.
+Step-up|Step-up
+Die Landung liegt höher als der Absprung.|The landing is higher than the takeoff.
+Step-down|Step-down
+Die Landung liegt tiefer als der Absprung.|The landing is lower than the takeoff.
+Hip|Hip
+Absprung geradeaus, die Landung zeigt zur Seite. In der Luft drehst du mit.|Take off straight, the landing points sideways. You turn with it in the air.
+Transfer|Transfer
+Von der einen Spur auf eine andere daneben springen.|Jump from one line onto another one next to it.
+Spine|Spine
+Absprung und Landung stoßen oben an einer Kante zusammen.|Takeoff and landing meet at a ridge on top.
+Rhythmus|Rhythm
+Doubles direkt hintereinander: Jede Landung ist schon der nächste Absprung.|Doubles back to back: every landing leads into the next takeoff.
+Triple|Triple
+Drei Hügel. Du springst vom ersten über den zweiten auf den dritten.|Three mounds. You jump from the first over the second onto the third.
+Kanal-Gap|Channel gap
+Channel Gap: ein Table, dem in der Mitte ein Stück fehlt.|A tabletop with a piece missing in the middle.
+Lilypad|Lily pad
+Kleine Insel zwischen zwei Sprüngen: kurz landen, sofort weiter.|A small island between two jumps: touch down, then go again.
+Kicker|Kicker
+Steiler Absprung aus Holz auf einem Steilstück, ohne gebaute Landung.|A steep wooden takeoff on a steep section, with no built landing.
+Log-Gap|Log gap
+Sprung über einen großen Stapel Baumstämme.|A jump over a big pile of logs.
+Roadgap|Road gap
+Sprung über eine ganze Straße mit Bus und Auto.|A jump over a whole road with a bus and a car.
+Bach-Gap|Creek gap
+Sprung über eine Schlucht mit Bach. Wer zu kurz springt, liegt unten.|A jump over a ravine with a creek. Come up short and you end up in it.
+Riesensprung|Giant jump
+Die riesigen Sprünge der Mega-Jump-Map, mit Tempo-Streifen davor.|The giant jumps from the mega jump map, with speed strips before them.
+Sharkfin|Shark fin
+Haifischflosse aus Erde am Außenrand der Kurve: hineinfahren wie in einen Anlieger und an der Spitze herausspringen.|A dirt fin on the outside of the turn: ride into it like a berm and jump off the tip.
+Drei Flossen|Three fins
+Drei Sharkfins nebeneinander. Such dir eine aus.|Three shark fins side by side. Pick one.
+Wallride|Wallride
+Holzwand außen in der Kurve. Fahr mit Schwung an ihr entlang.|A wooden wall on the outside of the turn. Ride along it with speed.
+Whale Tail|Whale tail
+Holzbau wie eine Walflosse: Sprung drauf, durch die Mulde, am Ende wieder herunter.|A wooden build like a whale's tail: jump on, through the dip, jump off the end.
+Boner Log|Boner log
+Langer gerader Baumstamm, der wie eine Kanone nach oben zeigt.|A long straight log that points up like a cannon.
+Step-on Box|Step-on box
+On-Off: auf die Holzkiste hinauf und am Ende wieder herunter.|On-off: jump up onto the wooden box and off at the other end.
+Hütten-Gap|Cabin gap
+Cabin: Sprung auf das Dach einer Hütte und am anderen Ende hinunter.|Jump onto the roof of a cabin and off the other side.
+Achterbahn|Roller coaster
+Rollercoaster: eine Holzbahn mit Wellen und Kurven.|A wooden track with waves and turns.
+Halfpipe|Half-pipe
+Rinne mit hohen Wänden auf beiden Seiten.|A trough with high walls on both sides.
+Quarterpipe|Quarter pipe
+Eine hohe Wand auf einer Seite: seitlich hoch, abspringen und wieder hinein.|A high wall on one side: ride up, pop out and drop back in.
+Boxen|Boxes
+Drei Boxen nebeneinander: flach, hoch und breit.|Three boxes side by side: low, high and wide.
+Rails|Rails
+Drei Rohre: Doppelrohr, Regenbogen und Knickrail.|Three rails: double, rainbow and kinked.
+North Shore: gerade Brücke aus Holz.|North shore: a straight wooden bridge.
+Skinny|Skinny
+Ganz schmaler Balken. Nur nicht wackeln.|A very narrow beam. Just don't wobble.
+Kurvensteg|Curved bridge
+Schmaler Holzsteg, der sich durch Kurven schlängelt.|A narrow wooden bridge that winds through turns.
+Brücke|Bridge
+Holzbrücke über eine Schlucht mit Bach.|A wooden bridge over a ravine with a creek.
+Drop|Drop
+Holzrampe, die einfach aufhört. Gerade hinausfahren.|A wooden ramp that simply ends. Ride straight off it.
+Stammfahrt|Log ride
+Log Ride: auf einem liegenden Baumstamm entlangfahren.|Ride along the top of a fallen log.
+Holzstapel|Log pile
+Aufgeschichtete Stämme zum Drüberfahren.|Stacked logs to ride over.
+A-Frame|A-frame
+Zwei Holzrampen, die sich oben treffen.|Two wooden ramps that meet at the top.
+Wippe|Seesaw
+Teeter-Totter: bis zur Mitte hochfahren, dann kippt sie nach vorn.|Teeter-totter: ride up to the middle, then it tips forward.
+Baumstamm quer über dem Weg. Hop!|A log across the trail. Hop!
+Einzelne Felsen zum Ausweichen oder Drüberspringen.|Single rocks to dodge or jump over.
+Steinfeld|Rock garden
+Rock Garden: viele Steine, durch die nur eine freie Linie führt.|Lots of rocks with only one clear line through them.
+Wurzeln|Roots
+Ein Teppich aus Wurzeln, der dich durchschüttelt.|A carpet of roots that shakes you up.
+Stufen|Steps
+Natürliche Treppe mit Wurzeln an jeder Kante.|A natural staircase with roots on every edge.
+Felsplatte|Rock roll
+Rock Roll: ein großer Fels, über den du hinunterrollst.|A big slab of rock that you roll down.
+Felsdrop|Rock drop
+Kante aus Stein, darunter geht es senkrecht hinunter.|A stone edge with a straight drop below it.
+Rinne|Chute
+Chute: enges, sehr steiles Stück zwischen zwei Erdwänden.|A tight, very steep section between two dirt walls.
+Bombenloch|Bomb hole
+Bomb Hole: steil in eine Mulde und auf der anderen Seite wieder heraus.|Steep into a dip and out again on the other side.
+Baumtor|Tree gate
+Zwei Bäume, dazwischen passt gerade so ein Lenker durch.|Two trees with just enough room for your handlebars.
+Bachfurt|Creek crossing
+Mitten durch den Bach. Das Wasser bremst.|Straight through the creek. The water slows you down.
+Waschbrett|Washboard
+Braking Bumps: viele kleine Bremswellen, es rattert.|Braking bumps: lots of small ripples that rattle you.
+Roller zum Pumpen: Ducken in der Senke macht schneller.|Rollers to pump: crouch in the dips to go faster.
+Whoops|Whoops
+Viele enge Buckel dicht hintereinander, wie beim Motocross.|Lots of tight bumps close together, like in motocross.
+Kamelhöcker|Camel
+Camel: ein Hügel mit zwei Höckern. Von einem zum anderen springen.|A mound with two humps. Jump from one to the other.
+Buckelpiste|Moguls
+Moguls: ein ganzes Feld aus versetzten Buckeln.|A whole field of staggered bumps.
+Eine Reihe Ritzel zum Einsammeln.|A row of cogs to collect.
+Tempo-Streifen: bringt jedes Fahrzeug auf Schwung.|Speed strips: get any vehicle up to speed.
+Ein Table mit brennendem Ring darüber. Spring hindurch.|A tabletop with a burning ring above it. Jump through.
+Slalomtore|Slalom gates
+Tore abwechselnd links und rechts. Jedes Tor in Folge zählt mehr.|Gates left and right in turn. Every gate in a row counts more.
+Zuschauer|Fans
+Fans stehen am Rand und jubeln.|Fans stand at the side and cheer.
+Bergwald|Mountain forest
+Dunkler Forst|Dark forest
+Abendalm|Evening meadow
+Sommer|Summer
+Hochgebirge|High mountains
+Gletscher|Glacier
+Leere Strecke|Empty track
+Flow-Trail|Flow trail
+Jumpline mit Sharkfins|Jump line with shark fins
+Holz und Skinnys|Wood and skinnies
+Technisch|Technical
+Jibben|Jibbing
+Womit willst du anfangen?|What do you want to start with?
+jedes Mal anders|different every time
+Links ⇄|Left ⇄
+Rechts ⇄|Right ⇄
+Doppeln|Duplicate
+Ab hier fahren|Ride from here
+Höchstens 120 Teile|120 parts at most
+Hier würde sich die Strecke selbst treffen. Setz erst eine Gegenkurve|The track would run into itself here. Add a turn the other way first
+Tempo-Gefühl|Sense of speed
+Stark|Strong
+Normal|Normal
+Map-Builder|Map builder
+Unter „Bauen“ im Menü machst du deine Strecke aus 69 Teilen: Sprünge, Sharkfins, Holz, Fels und mehr|Under “Build” in the menu you make your own track from 69 parts: jumps, shark fins, wood, rock and more
 `;

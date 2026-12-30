@@ -7,7 +7,7 @@ function ppInit(w,h){const rt=(a,b)=>new THREE.WebGLRenderTarget(a,b,{minFilter:
   br:ppM('uniform sampler2D a;uniform vec2 e;uniform float th;void main(){vec3 c=(texture2D(a,q+e).rgb+texture2D(a,q-e).rgb+texture2D(a,q+vec2(e.x,-e.y)).rgb+texture2D(a,q+vec2(-e.x,e.y)).rgb)*.25;float b=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(th,1.,b),1.);}',{a:t(),e:t(new THREE.Vector2),th:t(.86)}),
   bl:ppM('uniform sampler2D a;uniform vec2 e;void main(){gl_FragColor=vec4(texture2D(a,q).rgb*.227+(texture2D(a,q+e*1.385).rgb+texture2D(a,q-e*1.385).rgb)*.316+(texture2D(a,q+e*3.231).rgb+texture2D(a,q-e*3.231).rgb)*.0703,1.);}',{a:t(),e:t(new THREE.Vector2)}),
   co:ppM(`uniform sampler2D a,b,c;uniform vec3 su;uniform vec3 sc;uniform float sp,as,bk,ni;void main(){vec2 d=q-.5;float r=length(d*vec2(min(as,1.4),1.));vec3 o=texture2D(a,q).rgb;
-   if(sp>.01){float w=smoothstep(.36,.85,r)*sp;vec3 s=o;for(int i=1;i<7;i++)s+=texture2D(a,q-d*w*.0085*float(i)).rgb;o=s/7.;}
+   if(sp>.01){float w=smoothstep(.36,.85,r)*sp;vec3 s=o;for(int i=1;i<7;i++)s+=texture2D(a,q-d*w*.0105*float(i)).rgb;o=s/7.;}
    vec3 g=texture2D(b,q).rgb*.55+texture2D(c,q).rgb*.75;o=1.-(1.-o)*(1.-clamp(g*bk,0.,1.));
    if(su.z>.01){vec2 v=(su.xy-q)/16.;vec2 p=q;vec3 s=vec3(0.);float w=1.;for(int i=0;i<14;i++){p+=v;s+=texture2D(b,p).rgb*w;w*=.93;}o+=(1.-o)*s*sc*su.z*.05*smoothstep(1.1,.1,length((su.xy-q)*vec2(as,1.)));}
    float l=dot(o,vec3(.3,.59,.11)),sa=max(o.r,max(o.g,o.b))-min(o.r,min(o.g,o.b));/* Farben: Blasses kräftiger, Schatten kühl, Lichter warm */o=mix(vec3(l),o,mix(1.02+.12*(1.-sa),.74,ni));o=mix(o,o*o*(3.-2.*o),.3);o+=(vec3(-.012,.002,.022)*(1.-smoothstep(0.,.45,l))+vec3(.022,.009,-.018)*smoothstep(.45,1.,l))*(1.-ni);o=clamp(o,0.,1.);o*=mix(vec3(1.),vec3(.86,.93,1.16),ni);o*=1.-.3*smoothstep(.42,1.02,r);
@@ -19,7 +19,7 @@ function rend(){if(!S.set.fx||gq<1||BT||potO||!R.capabilities.isWebGL2)return R.
  const U=PP.br.uniforms,V=PP.bl.uniforms,C=PP.co.uniforms,bl=(s,t,a)=>{V.a.value=s.texture;V.e.value.set(1/s.width,0);go(PP.bl,t);V.a.value=t.texture;V.e.value.set(0,1/s.height);go(PP.bl,s)};
  U.a.value=PP.A.texture;U.e.value.set(1/w,1/h);U.th.value=gNa>.5?.62:.86;go(PP.br,PP.b1);bl(PP.b1,PP.b2);V.a.value=PP.b1.texture;V.e.value.set(1/PP.b1.width,0);go(PP.bl,PP.c1);bl(PP.c1,PP.c2);
  ppP.copy(CA.position).addScaledVector(SUN,500).project(CA);CA.getWorldDirection(skA0);const f=skA0.dot(SUN);C.su.value.set(ppP.x*.5+.5,ppP.y*.5+.5,f>0&&Math.abs(ppP.x)<1.5&&Math.abs(ppP.y)<1.6?ss(.2,.75,f)*(1-gNa*.7):0);C.sc.value.copy(sun.color);
- const v=mode==='play'&&!B.dead&&!calm&&!FO&&S.set.shk?clamp((B.v-11.5)/8,0,1)*(S.set.shk===1?.5:1):0;PP.v=(PP.v||0)+(v-(PP.v||0))*.08;C.sp.value=PP.v;C.as.value=w/h;C.bk.value=mix(.36,.9,gNa);C.ni.value=W.open?gNa:0;C.a.value=PP.A.texture;C.b.value=PP.b1.texture;C.c.value=PP.c1.texture;go(PP.co,null);R.shadowMap.autoUpdate=sh}
+ const v=mode==='play'&&!B.dead&&!calm&&!FO&&S.set.shk?clamp((B.v-7)/9,0,1.1)*[.3,1,1.4][S.set.tg]*(S.set.shk===1?.6:1):0;PP.v=(PP.v||0)+(v-(PP.v||0))*.08;C.sp.value=PP.v;C.as.value=w/h;C.bk.value=mix(.36,.9,gNa);C.ni.value=W.open?gNa:0;C.a.value=PP.A.texture;C.b.value=PP.b1.texture;C.c.value=PP.c1.texture;go(PP.co,null);R.shadowMap.autoUpdate=sh}
 const skA0=new V3;
 /* ---------- Tageszeiten in der Oberwelt ---------- */
 let gNa=0,gT=0,gL=-9;
