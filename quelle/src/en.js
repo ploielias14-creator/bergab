@@ -2163,4 +2163,23 @@ Zur Seite die Wand hoch lenken. Oben hebst du ab, drehst um und landest wieder i
 Eine hohe Wand auf einer Seite. Lenk hinauf, oben hebst du ab, drehst um und landest wieder in der Wand.|A high wall on one side. Steer up, take off at the top, turn around and land back on the wall.
 Halfpipe-Air {} m|Half-pipe air {} m
 Quarter-Air {} m|Quarter air {} m
+Für diese Fahrt gibt es kein Replay|There is no replay for this ride
+Schau dir deine Fahrt mit acht Kameras nochmal an|Watch your ride again with eight cameras
+Verfolger|Chase
+Seite|Side
+Von vorn|Front
+Streckenrand|Trackside
+Drohne|Drone
+Frei|Free
+Ausblenden|Hide
+Abspielen|Play
+Voriger Trick|Previous trick
+Nächster Trick|Next trick
+Replay|Replay
+Pause|Pause
+Alles gemischt|All mixed
+Jede Fahrt ein anderer Sender|A different station every ride
+Musik: {}|Music: {}
+Ruhig, 64 bpm|Calm, 64 bpm
+Punkrock, 176 bpm|Punk rock, 176 bpm
 `;

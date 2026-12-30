@@ -28,7 +28,7 @@ const HIS={
   +hR(KEYB?hK('Shift'):hKn('Manual'),'Manual','Auf dem Hinterrad rollen. '+(KEYB?'S hebt das Vorderrad, W senkt es':'Links nach unten hebt das Vorderrad, nach oben senkt es'),'manu')
   +hR(KEYB?hK('R'):hKn('↺'),'Zurücksetzen','Stecken geblieben? Zweimal drücken startet ganz von vorn')
   +hR(KEYB?hK('C'):hKn('⚑'),'Checkpoint','Setzt einen Punkt, an dem du nach einem Sturz weiterfährst')
-  +(KEYB?hR(hK('V'),'Perspektive','Nah, normal, weit oder aus dem Helm'):hR(hKn('◉'),'Perspektive','Der Kamera-Knopf oben: nah, normal, weit oder aus dem Helm')),
+  +(KEYB?hR(hK('V'),'Perspektive','Nah, normal, weit oder aus dem Helm'):hR(hKn('◉'),'Perspektive','Der Kamera-Knopf oben: nah, normal, weit oder aus dem Helm'))+hR(hKn('Pause'),'Replay','Schau dir deine Fahrt mit acht Kameras nochmal an'),
  luft:()=>hR(KEYB?hK('Leertaste'):hKn('Hop'),'Hop und Pop','Tippen ist ein Hop. Halten und an der Kante loslassen gibt viel mehr Höhe','hop')
   +hR(hS(6,['S']),'Backflip','In der Luft halten, bis der Name grün ist','flip')+hR(hS(2,['W']),'Frontflip','In der Luft halten, bis der Name grün ist')
   +hR(hS(0,['A','D']),'180, 360, 540','In der Luft zur Seite halten','dreh')
