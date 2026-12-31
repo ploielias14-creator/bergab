@@ -15,7 +15,7 @@ function hud(){if(++tick%4===0){tacho();$('hud').classList.toggle('opw',!!cur.op
  const a=!B.g&&B.air>.1&&!B.dead?1:0;if(a!==la){la=a;$('tb3').textContent=MXB?'Wheelie':BRD>1?'Press':'Manual';$('tb').classList.toggle('air',!!a);$('tb').firstChild.innerHTML=a?SCO?pdN()[1]:IN.set?'Back Seat<br>Grab':'Indian<br>Air':'Hop'}
  let h=-1;W.hints.forEach((q,i)=>{if(B.s>q[0]&&B.s<q[0]+32)h=i});if(h!==hi){hi=h;$('hint').hidden=h<0;if(h>=0)$('hint').textContent=W.hints[h][1]}}
 function menu(){nRWeg();CO=null;snZ=0;hOff();mode='menu';sweepT();$('toast').hidden=true;$('live').textContent='';hi=-1;$('pops').replaceChildren();$('hint').hidden=$('hud').hidden=$('pad').hidden=$('over').hidden=true;$('menu').hidden=false;$('sub').textContent='Lenken, abheben, quer in der Luft, sauber landen.';
- menuBau();if(nLk&&LGw&&!tuNeu())setTimeout(()=>{if(nLk&&mode==='menu')freunde(null)},0);
+ menuBau();
  oRet=0;if($('ntu'))$('ntu').onclick=()=>tour(S.tu>0&&S.tu<TUS.length?S.tu:0);$('nka').onclick=karriere;$('nhi').onclick=()=>hilfe(null);$('nco').onclick=contest;$('nfr').onclick=()=>freunde(null);nUi();if(OFW){$('now').onclick=()=>welt();$('nsk').onclick=()=>sWahl(7);$('nsb').onclick=()=>sWahl(9);$('nst').onclick=()=>{cGo=1;welt([CTX-146,CTZ+3,PI/2])}}else $('nlo').onclick=()=>play(mTop());$('nho').onclick=()=>haus();TR.forEach((t,i)=>$('t'+i).onclick=()=>play(t));$('mcoin').textContent=god()?'alles gratis':num(S.coins)+' Ritzel';$('ntk').textContent=S.tl?S.tl+' geschafft':'Ritzel verdienen';$('panel').hidden=$('bar').hidden=$('mini').hidden=true;TRY={};buildBiker();begin(TR[[0,1,2,4][Math.random()*4|0]],40)}
 function play(t,s){nRWeg();if(BT)btClose();if(!coIn)CO=null;if(t.open&&!oIn)return welt();if(t.sn&&snZ!==t)return snWahl(t);snZ=t.sn?t:0;la=-1;hOff();audio();reset();$('panel').hidden=$('bar').hidden=$('mini').hidden=$('menu').hidden=$('over').hidden=true;G=god('moon')?5:9.81;$('hud').hidden=$('pad').hidden=false;const neu9=cur!==t||mode!=='play';mode='play';sweepT();begin(t,s);ghostOn(t);if(neu9)muNeu()}
 /* Karte: oben ein Bild aus dem Spiel, Knöpfe mit Zeichen */
@@ -85,7 +85,7 @@ function frame(t){requestAnimationFrame(frame);const raw=(t-lt)/1000||0,_r=0;let
  draw(mode==='pause'||mode==='end'?0:dt);if(mode==='play')rpAuf(dt);if(mode==='play')clipCap(dt)}
 applySet();
 const hot=window.claude?.hot;
-function start(d){menu();const t0=d&&d.v3&&(d.m>=0&&S.maps[d.m]?mapTrack(S.maps[d.m]):TR[d.i]);if(t0?.len){play(t0,d.s);time=d.time;score=d.score;got=d.got;crashes=d.crashes;pause()}else if(!LGw)spFrag(()=>tuNeu()?tuFrag():menu());else if(tuNeu())tuFrag();nStart();requestAnimationFrame(frame)}
+function start(d){menu();const t0=d&&d.v3&&(d.m>=0&&S.maps[d.m]?mapTrack(S.maps[d.m]):TR[d.i]);if(t0?.len){play(t0,d.s);time=d.time;score=d.score;got=d.got;crashes=d.crashes;pause()}else{const w=()=>tuNeu()?tuFrag():menu(),e=()=>nLk?nEinl(w):w();if(!LGw)spFrag(e);else if(nLk||tuNeu())e()}nStart();requestAnimationFrame(frame)}
 hot?.snapshot?.(()=>mode==='play'||mode==='pause'?{v3:1,i:TR.indexOf(cur),m:S.maps.indexOf(cur.map),s:Math.max(8,[...W.cp].filter(c=>c<=B.s).pop()||0),time,score,got,crashes}:{});
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 </script></body></html>

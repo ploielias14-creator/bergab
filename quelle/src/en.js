@@ -1934,7 +1934,7 @@ Bei Hot Shots außen in die Flosse fahren und über die Spitze springen|Ride int
 Drei je Strecke: ohne Sturz, unter der Zeit, genug Punkte|Three per track: no crash, under the time, enough points
 Viral gehen|Going viral
 Lande gute Tricks, öffne Wischi am Handy und poste den Clip mit der höchsten Viral-Chance|Land good tricks, open Wischi on the phone and post the clip with the best viral chance
-Schick deinen Code oder eine Einladung. Ihr fahrt zusammen, macht Rennen und vergleicht Bestzeiten|Send your code or an invitation. You ride together, race and compare best times
+Schick deinem Freund einfach einen Link. Ihr fahrt zusammen, macht Rennen und vergleicht Bestzeiten|Just send your friend a link. You ride together, race and compare best times
 Teile tauschen, Farben wählen und dein Bike bemalen|Swap parts, pick colors and paint your bike
 Gibt es für Fahrten, Aufgaben, Karriere und Wischi. Damit kaufst du Teile und Bikes|You get them for runs, tasks, career and Wischi. Use them to buy parts and bikes
 Schlafen, kochen, Bike waschen und Geschichten vom Trail|Sleep, cook, wash your bike and stories from the trail
@@ -2182,4 +2182,22 @@ Jede Fahrt ein anderer Sender|A different station every ride
 Musik: {}|Music: {}
 Ruhig, 64 bpm|Calm, 64 bpm
 Punkrock, 176 bpm|Punk rock, 176 bpm
+Einladung|Invitation
+Das ist dein eigener Link. Schick ihn einem Freund|This is your own link. Send it to a friend
+Zu den Freunden|To your friends
+möchte mit dir Slopestorm fahren!|wants to ride Slopestorm with you!
+Freund werden|Become friends
+Nein danke|No thanks
+Ansehen|View
+Nimm nicht deinen echten Namen. Zum Verbinden fragt das Spiel einen kostenlosen Vermittler im Internet (PeerJS). Danach reden eure Geräte direkt miteinander, dabei sehen sie gegenseitig ihre Internetadresse. Nimm nur Einladungen von Leuten an, die du kennst.|Don't use your real name. To connect, the game asks a free matchmaking server on the internet (PeerJS). After that your devices talk to each other directly and can see each other's internet address. Only accept invitations from people you know.
+Link schicken|Send link
+Fahr mit mir Slopestorm! Tippe auf den Link, dann sind wir Freunde:|Ride Slopestorm with me! Tap the link and we're friends:
+Link kopiert! Schick ihn jetzt deinem Freund|Link copied! Send it to your friend now
+Halte den Link im Feld gedrückt und kopiere ihn|Press and hold the link in the field and copy it
+Code oder Link|Code or link
+Code oder Link von einem Freund|Code or link from a friend
+Einen Link gibt es nur, wenn das Spiel im Internet liegt. Hier geht es mit dem Code.|A link only works when the game is on the internet. Here, use the code.
+Tippe auf „Link schicken“ und wähle einen Freund aus.|Tap “Send link” and pick a friend.
+Dein Freund tippt auf den Link und dann auf „Freund werden“.|Your friend taps the link and then “Become friends”.
+Habt ihr beide das Spiel offen, seid ihr Freunde.|Once you both have the game open, you're friends.
 `;
