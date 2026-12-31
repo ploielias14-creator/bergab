@@ -2155,7 +2155,7 @@ Tempo-Gefühl|Sense of speed
 Stark|Strong
 Normal|Normal
 Map-Builder|Map builder
-Unter „Bauen“ im Menü machst du deine Strecke aus 69 Teilen: Sprünge, Sharkfins, Holz, Fels und mehr|Under “Build” in the menu you make your own track from 69 parts: jumps, shark fins, wood, rock and more
+Unter „Bauen“ im Menü machst du deine Strecke aus 71 Teilen: Sprünge, Sharkfins, Holz, Fels und mehr|Under “Build” in the menu you make your own track from 71 parts: jumps, shark fins, wood, rock and more
 Quarterpipe: links die Wand hoch, oben drehst du von selbst um|Quarter pipe: ride up the wall on the left, you turn around at the top by yourself
 Quarterpipe: rechts die Wand hoch, oben drehst du von selbst um|Quarter pipe: ride up the wall on the right, you turn around at the top by yourself
 Halfpipe: zur Seite die Wand hoch, oben drehst du von selbst um|Half-pipe: steer up the wall, you turn around at the top by yourself
@@ -2200,4 +2200,8 @@ Einen Link gibt es nur, wenn das Spiel im Internet liegt. Hier geht es mit dem C
 Tippe auf „Link schicken“ und wähle einen Freund aus.|Tap “Send link” and pick a friend.
 Dein Freund tippt auf den Link und dann auf „Freund werden“.|Your friend taps the link and then “Become friends”.
 Habt ihr beide das Spiel offen, seid ihr Freunde.|Once you both have the game open, you're friends.
+Korkenzieher|Corkscrew
+Corkscrew: über die Holzbrücke, einmal ganz herum und dann unter der eigenen Brücke durch.|Corkscrew: over the wooden bridge, all the way around and then under your own bridge.
+Spurrillen|Ruts
+Ruts: drei tief eingefahrene Rillen. In einer Rille rollt es, wer herauslenkt, holpert über den Rand.|Ruts: three deep grooves. It rolls well inside a groove, steering out rattles you over the edge.
 `;

@@ -8,6 +8,7 @@ const BGR=['Kurven','Sprünge','Slopestyle','Holz','Natur','Wellen','Extras'],BA
  an:['Anlieger',0,'M4 24Q30 24 32 4M12 24Q38 26 40 2M32 4 40 2','Berm: Die Kurve ist außen hoch aufgeschüttet, so trägt sie dich mit vollem Tempo herum.',1],
  sk:['S-Kurven',0,'M4 22Q14 22 16 14T28 8 44 4','Mehrere Kurven direkt hintereinander, immer abwechselnd.',1],
  ke:['Kehre',0,'M6 22H32A8 8 0 0 0 32 6H10M16 1 10 6l6 5','Switchback: Die Strecke dreht um 180 Grad und läuft zurück. Vorher bremsen.',1],
+ ko:['Korkenzieher',0,'M2 9H30Q44 9 44 16T30 23Q20 23 20 13M20 6V1M16 6V12M24 6V12','Corkscrew: über die Holzbrücke, einmal ganz herum und dann unter der eigenen Brücke durch.',1,900],
  fl:['Flache Kurve',0,'M8 24V18Q8 8 22 8H40M4 26H14','Kurve ohne Rand. Nichts hält dich, wenn du zu schnell bist.',1],
  oc:['Schräghang',0,'M4 6 44 22M18 11 22 3M28 15 32 7','Off-Camber: Der Weg hängt zur Seite und zieht dich nach unten.',1],
  s:['Steil',0,'M4 4 44 24','Bergab, macht schnell.'],
@@ -62,6 +63,7 @@ const BGR=['Kurven','Sprünge','Slopestyle','Holz','Natur','Wellen','Extras'],BA
  bt:['Baumtor',4,'M12 25V12M36 25V12M12 2 4 13H20ZM36 2 28 13H44Z','Zwei Bäume, dazwischen passt gerade so ein Lenker durch.',0,200],
  fu:['Bachfurt',4,'M2 14Q10 14 14 20H34Q38 14 46 14M14 24Q18 21 22 24T30 24','Mitten durch den Bach. Das Wasser bremst.',0,100],
  wa:['Waschbrett',4,'M2 20q3-6 6 0t6 0 6 0 6 0 6 0 6 0 6 0','Braking Bumps: viele kleine Bremswellen, es rattert.',0,100],
+ sr:['Spurrillen',4,'M4 25Q14 14 10 2M12 25Q22 14 18 2M28 25Q38 14 34 2M36 25Q46 14 42 2','Ruts: drei tief eingefahrene Rillen. In einer Rille rollt es, wer herauslenkt, holpert über den Rand.',1,350],
  o:['Wellen',5,'M2 20Q8 4 14 20 20 4 26 20 32 4 38 20L46 20','Roller zum Pumpen: Ducken in der Senke macht schneller.',0,150],
  wh:['Whoops',5,'M2 22q3-14 6 0t0 0q3-14 6 0q3-14 6 0q3-14 6 0q3-14 6 0q3-14 6 0q3-14 6 0','Viele enge Buckel dicht hintereinander, wie beim Motocross.',0,250],
  ka:['Kamelhöcker',5,'M2 24Q9 24 13 10 17 4 21 13 24 18 27 13 31 4 35 10 39 24 46 24','Camel: ein Hügel mit zwei Höckern. Von einem zum anderen springen.',0,500],
@@ -91,6 +93,11 @@ Object.assign(World.prototype,{
    case'an':{const L=this.bieg(g*[.8,1.15,1.5][z],[30,27,24][z],-.2);B9('bf',n-6,n+L+6,{f:1.75});this.ob.push({t:'arrow',s:n+L*.4,u:-g*9.4,g});this.coins(n+L*.3|0,6,-g*3.4);break}
    case'sk':{const N=2+z;let j=g;this.bieg(j*.42,36,-.22);for(let i=0;i<N;i++){j=-j;const a=this.n,L=this.bieg(j*.84*(i===N-1?.5:1),[40,36,32][z],-.22);if(i<N-1)this.ob.push({t:'arrow',s:a+L*.4,u:-j*8.5,g:j})}break}
    case'ke':{const a=this.n;this.seg(12,0,-.1);const L=this.bieg(g*PI,[27,22,18][z],-.12);B9('bf',a+6,a+L+18,{f:1.5});this.ob.push({t:'arrow',s:a+12+L*.3,u:-g*9.2,g},{t:'arrow',s:a+12+L*.6,u:-g*9.2,g});break}
+   case'sr':{this.seg(6,0,-.2);const L=this.bieg(g*[.5,.75,1][z],[46,48,50][z],-.22);this.seg(6,0,-.2);B9('sr',n+4,n+L+8,{h:[.17,.23,.29][z],p:this.r()*TAU});this.dec.push({t:'rille',s:n+4,q:this.bz[this.bz.length-1]});B9('bf',n,n+L+12,{f:.8});break}
+   case'ko':{/* Schleife um 270 Grad, danach kreuzt der Weg sein eigenes Anfangsstück. Wo genau, wird vorher ausgerechnet */const R9=[16,19,23][z],w=g*1.5*PI,L=Math.round(Math.abs(w)*R9/.72);let a=0,t=0,q=0;for(let i=0;i<L;i++){t+=Math.cos(a);q+=Math.sin(a);const f=(i+.5)/L;a+=w/(L*.72)*ss(0,.28,Math.min(f,1-f))}
+    const vor=Math.max(17,Math.round(-t)),E=24+vor,aus=Math.round(Math.abs(q)),sl=-7.6/(vor+L+aus);this.seg(24,0,-.12);const c=n+24+Math.round(vor+t);this.seg(vor,0,sl);this.bieg(w,R9,sl);this.seg(aus+22,0,sl);const u=n+E+L+aus,e=this.n,h=this.Y[c]-this.Y[u];
+    (this.kz=this.kz||[]).push({a:n,c,u,e,h});B9('kb',c-14,c+14,{c,h:h-.2});B9('bf',n+E-6,n+E+L+6,{f:1.35});R.push({s:c-15,e:c+15,w:1.9,...holz,frei:c,p:x=>.24*Math.min(ss(0,5,x),ss(0,5,30-x))});this.dec.push({t:'kork',s:n+1,q:this.kz[this.kz.length-1]});
+    for(const x of[-6.4,6.4])for(const v of[-1.8,1.8])this.ob.push({t:'tree',s:u+v,u:x,r:.22,h:6});this.coins(c-6,4,()=>0);this.coins(u-5,4,()=>0);for(const f of[.3,.6])this.ob.push({t:'arrow',s:n+E+L*f|0,u:-g*7.6,g});break}
    case'fl':{const L=this.bieg(g*[.55,.8,1.05][z],[48,42,36][z],-.18);B9('bf',n-8,n+L+8,{f:0});break}
    case'oc':{const L=[30,46,64][z];this.seg(L,0,-.18);B9('oc',n,n+L,{g});break}
    case'su':this.mega('u',{q:[.86,1,1.12][z]});break;
@@ -149,24 +156,35 @@ Object.assign(World.prototype,{
  /* Berm-Höhe an dieser Stelle: 1 ist normal, 0 ist flach */
  bauBf(s){let f=1;for(const q of this.bz)if(q.t==='bf'&&s>q.s&&s<q.e)f=mix(f,q.f,Math.min(ss(0,6,s-q.s),ss(0,6,q.e-s)));return f},
  bauLat(s,u){let y=0;const w=Math.abs(u);for(const q of this.bz)if(s>q.s&&s<q.e&&q.t!=='bf'){
-   if(q.t==='gr')y-=q.d*Math.min(ss(0,q.d<1?4.5:1.2,s-q.s),ss(0,q.d<1?4.5:1.2,q.e-s));
+   if(q.t==='kb')y-=q.h*ss(13,7,Math.abs(s-q.c));else if(q.t==='sr'){if(!rilX)y+=rilH(q,s,u)}else if(q.t==='gr')y-=q.d*Math.min(ss(0,q.d<1?4.5:1.2,s-q.s),ss(0,q.d<1?4.5:1.2,q.e-s));
    else{const E=ss(0,9,s-q.s)*ss(0,9,q.e-s);if(q.t==='oc')y-=q.g*.36*clamp(u,-7,7)*E;if(q.t==='ri')y+=E*1.7*ss(1.9,4.6,w)*ss(15,7,w);if(q.t==='pi'&&(!q.g||u*q.g>0))y+=E*q.h*(w<2.4?0:w<6.6?((w-2.4)/4.2)**2:ss(20,9,w))}}return y},
  /* So breit ist die Erde an steilen Wänden, sonst läge dort Fels */bauBr(s,u){let b=0;for(const q of this.bz)if(s>q.s&&s<q.e){const E=ss(0,9,s-q.s)*ss(0,9,q.e-s);if(q.t==='pi'&&(!q.g||u*q.g>0))b=Math.max(b,E*4.6);if(q.t==='ri')b=Math.max(b,E*1.9);if(q.t==='bf'&&q.f>1&&this.lerp(this.K,s)*u<0)b=Math.max(b,E*1.5)}return b},
  bauPi(s,u){for(const q of this.bz)if(s>q.s&&s<q.e&&(q.t==='pi'&&(!q.g||u*q.g>0)&&Math.abs(u)<9||q.t==='oc'&&Math.abs(u)<5.5))return 1;return 0},
  /* Kommt sich die Strecke selbst nahe, teilen sich beide Stücke den Platz dazwischen: li und re sagen, wie weit das Gelände zur Seite reicht, dort treffen sich beide auf halber Höhe.
     Gibt den kleinsten Abstand zurück */
  enge(){const N=this.n,S9=4,P=[];let mi=1e9;this.li=null;if(this.A.every(a=>Math.abs(a)<1.3))return mi;for(let i=0;i<N;i+=S9)P.push(i);const L=[new Float32Array(N).fill(99),new Float32Array(N).fill(99)],O=[new Float32Array(N),new Float32Array(N)];
-  for(const i of P){const c=Math.cos(this.A[i]),q=Math.sin(this.A[i]);for(const j of P){const a=Math.abs(i-j);if(a<34)continue;const x=this.X[j]-this.X[i],z=this.Z[j]-this.Z[i],d=Math.hypot(x,z);if(d>150||a<d*1.5+10)continue;mi=Math.min(mi,d);const s=x*c-z*q>0?0:1;if(d/2<L[s][i]){L[s][i]=d/2;O[s][i]=(this.Y[j]-this.Y[i])/2}}}
+  for(const i of P){const c=Math.cos(this.A[i]),q=Math.sin(this.A[i]);for(const j of P){const a=Math.abs(i-j);if(a<34)continue;const x=this.X[j]-this.X[i],z=this.Z[j]-this.Z[i],d=Math.hypot(x,z);if(d>150||a<d*1.5+10)continue;if(!this.kz||!this.kz.some(q=>i>q.a-13&&i<q.e+13&&j>q.a-13&&j<q.e+13))mi=Math.min(mi,d);else if(this.kz.some(q=>i>q.a-13&&i<q.e+13&&j>q.a-13&&j<q.e+13))continue;const s=x*c-z*q>0?0:1;if(d/2<L[s][i]){L[s][i]=d/2;O[s][i]=(this.Y[j]-this.Y[i])/2}}}
+  /* Am Korkenzieher bleiben die Streifen schmal, den Rest füllt kbErde */const kzL=()=>{if(this.kz)for(const q of this.kz)for(let i=q.a;i<q.e;i++){const m=Math.min(mix(6,10,ss(22,46,Math.abs(i-q.c))),mix(8,10,ss(10,24,Math.abs(i-q.u))));for(let s=0;s<2;s++)if(L[s][i]>m)L[s][i]=m,O[s][i]=-.5}};
   for(let s=0;s<2;s++){const l=L[s],o=O[s];for(let i=0;i<N;i++)if(i%S9){const b=i-i%S9,e=Math.min(b+S9,N-1);if(e%S9)l[i]=l[b],o[i]=o[b];else{const t=(i-b)/S9;l[i]=mix(l[b],l[e],t);o[i]=l[b]>90?o[e]:l[e]>90?o[b]:mix(o[b],o[e],t)}}
+   kzL();
    for(let i=1;i<N;i++)if(l[i]>l[i-1]+2)l[i]=l[i-1]+2,o[i]=o[i-1];for(let i=N-2;i>=0;i--)if(l[i]>l[i+1]+2)l[i]=l[i+1]+2,o[i]=o[i+1]}
   this.li=L;this.lo=O;return mi},
  engU(s,u){const i=clamp(Math.round(s),0,this.n-1),l=this.li[u>0?0:1][i];return l<90?l:99},
  engPos(s,u){const w=Math.abs(u),l=this.engU(s,u);if(w>l-3)u=Math.sign(u)*(l-3+3*(1-Math.exp((l-3-w)/3)));return u},
  engLat(s,u,y){const w=Math.abs(u),l=this.engU(s,u);if(l>90||w<l*.45)return y;const i=clamp(Math.round(s),0,this.n-1);return mix(y,this.lo[u>0?0:1][i],ss(l*.45,l*.97,w))}});
+/* ---------- Spurrillen ---------- Drei Rillen schlängeln sich nebeneinander, dazwischen stehen Grate aus Erde */
+let rilX=0;const rilMt=new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});const rilM=(q,s,k)=>(k-1)*1.35+.24*Math.sin(s*.13+q.p+k*1.7),rilA=(q,s,u)=>Math.min(...[0,1,2].map(k=>Math.abs(u-rilM(q,s,k)))),
+ rilH=(q,s,u)=>{const w=Math.abs(u);return w>3.4?0:q.h*(1-ss(.5,.14,rilA(q,s,u)))*ss(3.4,2.2,w)*ss(0,5,s-q.s)*ss(0,5,q.e-s)};
+/* ---------- Korkenzieher ---------- Boden zwischen den Schleifen: Höhe nach den nächsten Wegstücken, unter der Brücke bleibt die Schlucht frei */
+const kzIn=s=>W.kz&&W.kz.find(q=>s>q.a&&s<q.e),kzWeg=s=>W.kz&&W.kz.some(q=>Math.abs(s-q.c)<12.4);
+function kbErde(q){const P=[];for(let i=Math.max(0,q.a-70);i<Math.min(W.n,q.e+70);i+=2)if(Math.abs(i-q.c)>12)P.push([W.X[i],W.Z[i],W.Y[i]]);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=q.a;i<q.e;i++){x0=Math.min(x0,W.X[i]);x1=Math.max(x1,W.X[i]);z0=Math.min(z0,W.Z[i]);z1=Math.max(z1,W.Z[i])}x0-=34;x1+=34;z0-=34;z1+=34;
+ const S9=1.6,nx=Math.ceil((x1-x0)/S9),nz=Math.ceil((z1-z0)/S9),p=[],t=[],ix=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+i*S9,z=z0+j*S9;let a=0,b=0,m=1e9;for(const o of P){const d=(o[0]-x)**2+(o[1]-z)**2;m=Math.min(m,d);const w=1/(d+.6)**3;a+=w;b+=w*o[2]}m=Math.sqrt(m);const r=Math.min(i,j,nx-i,nz-j)*S9;p.push(x,b/a-.35-1.1*ss(8,3,m)+ss(7,16,m)*.8*(Math.sin(x*.21+z*.08)+Math.sin(z*.19-x*.05))*.6-4*ss(12,0,r),z);t.push(m+3,3.5)}
+ for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;ix.push(a,b,a+1,a+1,b,b+1)}const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('aT',new THREE.Float32BufferAttribute(t,2));g.setIndex(ix);g.computeVertexNormals();return g}
 /* Wippe: 0 wartet, 1 nach vorn gekippt */
 const wiK=(s,L)=>B?ss(L*.5+.2,L*.5+2.4,B.s-s):0;
 /* Im Bach bremst und spritzt es, am Schräghang zieht es nach unten */
 function bauTick(dt){if(!B.g||B.dead)return;for(const q of W.bz)if(B.s>q.s&&B.s<q.e){if(q.t==='pi'&&!q.tp&&mode==='play'&&!B.ap){q.tp=1;if((S.pip||0)<4){S.pip=(S.pip||0)+1;toast(q.g?(q.g>0?'Quarterpipe: links die Wand hoch, oben drehst du von selbst um':'Quarterpipe: rechts die Wand hoch, oben drehst du von selbst um'):'Halfpipe: zur Seite die Wand hoch, oben drehst du von selbst um')}}if(q.t==='gr'&&q.d<1&&B.y<W.y0(B.s)-.2){B.v-=Math.max(0,B.v-5)*.9*dt;if(!q.an){q.an=1;setTimeout(()=>q.an=0,1200);if(mode==='play'){snd('land',4);puff(14,4)}}}
+  if(q.t==='sr'&&B.v>3){const d=rilA(q,B.s,B.u),n=B.s*1.3|0;if(d>.34&&Math.abs(B.u)<3){B.v-=Math.max(0,B.v-6)*.3*dt;if(n!==q.n9){q.n9=n;B.sv-=(n&1?-1:1)*1.5;if(mode==='play'){buzz(8);snd('stein')}}}}
   if(q.t==='oc'&&!B.ap){const w=q.g*.16*dt;B.ph+=w;B.yaw+=w}}}
 /* ---------- Halfpipe und Quarterpipe ----------
    Flach bis 2,4 m neben der Mitte, dann die Wand, Kante bei 6,6 m. Quer zieht nur die Schwerkraft, längs läuft der Schwung weiter */
@@ -200,11 +218,17 @@ function piFang(){const w=Math.abs(B.u);if(w<PIK-.35||w>PIK+.5)return;const q=pi
 function piLand(h){const P=B.qa===3?B.qp:null,a=B.air,e=wrap(B.ph-W.lerp(W.A,B.s)),c=Math.cos(e),n=Math.sin(e),m=(W.H(B.s+c*.15,B.u+n*.15)-W.H(B.s-c*.15,B.u-n*.15))/.3,v=P?P.v:clamp((B.v+m*B.vy)/(1+m*m),2,16);B.v=v;B.vy=Math.max(B.vy,m*v-(P?2.4:6));land(h,m);B.qa=0;B.qr=0;if(B.dead)return;B.v=v;if(!P)return;
  if(a>.5&&mode==='play'){const p=Math.round(a*14*(1+flow))*10;score+=p;flow=Math.min(1,flow+p/3500);kette(p);const t=(a*a*G/8).toFixed(1).replace('.',',')+' m';pop((P.q.g?'Quarter-Air ':'Halfpipe-Air ')+t);pop('+'+num(p),1)}}
 /* Bäume, Gras und Büsche halten Abstand von Wänden, Gräben und Engstellen */
-function bauFrei(s,u){const w=Math.abs(u);if(W.li&&w>W.engU(s,u)-2)return false;if(W.wr.some(q=>s>q.s-4&&s<q.e+4&&u*q.g>0&&w<11)||W.sf.some(q=>s>q.s-4&&s<q.s+q.L+20&&u*q.g>0&&w<11))return false;return!W.bz.some(q=>s>q.s-1&&s<q.e+1&&(q.t==='gr'||q.t==='pi'&&(!q.g||u*q.g>0)&&w<14||q.t==='bf'&&q.f>1&&w<11||q.t==='ri'&&w<9))}
+function bauFrei(s,u){const w=Math.abs(u);if(W.li&&w>W.engU(s,u)-2)return false;if(W.wr.some(q=>s>q.s-4&&s<q.e+4&&u*q.g>0&&w<11)||W.sf.some(q=>s>q.s-4&&s<q.s+q.L+20&&u*q.g>0&&w<11))return false;return!W.bz.some(q=>s>q.s-1&&s<q.e+1&&(q.t==='kb'||q.t==='sr'&&w<4.4||q.t==='gr'||q.t==='pi'&&(!q.g||u*q.g>0)&&w<14||q.t==='bf'&&q.f>1&&w<11||q.t==='ri'&&w<9))}
 const btG=()=>merge([[cyl(.15,.24,5.4,9),'#6f5038',[0,2.3,0]],[cone(1.7,3.4,9),TM.pine[1],[0,5.6,0]],[cone(1.3,2.9,9),TM.pine[0],[0,7.1,0]],[cone(.8,2.2,9),TM.pine[0],[0,8.6,0]]]);
 function bauDeko(g,d,own){const A=W.lerp(W.A,d.s),weg=m=>{m.userData.weich=1;own(m);return m};
  if(d.t==='wasser'){const p=[],c=[],nr=[],K=[col('#3f8fb0'),col('#57a9c4')],m=(d.s+d.e)/2,t9=d.d<1?1.9:.3,P=(s,u)=>{W.pos(s,u,pv);p.push(pv.x,W.T(m,u)+Math.min(.45,d.d*.5),pv.z);nr.push(0,1,0)};const n9=Math.ceil((d.e-d.s)/1.1);for(let j=-24;j<24;j++){const u=j*2.6,v=u+2.6;for(let i=0;i<n9;i++){const a=mix(d.s+t9,d.e-t9,i/n9),b=mix(d.s+t9,d.e-t9,(i+1)/n9);for(const[s,q]of[[a,u],[b,v],[a,v],[a,u],[b,u],[b,v]]){P(s,q);/* weiche Schlieren in Fließrichtung */const k=K[0].clone().lerp(K[1],clamp(n2(s*1.9+9,q*.16+40)*1.5-.2,0,1));c.push(k.r,k.g,k.b)}}}
   const G=new THREE.BufferGeometry;G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));G.setAttribute('color',new THREE.Float32BufferAttribute(c,3));weg(mesh(G,MRd,0))}
+ if(d.t==='kork'){const q=d.q;{const m=mesh(kbErde(q),MGd,0);weg(m)}
+  /* Widerlager aus Balken an beiden Enden, Geländer und ein Schild mit der Höhe */const A9=W.lerp(W.A,q.c),L=[];for(const z of[-1,1]){for(let i=0;i<7;i++)L.push([cyl(.24,.24,4.6-(i%2)*.3,9),i%2?'#77492a':'#8a5832',[0,-.45-i*.46,z*13.1-z*i*.13],[0,0,PI/2]]);for(const x of[-1.95,1.95])L.push([cyl(.13,.15,2,8),'#6a4020',[x,.3,z*14.6]])}
+  for(const x of[-2.02,2.02]){for(let i=-6;i<7;i++)L.push([cyl(.05,.06,1,7),'#8a5832',[x,.62,i*2.1]]);L.push([cyl(.05,.05,26,8),'#a8713e',[x,1.1,0],[PI/2,0,0]])}
+  const m=mesh(merge(L));W.pos(q.c,0,pv);m.position.set(pv.x,W.y0(q.c),pv.z);m.rotation.order='YXZ';m.rotation.set(-Math.atan(W.lerp(W.M,q.c)),A9,0);weg(m)}
+ if(d.t==='rille'){const q=d.q,p=[],c=[],t9=[],ix=[],nu=74,ns=Math.round((q.e-q.s)/.5),k0=col(TM.trail[1]).multiplyScalar(.45);for(let i=0;i<=ns;i++)for(let j=0;j<=nu;j++){const s=q.s+(q.e-q.s)*i/ns,u=3.6-7.2*j/nu;W.pos(s,u,pv);const h=rilH(q,s,u);p.push(pv.x,W.T(s,u)+.035,pv.z);const w=Math.abs(u),e=ss(3.5,2.6,w)*Math.min(ss(0,5,s-q.s),ss(0,5,q.e-s));c.push(k0.r,k0.g,k0.b,e*(.06+.5*ss(.62,.04,rilA(q,s,u))+.16*ss(.18,.1,rilA(q,s,u)))*(.7+.6*n2(s*2.3,u*6)));{const K=W.lerp(W.K,s);t9.push(u,3.5+(K*u<0?1.6*Math.min(1,Math.abs(K)*60):0))}}
+  for(let i=0;i<ns;i++)for(let j=0;j<nu;j++){const a=i*(nu+1)+j,b=a+nu+1;ix.push(a,a+1,b,a+1,b+1,b)}const G=new THREE.BufferGeometry;G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('aT',new THREE.Float32BufferAttribute(t9,2));G.setIndex(ix);G.computeVertexNormals();weg(mesh(G,MGd,0));/* festgefahrene, feuchte Erde unten in den Rillen */const D=G.clone();D.setAttribute('color',new THREE.Float32BufferAttribute(c,4));const m=new THREE.Mesh(D,rilMt);m.renderOrder=1;weg(m)}
  if(d.t==='coping'){/* Metallrohr an der Kante */const L=[],P=s=>{W.pos(s,d.u,pv);return[pv.x,W.T(s,d.u)+.03,pv.z]};for(let x=0;x<d.L-.1;x+=2)L.push([...(()=>{const t=tube(P(d.s+x),P(d.s+Math.min(d.L,x+2)),.06,'#c8cfd6');return t})()]);weg(mesh(merge(L)))}
  if(d.t==='hut'){/* Fenster, Tür und Balken an der Hütte */const L=[];for(const z of[-1,1]){for(const x of[-.27,.27])L.push([box(.1,1.05,1.25),'#e9e4d8',[z*d.w,-.95,x*d.L]],[box(.14,.85,1.05),'#2b4a5c',[z*d.w,-.95,x*d.L]],[box(.16,.85,.07),'#e9e4d8',[z*d.w,-.95,x*d.L]]);L.push([box(.12,.2,d.L+.3),'#4a2f20',[z*(d.w+.02),-.12,0]]);for(const x of[-.49,.49])L.push([box(.16,d.h+.4,.2),'#4a2f20',[z*d.w,-d.h/2-.2,x*d.L]])}L.push([box(1.1,1.9,.1),'#4a2f20',[0,-d.h+.85,-d.L/2]],[box(.9,.7,.14),'#ffd98a',[0,-d.h+1.25,-d.L/2]]);
   const m=mesh(merge(L));W.pos(d.s,0,pv);m.position.set(pv.x,W.y0(d.s)+d.h,pv.z);m.rotation.order='YXZ';m.rotation.set(-Math.atan(W.lerp(W.M,d.s)),A,0);weg(m)}

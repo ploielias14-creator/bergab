@@ -23,7 +23,7 @@ const skQu=new THREE.Quaternion,skEu=new THREE.Euler(0,0,0,'YXZ'),skCe=new V3,sk
 /* Board um seine Mitte drehen, beim Impossible um den hinteren Fuß */
 function skBrett(o,n,p,b,h=DKY){const f=SKF[n]||[0,0,0];skCe.set(0,h,f[2]?-.12:0);skPu.copy(skCe).applyQuaternion(o.quaternion).add(o.position);skEu.set(f[2]*p,f[0]*p,f[1]*p);o.quaternion.multiply(skQu.setFromEuler(skEu)).multiply(skQu.setFromAxisAngle(UP,b));o.position.copy(skPu).sub(skCe.set(0,h,b&&f[2]?.12:skCe.z).applyQuaternion(o.quaternion))}
 /* Füße hoch, solange das Board darunter dreht. Der vordere kickt schräg raus: beim Kickflip über die Fersenkante, beim Heelflip über die Zehenkante */
-function skFuss(v,i){const f=SKF[B.skc];if(!f||B.g)return;const k=Math.abs(Math.sin(clamp(B.skp,0,1e3)/2))**.7,x=Math.sin(clamp(B.skp/2.6,0,1)*PI)*k;v.y+=k*(f[2]?.3:f[1]?.235:.15)*(f[2]&&!i?.25:1);if(i&&f[1]){v.x-=f[1]*.17*x;v.z+=.1*x}if(!i&&f[0])v.x+=f[0]*.16*x}
+function skFuss(v,i){const f=SKF[B.skc];if(!f||B.g)return;const k=Math.abs(Math.sin(clamp(B.skp,0,1e3)/2))**.7,x=Math.sin(clamp(B.skp/2.6,0,1)*PI)*k;v.y+=k*(f[2]?.34:f[1]?.235:.15)*(f[2]&&!i?.4:1);if(i&&f[1]){v.x-=f[1]*.17*x;v.z+=.1*x}if(!i&&f[0])v.x+=f[0]*.16*x}
 /* Ollie: das Tail schlägt auf, die Nose steigt, dann zieht der vordere Fuß das Board gerade */
 const skPop=()=>B.g||B.dead||!B.pop||B.qa||B.air<=0?0:-.62*Math.sin(clamp(B.air/.3,0,1)*PI)*(1-ss(.18,.3,B.air)*.3),skHub=()=>B.g||B.dead?0:.13*ss(0,.2,B.air)*(1-joint.ex*.8);
 /* Grundhaltung: seitlich, Knie weich, Schultern über den Zehen */
